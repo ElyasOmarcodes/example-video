@@ -15,7 +15,7 @@ body{width:1440px;height:1440px;overflow:hidden;background:#030a1c;font-family:M
 .card.c1::after,.card.c2::after{content:'';position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,#fff)}
 .tag{position:absolute;font:700 30px M;color:#fff;background:linear-gradient(90deg,#1a5cff,#3fa0ff);padding:8px 26px;border-radius:30px;box-shadow:0 10px 30px rgba(30,100,255,.5)}
 .br{position:absolute;width:60px;height:60px;border:5px solid #4aa3ff;filter:drop-shadow(0 0 10px #4aa3ff)}
-.title{position:absolute;left:70px;right:70px;bottom:56px;text-align:center;color:#fff;font:900 76px/1.45 M;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.title{position:absolute;left:50px;right:50px;bottom:96px;text-align:center;color:#fff;font:900 76px/1.45 M;text-shadow:0 6px 30px rgba(0,0,0,.6)}
 .title .ln{display:block;white-space:nowrap}.title .a{color:#FFA412;text-shadow:0 0 28px rgba(255,150,20,.45),0 6px 24px rgba(0,0,0,.6)}
 .bar{display:none;position:absolute;left:520px;right:520px;bottom:178px;height:6px;border-radius:3px;background:linear-gradient(90deg,transparent,#3fa0ff,transparent)}
 .logo{position:absolute;right:46px;top:40px;width:260px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
@@ -37,7 +37,7 @@ document.getElementById('tg1').textContent = TAGS[0]; document.getElementById('t
 if (t) {
   const lines = t.split('/').map(s=>s.trim());
   const plain = lines.map(l=>l.replace(/[{}]/g,''));
-  let PX=78; while (Math.max(...plain.map(l=>measure(l,PX,900)))>1240 && PX>40) PX-=2;
+  let PX=90; while (Math.max(...plain.map(l=>measure(l,PX,900)))>1320 && PX>40) PX-=2;
   document.getElementById('T').style.fontSize=PX+'px';
   const W = plain.map(l=>measure(l,PX,900));
   let J = plain; const r = Math.min(...W)/Math.max(...W);
