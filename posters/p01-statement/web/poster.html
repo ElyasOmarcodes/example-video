@@ -37,9 +37,10 @@ document.getElementById('tg1').textContent = TAGS[0]; document.getElementById('t
 if (t) {
   const lines = t.split('/').map(s=>s.trim());
   const plain = lines.map(l=>l.replace(/[{}]/g,''));
-  const FA = (q.get('lang')||'ps')==='fa';
-  let PX=FA?104:94; while (Math.max(...plain.map(l=>measure(l,PX,900)))>(FA?1420:1390) && PX>40) PX-=2;
-  if (FA) T.style.bottom='150px', T.style.left='10px', T.style.right='10px';
+  const FA = (q.get('lang')||'ps')==='fa', EN = q.get('lang')==='en';
+  if (EN) { T.dir='ltr'; T.style.lineHeight='1.25'; }
+  let PX=FA?104:EN?82:94; while (Math.max(...plain.map(l=>measure(l,PX,900)))>(FA?1420:1390) && PX>40) PX-=2;
+  if (FA || EN) T.style.bottom=EN?'60px':'150px', T.style.left='10px', T.style.right='10px';
   document.getElementById('T').style.fontSize=PX+'px';
   const W = plain.map(l=>measure(l,PX,900));
   let J = plain; const r = Math.min(...W)/Math.max(...W);
