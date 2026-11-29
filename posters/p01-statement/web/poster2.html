@@ -1,0 +1,40 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(modam_black.ttf);font-weight:900}
+@font-face{font-family:M;src:url(modam_bold.ttf);font-weight:700}
+*{margin:0;box-sizing:border-box}
+body{width:1440px;height:1440px;overflow:hidden;background:#020816;font-family:M}
+.bg{position:absolute;inset:0;background:url(bg2.png) center/cover}
+.sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,8,22,.55) 0%,rgba(2,8,22,0) 38%,rgba(2,8,22,0) 58%,rgba(2,8,22,.85) 78%,#020816 100%),radial-gradient(90% 70% at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
+.card{position:absolute;border-radius:20px;overflow:hidden;background:#fff}
+.card img{display:block;width:100%}
+.glass{position:absolute;border-radius:30px;padding:14px;background:linear-gradient(140deg,rgba(120,180,255,.35),rgba(30,70,160,.15));border:1.5px solid rgba(150,200,255,.55);backdrop-filter:blur(8px);box-shadow:0 50px 100px rgba(0,0,0,.6),0 0 60px rgba(40,120,255,.35)}
+.g1{left:46px;top:150px;width:800px;transform:rotate(-3deg)}
+.g2{left:800px;top:330px;width:600px;transform:rotate(3.5deg)}
+.scanb{position:absolute;left:0;right:0;height:40px;top:93%;background:linear-gradient(180deg,transparent,rgba(60,150,255,.22),transparent);border-top:2px solid rgba(110,190,255,.9);box-shadow:0 -6px 24px rgba(70,160,255,.6)}
+.lab{position:absolute;z-index:5;top:-24px;font:700 28px M;color:#fff;background:linear-gradient(90deg,#1554ff,#3ea2ff);padding:6px 24px;border-radius:24px;box-shadow:0 8px 24px rgba(30,100,255,.55)}
+.logo{position:absolute;right:46px;top:40px;width:250px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.7))}
+.title{position:absolute;left:70px;right:70px;bottom:70px;text-align:center;color:#fff;font:900 76px/1.45 M;text-shadow:0 6px 30px rgba(0,0,0,.7)}
+.title .ln{display:block;white-space:nowrap}.title .a{color:#FFA412;text-shadow:0 0 28px rgba(255,150,20,.45),0 6px 24px rgba(0,0,0,.6)}
+.rule{position:absolute;left:470px;right:470px;bottom:300px;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,#3ea2ff,transparent);box-shadow:0 0 16px #3ea2ff}
+</style></head><body>
+<div class="bg"></div><div class="sh"></div>
+<div class="glass g1"><div class="lab" id="tg1" style="right:40px">اعلامیه</div><div class="card"><img src="report_head.png"><div class="scanb"></div></div></div>
+<div class="glass g2"><div class="lab" id="tg2" style="left:40px">ټویټ</div><div class="card"><img src="tweet2.png"></div></div>
+<img class="logo" src="logo.png">
+<div class="rule"></div><div class="title" id="T"></div>
+<script type="module">
+import {justify, measure} from './kashida.js';
+const q = new URLSearchParams(location.search);
+const t = q.get('title') || '';
+const TAGS = {ps: ['اعلامیه', 'ټویټ'], fa: ['اعلامیه', 'توییت'], en: ['Statement', 'Tweet']}[q.get('lang') || 'ps'];
+tg1.textContent = TAGS[0]; tg2.textContent = TAGS[1];
+if (t) {
+  const lines = t.split('/').map(s=>s.trim()), plain = lines.map(l=>l.replace(/[{}]/g,''));
+  let PX=78; while (Math.max(...plain.map(l=>measure(l,PX,900)))>1260 && PX>40) PX-=2;
+  T.style.fontSize=PX+'px';
+  const W = plain.map(l=>measure(l,PX,900)); let J = plain; const r = Math.min(...W)/Math.max(...W);
+  if (lines.length>1 && r>=0.7) J = justify(plain,PX,900,null,2);
+  T.innerHTML = J.map((l,i)=>{ let o=l; for (const m of (lines[i].match(/\{[^}]+\}/g)||[])) { const w=m.slice(1,-1); o=o.replace(new RegExp(w.split('').join('ـ*')), x=>`<span class="a">${x}</span>`);} return `<span class="ln">${o}</span>`;}).join('');
+}
+document.fonts.ready.then(()=>{window.READY=1});
+</script></body></html>
