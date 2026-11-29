@@ -25,13 +25,15 @@ body{width:1440px;height:1440px;overflow:hidden;background:#030a1c;font-family:M
 <div class="card c2"><img src="tweet_top.png"></div>
 <div class="br" style="left:30px;top:52px;border-right:0;border-bottom:0"></div>
 <div class="br" style="left:1346px;top:500px;border-left:0;border-bottom:0"></div><div class="br" style="left:34px;top:470px;border-right:0;border-top:0"></div>
-<div class="tag" style="left:70px;top:34px">اعلامیه</div><div class="tag" style="left:1180px;top:496px">ټویټ</div>
+<div class="tag" id="tg1" style="left:70px;top:34px">اعلامیه</div><div class="tag" id="tg2" style="left:1180px;top:496px">ټویټ</div>
 <div class="title" id="T"></div><div class="bar"></div>
 <img class="logo" src="logo.png">
 <script type="module">
 import {justify, measure} from './kashida.js';
 const q = new URLSearchParams(location.search);
 const t = q.get('title') || '';
+const TAGS = {ps: ['اعلامیه', 'ټویټ'], fa: ['اعلامیه', 'توییت'], en: ['Statement', 'Tweet']}[q.get('lang') || 'ps'];
+document.getElementById('tg1').textContent = TAGS[0]; document.getElementById('tg2').textContent = TAGS[1];
 if (t) {
   const lines = t.split('/').map(s=>s.trim());
   const plain = lines.map(l=>l.replace(/[{}]/g,''));
