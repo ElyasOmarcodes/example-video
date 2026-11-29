@@ -39,13 +39,19 @@ if (t) {
   const plain = lines.map(l=>l.replace(/[{}]/g,''));
   const FA = (q.get('lang')||'ps')==='fa', EN = q.get('lang')==='en';
   if (EN) { T.dir='ltr'; T.style.lineHeight='1.25'; }
-  let PX=FA?104:EN?82:94; while (Math.max(...plain.map(l=>measure(l,PX,900)))>(FA?1420:1390) && PX>40) PX-=2;
-  if (FA || EN) T.style.bottom=EN?'60px':'150px', T.style.left='10px', T.style.right='10px';
+  let PX=FA?104:EN?72:94; while (Math.max(...plain.map(l=>measure(l,PX,900)))>(FA?1420:1390) && PX>40) PX-=2;
+  if (FA || EN) T.style.bottom=EN?'120px':'150px', T.style.left='10px', T.style.right='10px';
   document.getElementById('T').style.fontSize=PX+'px';
   const W = plain.map(l=>measure(l,PX,900));
   let J = plain; const r = Math.min(...W)/Math.max(...W);
   if (lines.length>1 && r>=0.6) J = justify(plain,PX,900,null,2);
   document.getElementById('T').innerHTML = J.map((l,i)=>{ let o=l; for (const m of (lines[i].match(/\{[^}]+\}/g)||[])) { const w=m.slice(1,-1); o=o.replace(new RegExp(w.split('').join('ـ*')), x=>`<span class="a">${x}</span>`);} return `<span class="ln">${o}</span>`;}).join('');
 }
-document.fonts.ready.then(()=>{window.READY=1});
+document.fonts.ready.then(()=>{
+  if (q.get('lang')==='en') { // justified: every line stretched to the widest one (word spacing)
+    const L=[...document.querySelectorAll('#T .ln')]; L.forEach(l=>{l.style.display='inline-block'});
+    const w=Math.max(...L.map(l=>l.getBoundingClientRect().width));
+    L.forEach(l=>{l.style.display='block'; l.style.width=w+'px'; l.style.margin='0 auto'; l.style.whiteSpace='normal'; l.style.textAlign='justify'; l.style.textAlignLast='justify';});
+  }
+  window.READY=1});
 </script></body></html>
