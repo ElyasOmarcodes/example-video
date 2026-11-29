@@ -1,0 +1,44 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(modam_black.ttf);font-weight:900}
+@font-face{font-family:M;src:url(modam_bold.ttf);font-weight:700}
+@font-face{font-family:M;src:url(modam_regular.ttf);font-weight:400}
+*{margin:0;box-sizing:border-box}
+body{width:1440px;height:1440px;overflow:hidden;background:#030a1c;font-family:M}
+.bg{position:absolute;inset:0;background:url(bg.png) center/cover;filter:saturate(1.1) contrast(1.05)}
+.tint{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 38%,rgba(10,40,110,.10),rgba(2,8,26,.55) 70%),linear-gradient(180deg,rgba(2,8,26,.35) 0%,rgba(2,8,26,0) 30%,rgba(2,8,26,.55) 62%,#020815 88%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(70,150,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(70,150,255,.07) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(60% 45% at 50% 40%,#000,transparent)}
+.scan{position:absolute;left:0;right:0;top:640px;height:2px;background:linear-gradient(90deg,transparent,rgba(90,170,255,.8),transparent);box-shadow:0 0 24px rgba(90,170,255,.8)}
+.card{position:absolute;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 2px rgba(120,180,255,.55),0 0 50px rgba(60,140,255,.35)}
+.card img{display:block;width:100%}
+.c1{left:90px;top:96px;width:960px;transform:perspective(1800px) rotateY(7deg) rotate(-1.5deg)}
+.c2{left:800px;top:560px;width:560px;transform:perspective(1600px) rotateY(-10deg) rotate(2deg)}
+.card.c2::after{content:'';position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,#fff)}
+.tag{position:absolute;font:700 30px M;color:#fff;background:linear-gradient(90deg,#1a5cff,#3fa0ff);padding:8px 26px;border-radius:30px;box-shadow:0 10px 30px rgba(30,100,255,.5)}
+.br{position:absolute;width:60px;height:60px;border:5px solid #4aa3ff;filter:drop-shadow(0 0 10px #4aa3ff)}
+.title{position:absolute;left:90px;right:90px;bottom:200px;text-align:center;color:#fff;font:900 76px/1.45 M;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.title .ln{display:block;white-space:nowrap}.title .a{color:#ffc23d}
+.bar{position:absolute;left:520px;right:520px;bottom:175px;height:6px;border-radius:3px;background:linear-gradient(90deg,transparent,#3fa0ff,transparent)}
+.logo{position:absolute;left:560px;bottom:62px;width:320px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+</style></head><body>
+<div class="bg"></div><div class="tint"></div><div class="grid"></div><div class="scan"></div>
+<div class="card c1"><img src="report_head.png"></div>
+<div class="card c2"><img src="tweet_top.png"></div>
+<div class="br" style="left:48px;top:84px;border-right:0;border-bottom:0"></div>
+<div class="br" style="left:1330px;top:530px;border-left:0;border-bottom:0"></div><div class="br" style="left:60px;top:520px;border-right:0;border-top:0"></div>
+<div class="tag" style="left:90px;top:62px">اعلامیه</div><div class="tag" style="left:1180px;top:526px">ټویټ</div>
+<div class="title" id="T"></div><div class="bar"></div>
+<img class="logo" src="logo.png">
+<script type="module">
+import {justify, measure} from './kashida.js';
+const q = new URLSearchParams(location.search);
+const t = q.get('title') || '';
+if (t) {
+  const lines = t.split('/').map(s=>s.trim());
+  const plain = lines.map(l=>l.replace(/[{}]/g,''));
+  const W = plain.map(l=>measure(l,76,900));
+  let J = plain; const r = Math.min(...W)/Math.max(...W);
+  if (lines.length>1 && r>=0.6) J = justify(plain,76,900,null,4);
+  document.getElementById('T').innerHTML = J.map((l,i)=>{ let o=l; for (const m of (lines[i].match(/\{[^}]+\}/g)||[])) { const w=m.slice(1,-1); o=o.replace(new RegExp(w.split('').join('ـ*')), x=>`<span class="a">${x}</span>`);} return `<span class="ln">${o}</span>`;}).join('');
+}
+document.fonts.ready.then(()=>{window.READY=1});
+</script></body></html>
