@@ -4,28 +4,28 @@
 @font-face{font-family:M;src:url(modam_regular.ttf);font-weight:400}
 *{margin:0;box-sizing:border-box}
 body{width:1440px;height:1440px;overflow:hidden;background:#030a1c;font-family:M}
-.bg{position:absolute;inset:0;background:url(bg.png) center/cover;filter:saturate(1.1) contrast(1.05)}
+.bg{position:absolute;inset:0;background:url(bg3.png) center/cover;filter:saturate(1.1) contrast(1.05)}
 .tint{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 38%,rgba(10,40,110,.10),rgba(2,8,26,.55) 70%),linear-gradient(180deg,rgba(2,8,26,.35) 0%,rgba(2,8,26,0) 30%,rgba(2,8,26,.55) 62%,#020815 88%)}
 .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(70,150,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(70,150,255,.07) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(60% 45% at 50% 40%,#000,transparent)}
 .scan{position:absolute;left:0;right:0;top:560px;height:2px;background:linear-gradient(90deg,transparent,rgba(90,170,255,.8),transparent);box-shadow:0 0 24px rgba(90,170,255,.8)}
 .card{position:absolute;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 2px rgba(120,180,255,.55),0 0 50px rgba(60,140,255,.35)}
 .card img{display:block;width:100%}
-.c1{left:50px;top:70px;width:1000px;transform:perspective(1800px) rotateY(7deg) rotate(-1.5deg)}
-.c2{left:720px;top:530px;width:640px;transform:perspective(1600px) rotateY(-10deg) rotate(2deg)}
-.card.c2::after{content:'';position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,#fff)}
+.c1{left:60px;top:120px;width:860px;transform:perspective(1800px) rotateY(7deg) rotate(-1.5deg)}
+.c2{left:780px;top:520px;width:600px;transform:perspective(1600px) rotateY(-10deg) rotate(2deg)}
+.card.c1::after,.card.c2::after{content:'';position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,#fff)}
 .tag{position:absolute;font:700 30px M;color:#fff;background:linear-gradient(90deg,#1a5cff,#3fa0ff);padding:8px 26px;border-radius:30px;box-shadow:0 10px 30px rgba(30,100,255,.5)}
 .br{position:absolute;width:60px;height:60px;border:5px solid #4aa3ff;filter:drop-shadow(0 0 10px #4aa3ff)}
-.title{position:absolute;left:70px;right:70px;bottom:118px;text-align:center;color:#fff;font:900 76px/1.45 M;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.title{position:absolute;left:70px;right:70px;bottom:56px;text-align:center;color:#fff;font:900 76px/1.45 M;text-shadow:0 6px 30px rgba(0,0,0,.6)}
 .title .ln{display:block;white-space:nowrap}.title .a{color:#FFA412;text-shadow:0 0 28px rgba(255,150,20,.45),0 6px 24px rgba(0,0,0,.6)}
 .bar{display:none;position:absolute;left:520px;right:520px;bottom:178px;height:6px;border-radius:3px;background:linear-gradient(90deg,transparent,#3fa0ff,transparent)}
-.logo{position:absolute;left:600px;bottom:34px;width:240px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+.logo{position:absolute;right:46px;top:40px;width:260px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
 </style></head><body>
 <div class="bg"></div><div class="tint"></div><div class="grid"></div><div class="scan"></div>
-<div class="card c1"><img src="report_head.png"></div>
+<div class="card c1"><img src="report_tall.png"></div>
 <div class="card c2"><img src="tweet_top.png"></div>
-<div class="br" style="left:30px;top:52px;border-right:0;border-bottom:0"></div>
-<div class="br" style="left:1346px;top:500px;border-left:0;border-bottom:0"></div><div class="br" style="left:34px;top:470px;border-right:0;border-top:0"></div>
-<div class="tag" id="tg1" style="left:70px;top:34px">اعلامیه</div><div class="tag" id="tg2" style="left:1180px;top:496px">ټویټ</div>
+<div class="br" style="left:40px;top:104px;border-right:0;border-bottom:0"></div>
+<div class="br" style="left:1364px;top:494px;border-left:0;border-bottom:0"></div><div class="br" style="left:40px;top:660px;border-right:0;border-top:0"></div>
+<div class="tag" id="tg1" style="left:80px;top:88px">اعلامیه</div><div class="tag" id="tg2" style="left:1220px;top:490px">ټویټ</div>
 <div class="title" id="T"></div><div class="bar"></div>
 <img class="logo" src="logo.png">
 <script type="module">
