@@ -1,0 +1,54 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(modam_black.ttf);font-weight:900}
+@font-face{font-family:M;src:url(modam_bold.ttf);font-weight:700}
+*{margin:0;box-sizing:border-box}
+body{width:1440px;height:1440px;overflow:hidden;background:#020816;font-family:M}
+.bg{position:absolute;inset:0;background:url(bg.png) center/cover}
+.sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,8,22,.5) 0%,rgba(2,8,22,.05) 28%,rgba(2,8,22,.1) 55%,rgba(2,8,22,.88) 80%,#020816 100%)}
+/* phone mockup */
+.phone{position:absolute;left:70px;top:150px;width:560px;height:960px;border-radius:70px;padding:18px;background:linear-gradient(150deg,#2b3550,#0b1226 60%,#1c2640);
+  box-shadow:0 60px 120px rgba(0,0,0,.7),0 0 0 3px rgba(130,180,255,.35),0 0 80px rgba(40,120,255,.3);transform:perspective(2000px) rotateY(14deg) rotate(-2deg)}
+.scr{width:100%;height:100%;border-radius:54px;overflow:hidden;background:#fff;position:relative}
+.scr img{width:100%;display:block;margin-top:56px}
+.notch{position:absolute;left:50%;top:14px;width:150px;height:34px;margin-left:-75px;border-radius:20px;background:#0b1226;z-index:2}
+.scr::after{content:'';position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(transparent,#fff)}
+/* quote card */
+.qc{position:absolute;right:70px;top:300px;width:720px;border-radius:36px;padding:70px 40px 40px;background:linear-gradient(150deg,rgba(25,60,140,.82),rgba(6,16,44,.9));
+  border:1.5px solid rgba(140,190,255,.5);box-shadow:0 50px 110px rgba(0,0,0,.6),0 0 70px rgba(40,120,255,.35);backdrop-filter:blur(10px);transform:rotate(1.5deg)}
+.qc img{width:100%;display:block;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.qm{position:absolute;top:-70px;right:40px;font:900 220px/1 M;color:#FFA412;text-shadow:0 0 40px rgba(255,150,20,.5)}
+.line{position:absolute;left:560px;top:520px;width:170px;height:4px;background:repeating-linear-gradient(90deg,#4aa3ff 0 14px,transparent 14px 26px);filter:drop-shadow(0 0 8px #4aa3ff);transform:rotate(-8deg)}
+.dot{position:absolute;width:22px;height:22px;border-radius:50%;background:#4aa3ff;box-shadow:0 0 0 8px rgba(74,163,255,.25),0 0 20px #4aa3ff}
+.tag{position:absolute;font:700 30px M;color:#fff;background:linear-gradient(90deg,#1554ff,#3ea2ff);padding:8px 28px;border-radius:30px;box-shadow:0 10px 30px rgba(30,100,255,.5)}
+.logo{position:absolute;right:46px;top:40px;width:260px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.7))}
+.title{position:absolute;left:30px;right:30px;bottom:110px;text-align:center;color:#fff;font:900 90px/1.45 M;text-shadow:0 6px 30px rgba(0,0,0,.7)}
+.title .ln{display:block;white-space:nowrap}.title .a{color:#FFA412;text-shadow:0 0 28px rgba(255,150,20,.45),0 6px 24px rgba(0,0,0,.6)}
+</style></head><body>
+<div class="bg"></div><div class="sh"></div>
+<div class="phone"><div class="scr"><div class="notch"></div><img src="phone.png"></div></div>
+<div class="line"></div><div class="dot" style="left:552px;top:530px"></div><div class="dot" style="left:722px;top:500px"></div>
+<div class="qc"><div class="qm">”</div><img src="quote.png"></div>
+<div class="tag" id="tg" style="left:96px;top:120px">ټویټ</div>
+<img class="logo" src="logo.png">
+<div class="title" id="T"></div>
+<script type="module">
+import {justify, measure} from './kashida.js';
+const q = new URLSearchParams(location.search), lang = q.get('lang') || 'ps', EN = lang === 'en', FA = lang === 'fa';
+tg.textContent = {ps: 'ټویټ', fa: 'توییت', en: 'Tweet'}[lang];
+const t = q.get('title') || '';
+if (t) {
+  if (EN) { T.dir = 'ltr'; T.style.lineHeight = '1.25'; }
+  const lines = t.split('/').map(s=>s.trim()), plain = lines.map(l=>l.replace(/[{}]/g,''));
+  let PX = EN ? 72 : FA ? 100 : 96; const MAXW = 1380;
+  while (Math.max(...plain.map(l=>measure(l,PX,900)))>MAXW && PX>40) PX-=2;
+  T.style.fontSize = PX+'px';
+  const W = plain.map(l=>measure(l,PX,900)); let J = plain; const r = Math.min(...W)/Math.max(...W);
+  if (!EN && lines.length>1 && r>=0.7) J = justify(plain,PX,900,null,2);
+  T.innerHTML = J.map((l,i)=>{ let o=l; for (const m of (lines[i].match(/\{[^}]+\}/g)||[])) { const w=m.slice(1,-1); o=o.replace(new RegExp(w.split('').join('ـ*')), x=>`<span class="a">${x}</span>`);} return `<span class="ln">${o}</span>`;}).join('');
+}
+document.fonts.ready.then(()=>{
+  if (EN) { const L=[...document.querySelectorAll('#T .ln')]; L.forEach(l=>l.style.display='inline-block');
+    const w=Math.max(...L.map(l=>l.getBoundingClientRect().width));
+    L.forEach(l=>{l.style.display='block';l.style.width=w+'px';l.style.margin='0 auto';l.style.whiteSpace='normal';l.style.textAlign='justify';l.style.textAlignLast='justify';}); }
+  window.READY=1});
+</script></body></html>
