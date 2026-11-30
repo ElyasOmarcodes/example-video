@@ -3,17 +3,17 @@
 @font-face{font-family:M;src:url(modam_bold.ttf);font-weight:700}
 *{margin:0;box-sizing:border-box}
 body{width:1440px;height:1440px;overflow:hidden;background:#020816;font-family:M}
-.bg{position:absolute;inset:0;background:url(bg.png) center/cover}
+.bg{position:absolute;inset:-40px;background:url(bg.png) center/cover;filter:blur(16px) brightness(.62) saturate(1.1)}
 .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,8,22,.5) 0%,rgba(2,8,22,.05) 28%,rgba(2,8,22,.1) 55%,rgba(2,8,22,.88) 80%,#020816 100%)}
 /* phone mockup */
-.phone{position:absolute;left:70px;top:150px;width:560px;height:960px;border-radius:70px;padding:18px;background:linear-gradient(150deg,#2b3550,#0b1226 60%,#1c2640);
+.phone{position:absolute;left:50px;top:110px;width:600px;height:960px;border-radius:70px;padding:18px;background:linear-gradient(150deg,#2b3550,#0b1226 60%,#1c2640);
   box-shadow:0 60px 120px rgba(0,0,0,.7),0 0 0 3px rgba(130,180,255,.35),0 0 80px rgba(40,120,255,.3);transform:perspective(2000px) rotateY(14deg) rotate(-2deg)}
 .scr{width:100%;height:100%;border-radius:54px;overflow:hidden;background:#fff;position:relative}
 .scr img{width:100%;display:block;margin-top:56px}
 .notch{position:absolute;left:50%;top:14px;width:150px;height:34px;margin-left:-75px;border-radius:20px;background:#0b1226;z-index:2}
 .scr::after{content:'';position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(transparent,#fff)}
 /* quote card */
-.qc{position:absolute;right:70px;top:300px;width:720px;border-radius:36px;padding:70px 40px 40px;background:linear-gradient(150deg,rgba(25,60,140,.82),rgba(6,16,44,.9));
+.qc{position:absolute;right:50px;top:300px;width:760px;border-radius:36px;padding:70px 40px 40px;background:linear-gradient(150deg,rgba(25,60,140,.82),rgba(6,16,44,.9));
   border:1.5px solid rgba(140,190,255,.5);box-shadow:0 50px 110px rgba(0,0,0,.6),0 0 70px rgba(40,120,255,.35);backdrop-filter:blur(10px);transform:rotate(1.5deg)}
 .qc img{width:100%;display:block;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
 .qm{position:absolute;top:-70px;right:40px;font:900 220px/1 M;color:#FFA412;text-shadow:0 0 40px rgba(255,150,20,.5)}
@@ -24,7 +24,7 @@ body{width:1440px;height:1440px;overflow:hidden;background:#020816;font-family:M
 .title{position:absolute;left:30px;right:30px;bottom:110px;text-align:center;color:#fff;font:900 90px/1.45 M;text-shadow:0 6px 30px rgba(0,0,0,.7)}
 .title .ln{display:block;white-space:nowrap}.title .a{color:#FFA412;text-shadow:0 0 28px rgba(255,150,20,.45),0 6px 24px rgba(0,0,0,.6)}
 </style></head><body>
-<div class="bg"></div><div class="sh"></div>
+<div style="position:absolute;inset:0;overflow:hidden"><div class="bg"></div></div><div class="sh"></div>
 <div class="phone"><div class="scr"><div class="notch"></div><img src="phone.png"></div></div>
 <div class="line"></div><div class="dot" style="left:552px;top:530px"></div><div class="dot" style="left:722px;top:500px"></div>
 <div class="qc"><div class="qm">”</div><img src="quote.png"></div>
@@ -38,8 +38,9 @@ tg.textContent = {ps: 'ټویټ', fa: 'توییت', en: 'Tweet'}[lang];
 const t = q.get('title') || '';
 if (t) {
   if (EN) { T.dir = 'ltr'; T.style.lineHeight = '1.25'; }
+  if (lang === 'ps') { T.style.lineHeight = '1.7'; T.style.bottom = '80px'; }
   const lines = t.split('/').map(s=>s.trim()), plain = lines.map(l=>l.replace(/[{}]/g,''));
-  let PX = EN ? 72 : FA ? 100 : 96; const MAXW = 1380;
+  let PX = EN ? 72 : FA ? 100 : 66; const MAXW = 1380;
   while (Math.max(...plain.map(l=>measure(l,PX,900)))>MAXW && PX>40) PX-=2;
   T.style.fontSize = PX+'px';
   const W = plain.map(l=>measure(l,PX,900)); let J = plain; const r = Math.min(...W)/Math.max(...W);
