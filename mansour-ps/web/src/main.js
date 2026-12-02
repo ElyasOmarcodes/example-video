@@ -2,13 +2,26 @@ import {buildScenes} from './scenes.js';
 import {background, bigWord, hud, headlines, captions, intro, endCard, setDark, thumb} from './film.js';
 import {iris} from './shots.js';
 import {CUES, h} from './util.js';
+import TL0 from '../assets/timeline.json';
+import ENV0 from '../assets/env.json';
 
-export const LEAD = 4.2; // thumbnail frame + logo sting before the narration starts
+export const LEAD = 4.6; // thumbnail frame + logo sting before the narration starts
 export const OUTRO = 5.6; // the Hindukush end card after the narration
 const SIM = (window.SIM = {ready: false, error: null});
+let readyRes;
+const READY = new Promise((r) => { readyRes = r; });
+window.__hf = window.__hf || {};
+window.__hf.buildReady = window.__hf.buildReady || {};
+window.__hf.buildReady.engine = READY;
+const OFF = () => { try { return Number((window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables().offset) || 0); } catch (e) { return 0; } };
+window.addEventListener('hf-seek', (e) => {
+  const t = e.detail.time + OFF();
+  if (SIM.render) SIM.render(t);
+  else if (e.detail.waitUntil) e.detail.waitUntil(READY.then(() => SIM.render(t)));
+});
 (async () => {
   try {
-    const TL = await (await fetch('assets/timeline.json')).json();
+    const TL = JSON.parse(JSON.stringify(TL0)); // bundled: no network fetch while rendering
     for (const b of TL.beats) { b.t += LEAD; b.t1 += LEAD; }
     const VE = TL.duration + LEAD, END = VE + OUTRO;
     await Promise.all(['950 80px Quds', '900 80px Quds', '800 40px Quds', '700 40px Quds'].map((f) => document.fonts.load(f, 'ابپتټ')));
@@ -24,8 +37,12 @@ const SIM = (window.SIM = {ready: false, error: null});
     const over = h('div', 'abs');
     over.style.cssText = 'width:1080px;height:1920px;pointer-events:none';
     app.appendChild(over);
+    // carried subjects travel above the shots and the iris, under the headline and the HUD
+    const carry = h('div', 'abs');
+    carry.style.cssText = 'width:1080px;height:1920px;pointer-events:none';
+    app.appendChild(carry);
     const B = (id) => TL.beats.find((b) => b.id === id).t;
-    const S = buildScenes(world, TL, LEAD, VE);
+    const S = buildScenes(world, TL, LEAD, VE, carry);
     const ir = iris(base, over, [{t0: B('I6'), t1: B('I7')}, {t0: B('S6'), t1: B('S6.b')}]);
     const EXIT = {
       'T.b': 'shrink', 'T.c': 'stretch', 'T.d': 'up', I1: 'shrink', I3: 'shrink', I4: 'shrink', I7: 'stretch',
@@ -43,7 +60,7 @@ const SIM = (window.SIM = {ready: false, error: null});
       {n: 6, name: 'پایله', t0: B('S6')},
     ];
     const hd = hud(app, sections, LEAD, VE);
-    const env = await (await fetch('assets/env.json')).json();
+    const env = ENV0;
     const cap = captions(app, TL.words, env, LEAD, LEAD - 0.5, VE + 0.25);
     const it = intro(app, LEAD, VE, 0.6);
     const th = thumb(app, 0.95);
@@ -70,6 +87,7 @@ const SIM = (window.SIM = {ready: false, error: null});
     const q = new URLSearchParams(location.search);
     render(Number(q.get('t') || 0));
     SIM.ready = true;
+    readyRes(true);
     if (!q.has('capture') && q.has('play')) {
       const t0 = performance.now() / 1000 - Number(q.get('t') || 0);
       const loop = () => { render(performance.now() / 1000 - t0); requestAnimationFrame(loop); };
@@ -79,5 +97,6 @@ const SIM = (window.SIM = {ready: false, error: null});
     SIM.error = String((e && e.stack) || e);
     console.error(e);
     SIM.ready = true;
+    readyRes(false);
   }
 })();

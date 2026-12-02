@@ -474,7 +474,7 @@ export function intro(root, LEAD, VE, D = 0) {
       const away = 1 - E.in(prog(T, LEAD - 1.45, LEAD - 1.1));
       const lk = E.out(prog(t, 1.85, 2.4)) * away;
       css(ul, {transform: `translate(${(540 - 150).toFixed(1)}px, ${(880 + LH / 2 + 50).toFixed(1)}px) scaleX(${lk.toFixed(3)})`, opacity: lk.toFixed(3)});
-      const tk = E.out(prog(t, 2.2, 2.5)) * away;
+      const tk = E.out(prog(t, 2.2, 2.5)) * (T < LEAD - 1.45 ? 1 : 0); // at LEAD-1.45 the tick drops away as the tree's root (scenes.js)
       css(tick, {transform: `translate(${(540 - 150 - 30).toFixed(1)}px, ${(880 + LH / 2 + 46).toFixed(1)}px) rotate(45deg) scale(${tk.toFixed(3)})`});
     },
   };

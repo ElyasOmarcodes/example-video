@@ -145,6 +145,16 @@ for c in sorted(C['cues'], key=lambda c: c['t']):
     if k == 'head':
         for j in range(c.get('n', 3)):
             keyclick(t + 0.02 + j * 0.06, -29)
+    elif k == 'carry':                       # an object travels from one scene into the next
+        hit('sweep_small', t + c.get('dur', 0.6) * 0.5, -26)
+    elif k == 'lift':                        # the two members lift out of their cards
+        hit('paper_slide', t + 0.3, -24); hit('sweep_small', t + 0.45, -28)
+    elif k == 'gather':                      # three cards gather into one sheet
+        hit('paper_slide', t + 0.35, -24); hit('page_turn', t + c.get('dur', 0.6), -27)
+    elif k == 'fall':                        # the kashida falls and lays down as a line
+        hit('sweep_short', t + c.get('dur', 0.5) * 0.6, -25); hit('wood_hit', t + c.get('dur', 0.5), -30)
+    elif k == 'hop':                         # the logo tick hops down to the root of the tree
+        hit('sweep_small', t + c.get('dur', 1) * 0.5, -29); hit('wood_hit', t + c.get('dur', 1), -27)
     elif k == 'shrink':
         hit('sweep_short', t + 0.25, -30)
     elif k == 'stretch':

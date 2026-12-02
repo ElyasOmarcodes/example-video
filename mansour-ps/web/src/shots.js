@@ -27,8 +27,8 @@ const mbFilter = () => {
 };
 
 // durations of each move (seconds); a move at T starts at T + PRE
-const D = {pan: 0.62, tilt: 0.72, zoom: 0.75, drop: 0.6, blur: 0.5, iris: 0.3, light: 0.4, pillars: 0.3, cut: 0, zoomout: 0.8};
-const PRE = {pan: -0.12, tilt: -0.12, zoom: -0.1, drop: -0.05, blur: -0.1, iris: 0, light: 0, pillars: 0, cut: 0, zoomout: -0.1};
+const D = {pan: 0.62, tilt: 0.72, zoom: 0.75, drop: 0.6, blur: 0.5, iris: 0.3, light: 0.4, pillars: 0.3, cut: 0, zoomout: 0.8, shrink: 0.6};
+const PRE = {pan: -0.12, tilt: -0.12, zoom: -0.1, drop: -0.05, blur: -0.1, iris: 0, light: 0, pillars: 0, cut: 0, zoomout: -0.1, shrink: -0.1};
 
 // o: {t0, t1, in, out, focusIn:[x,y], focusOut:[x,y], push}
 export function shot(world, o) {
@@ -85,6 +85,9 @@ export function shot(world, o) {
     } else if (OUT === 'zoomout') {
       const k = E.io(ko);
       s *= lerp(1, 0.3, k); op *= 1 - clamp((ko - 0.4) * 2.5);
+    } else if (OUT === 'shrink') {
+      const k = E.io(ko);
+      s *= lerp(1, 0.84, k); op *= 1 - E.in(ko); bl += k * 6;
     } else if (OUT === 'drop' || OUT === 'blur' || OUT === 'pillars') {
       const k = E.out(ko);
       op *= 1 - k; bl += k * (OUT === 'drop' ? 6 : 10); s *= 1 - 0.04 * k;
@@ -161,10 +164,85 @@ export function iris(base, over, spans) {
         const ko = prog(t, a.t1, a.t1 + 0.14);
         if (ko > 0) {
           const r = 30 + (R - 30) * E.in(ko);
-          dk.style.clipPath = `polygon(evenodd, 0px 0px, 1080px 0px, 1080px 1920px, 0px 1920px, 0px 0px, ${dia(540, 1000, r)})`;
+          // a hole without a seam: walk down to the diamond, round it the other way, walk back, then the frame
+          const cy = 1000;
+          dk.style.clipPath = `polygon(540px 0px, 540px ${cy - r}px, ${540 - r}px ${cy}px, 540px ${cy + r}px, ${540 + r}px ${cy}px, 540px ${cy - r}px, 540px 0px, 1080px 0px, 1080px 1920px, 0px 1920px, 0px 0px)`;
           dk.style.display = ko >= 1 ? 'none' : '';
         } else dk.style.clipPath = 'none';
       } else dk.style.display = 'none';
+    },
+  };
+}
+
+// ------------------------------------------------------------------------------------------------
+// carried subjects: an object of one shot travels (and changes shape) to become an object of the next.
+// screenAt maps a point of a shot to the frame at time t (the shot's camera pose applied).
+export function screenAt(S, t, x, y) {
+  const p = S.pose(t);
+  const a = (p.r * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
+  const dx = (x - p.fx) * p.s, dy = (y - p.fy) * p.s;
+  return {x: p.x + p.fx + dx * c - dy * s, y: p.y + p.fy + dx * s + dy * c, s: p.s, r: p.r};
+}
+const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+const mixHex = (a, b, k) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], k))).join(',')})`; };
+
+// a morphing box: keys [[t, {x, y, w, h, r, c, o, rot}], ...]; html0 fades out early, html1 fades in late
+export function bridge(layer, o) {
+  const e = h('div', 'abs');
+  css(e, {overflow: 'hidden', boxShadow: o.shadow ?? '0 26px 54px rgba(13,31,79,.22)', transformOrigin: '50% 50%'});
+  const L0 = h('div', ''), L1 = h('div', '');
+  for (const L of [L0, L1]) css(L, {position: 'absolute', inset: '0', display: 'flex', alignItems: 'center', justifyContent: 'center'});
+  if (o.html) L0.innerHTML = o.html; // constant content (no crossfade)
+  else if (o.html0) L0.innerHTML = o.html0;
+  if (o.html1) L1.innerHTML = o.html1;
+  e.append(L0, L1);
+  layer.appendChild(e);
+  const K = o.keys, T0 = K[0][0], T1 = K[K.length - 1][0];
+  const ease = o.ease || E.io;
+  if (o.snd !== false) cue(o.snd || 'carry', T0, {dur: T1 - T0});
+  return {
+    render(t) {
+      if (t < T0 || t > T1 + (o.hold ?? 0.12)) { e.style.display = 'none'; return; }
+      e.style.display = '';
+      let i = 0;
+      while (i < K.length - 2 && t > K[i + 1][0]) i++;
+      const [ta, A] = K[i], [tb, Bk] = K[Math.min(i + 1, K.length - 1)];
+      const u = tb > ta ? ease(prog(t, ta, tb)) : 1;
+      const v = (k, d) => lerp(A[k] ?? d, Bk[k] ?? A[k] ?? d, u);
+      let x = v('x', 540), y = v('y', 960);
+      if (Bk.arc) y -= Math.sin(Math.PI * u) * Bk.arc;
+      const w = v('w', 100), hh = v('h', 100), r = v('r', 10), rot = v('rot', 0), op = v('o', 1);
+      const P = prog(t, T0, T1);
+      const hold = t > T1 ? 1 - prog(t, T1, T1 + (o.hold ?? 0.12)) : 1;
+      css(e, {width: w.toFixed(1) + 'px', height: hh.toFixed(1) + 'px', borderRadius: Math.min(r, w / 2, hh / 2).toFixed(1) + 'px',
+        background: A.c && Bk.c ? mixHex(A.c, Bk.c, u) : A.c || '', opacity: (op * hold).toFixed(3),
+        transform: `translate(${(x - w / 2).toFixed(1)}px, ${(y - hh / 2).toFixed(1)}px) rotate(${rot.toFixed(2)}deg)`});
+      L0.style.opacity = (o.html ? 1 : 1 - clamp(P * 2.6)).toFixed(3);
+      L1.style.opacity = clamp((P - 0.55) * 2.4).toFixed(3);
+    },
+  };
+}
+
+// a morphing line: a polyline whose points travel from `from` to `to` (same count), colour and width blend
+export function bridgeLine(layer, o) {
+  const NSs = 'http://www.w3.org/2000/svg';
+  const s = document.createElementNS(NSs, 'svg');
+  s.setAttribute('width', 1080); s.setAttribute('height', 1920);
+  s.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
+  const pl = document.createElementNS(NSs, 'polyline');
+  pl.setAttribute('fill', 'none'); pl.setAttribute('stroke-linecap', 'round'); pl.setAttribute('stroke-linejoin', 'round');
+  s.appendChild(pl);
+  layer.appendChild(s);
+  if (o.snd !== false) cue(o.snd || 'carry', o.t0, {dur: o.t1 - o.t0});
+  return {
+    render(t) {
+      if (t < o.t0 || t > o.t1 + (o.hold ?? 0.12)) { s.style.display = 'none'; return; }
+      s.style.display = '';
+      const u = (o.ease || E.io)(prog(t, o.t0, o.t1));
+      pl.setAttribute('points', o.from.map(([x, y], i) => `${lerp(x, o.to[i][0], u).toFixed(1)},${lerp(y, o.to[i][1], u).toFixed(1)}`).join(' '));
+      pl.setAttribute('stroke', mixHex(o.c0, o.c1, u));
+      pl.setAttribute('stroke-width', lerp(o.w0, o.w1, u).toFixed(1));
+      s.style.opacity = (t > o.t1 ? 1 - prog(t, o.t1, o.t1 + (o.hold ?? 0.12)) : 1).toFixed(3);
     },
   };
 }

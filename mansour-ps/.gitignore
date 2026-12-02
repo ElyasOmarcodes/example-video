@@ -10,3 +10,8 @@ audio/music/175.mp3
 audio/music/440.mp3
 audio/music/480.mp3
 audio/music/587.mp3
+hf/assets/
+hf/style.css
+hf/bundle.js
+hf/renders/
+hf/.hyperframes/

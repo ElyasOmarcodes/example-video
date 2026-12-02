@@ -3,7 +3,7 @@
 import {E, clamp, prog, lerp, h, css, spring, cue} from './util.js';
 import {item, shape, typing} from './kit.js';
 import {draw, pointer, stamp, pillars, check, fracture, burst, scale, flip, ICONS, C} from './fx.js';
-import {shot} from './shots.js';
+import {shot, bridge, bridgeLine, screenAt} from './shots.js';
 
 const I = (vb, body) => `<svg viewBox="${vb}" width="100%" height="100%" style="overflow:visible">${body}</svg>`;
 const IC = {
@@ -120,7 +120,7 @@ function tower(o) {
 }
 
 // ================================================================================================
-export function buildScenes(world, TL, LEAD, VE) {
+export function buildScenes(world, TL, LEAD, VE, CL) {
   const beats = TL.beats, words = TL.words;
   const BI = {};
   beats.forEach((b, i) => { BI[b.id] = {...b, we: i + 1 < beats.length ? beats[i + 1].w : words.length}; });
@@ -132,13 +132,14 @@ export function buildScenes(world, TL, LEAD, VE) {
     console.warn('WT miss', id, s);
     return b.t;
   };
-  const S = [];
+  const S = [], SH = {}, BR = [];
   const mkShot = (o) => { const s = shot(world, o); S.push(s); return s; };
   const FULL = {x: 540, y: 960, w: 1080, h: 1920};
 
   // ---------------------------------------------------------------- 1. the split tree (title)
   {
     const s = mkShot({t0: LEAD - 0.6, t1: B('T.d'), in: 'cut', out: 'pan', push: 0.05});
+    SH.tree = s;
     const a = B('T.a'), tb = WT('T.a', 'انشعاب');
     s.add(draw('M540 1530 L540 1172', {...FULL, t0: a - 0.3, dur: 0.85, color: C.ink, width: 12, tipColor: C.ink, dotR: 17}));
     s.add(tagp('مقاومت جبهه', {x: 360, y: 1452, t0: a + 0.45, cls: ''}));
@@ -162,9 +163,11 @@ export function buildScenes(world, TL, LEAD, VE) {
   {
     const t0 = B('T.d'), t1 = B('I1');
     const s = mkShot({t0, t1, in: 'pan', out: 'tilt', push: 0.04, quiet: true});
-    const y0 = 1150, X0 = 1010, X1 = 90, d0 = t0 + 0.25, dd = 2.2;
+    SH.forks = s;
+    const y0 = 1150, X0 = 1010, X1 = 90, d0 = t0 + 0.95, dd = 1.6;
     const at = (x) => d0 + dd * ((X0 - x) / (X0 - X1));
-    s.add(draw(`M${X0} ${y0} L${X1} ${y0}`, {...FULL, t0: d0, dur: dd, ease: E.lin, dash: [26, 16], width: 10, color: C.ink, tipColor: C.blue, dotR: 15}));
+    // the line itself arrives as the headline's kashida falling into place (see the links below)
+    s.add(draw(`M${X0} ${y0} L${X1} ${y0}`, {...FULL, t0: t0 + 0.84, dur: 0.1, ease: E.lin, dash: [26, 16], width: 10, color: C.ink, tipColor: C.blue, dotR: 15, snd: false}));
     s.add(lbl('د مخالفینو لیکې', {x: 880, y: y0 + 78, t0: d0 + 0.2, cls: 'sm'}));
     const forks = [[850, -1], [650, 1], [455, -1]];
     forks.forEach(([x, dir], i) => {
@@ -183,6 +186,7 @@ export function buildScenes(world, TL, LEAD, VE) {
   {
     const t0 = B('I1'), t1 = B('I6');
     const s = mkShot({t0, t1, in: 'tilt', out: 'iris', push: 0.03, pre: 0.6});
+    SH.org = s;
     // the swoosh: one big navy stroke running from the old frame into this one as the camera tilts up
     s.add(draw('M1230 140 C 880 150, 560 340, 470 760 C 400 1100, 560 1280, 760 1420 C 900 1520, 1000 1640, 1240 1700',
       {x: 540, y: -1280 + 1600, w: 1080, h: 3200, t0: t0 - 0.45, dur: 0.95, ease: E.io, color: C.navy, width: 66, tip: false, dot: false, snd: 'swoosh', erase: [t0 + 0.55, 0.55]}));
@@ -198,6 +202,7 @@ export function buildScenes(world, TL, LEAD, VE) {
       ghost.style.opacity = (0.9 * E.out(prog(t, tJ + 0.3, tJ + 0.8))).toFixed(3);
       row1.style.opacity = (0.35 + 0.65 * E.out(prog(t, tLead - 0.1, tLead + 0.4))).toFixed(3);
       row1.style.transform = `translateX(${(-30 * (1 - E.out(prog(t, tLead - 0.1, tLead + 0.4)))).toFixed(1)}px)`;
+      row1.style.visibility = t >= t1 - 0.15 ? 'hidden' : '';
     }}));
     // the second member arrives, is pointed at, then lifts out of the card and drops below it
     const tI2 = WT('I2', 'عبدالحفیظ');
@@ -213,7 +218,8 @@ export function buildScenes(world, TL, LEAD, VE) {
     cue('morph', tI4);
     const cardB = box(840, 330, `<div class="hdr b">${icon(ICONS.shield(), 56)}<span>مقاومت اسلامي جبهه</span></div>
       <div class="nm" style="position:absolute;left:40px;right:40px;top:170px;height:104px;box-shadow:none;background:#eef3fd"><span class="av">${ICONS.person(C.navy2)}</span><span>عبدالحفیظ منصور</span></div>`);
-    s.add(it(cardB, {x: 540, y: 1340, t0: tI4 + 0.5, in: 'fade', din: 0.3, snd: false}));
+    const rowB = cardB.querySelector('.nm');
+    s.add(it(cardB, {x: 540, y: 1340, t0: tI4 + 0.5, in: 'fade', din: 0.3, snd: false, tick: (t) => { rowB.style.visibility = t >= t1 - 0.15 ? 'hidden' : ''; }}));
     s.add(tagp('نوی جریان', {x: 860, y: 1172, t0: WT('I5', 'نوي'), cls: 'b'}));
     s.add(stamp('اعلان', {x: 286, y: 1424, t0: WT('I5', 'اعلان') - 0.2, size: 76, rot: -9}));
   }
@@ -222,14 +228,15 @@ export function buildScenes(world, TL, LEAD, VE) {
   {
     const t0 = B('I6'), t1 = B('I7');
     const s = mkShot({t0, t1, in: 'iris', out: 'light', push: 0.04});
+    SH.dark = s;
     const person = (name, c, txt) => box(390, 500, `<div style="position:absolute;left:50%;top:56px;width:220px;height:220px;margin-left:-110px;border-radius:50%;background:${c};overflow:hidden">
         <div style="position:absolute;left:35px;top:40px;width:150px;height:190px">${ICONS.person(txt)}</div></div>
       <div class="lbl md" style="position:absolute;left:0;right:0;top:330px;font-size:${name.length > 11 ? 40 : 46}px">${name}</div>
       <div style="position:absolute;left:50%;top:420px;width:120px;height:8px;margin-left:-60px;border-radius:4px;background:${c === C.pale ? C.navy : C.blue}"></div>`);
     const tc = WT('I6', 'ژورو');
-    s.add(it(person('احمد مسعود', C.pale, C.navy2), {x: 300, y: 1070, t0: t0 + 0.38, in: 'up', snd: 'card', rk: [[0, -16], [t0 + 0.4, -4]], path: [[tc + 0.35, {x: 262, y: 1070}]], pd: 1.2}));
-    s.add(it(person('عبدالحفیظ منصور', '#c9d9ff', C.blue), {x: 780, y: 1070, t0: t0 + 0.55, in: 'up', snd: 'card', rk: [[0, 16], [t0 + 0.57, 4]], path: [[tc + 0.35, {x: 818, y: 1070}]], pd: 1.2}));
-    s.add(draw('M540 690 L516 784 L566 872 L508 968 L562 1066 L516 1168 L572 1276 L526 1372 L548 1480', {...FULL, t0: tc, dur: 0.55, color: '#8fb3ff', width: 9, tip: false, dot: false, snd: 'crack', ease: E.out}));
+    s.add(it(person('احمد مسعود', C.pale, C.navy2), {x: 300, y: 1070, t0: t0 + 0.6, in: 'fade', din: 0.12, snd: false, float: 0, rk: [[0, -4]], path: [[tc + 0.35, {x: 262, y: 1070}]], pd: 1.2}));
+    s.add(it(person('عبدالحفیظ منصور', '#c9d9ff', C.blue), {x: 780, y: 1070, t0: t0 + 0.6, in: 'fade', din: 0.12, snd: false, float: 0, rk: [[0, 4]], path: [[tc + 0.35, {x: 818, y: 1070}]], pd: 1.2}));
+    s.add(draw('M540 690 L516 784 L566 872 L508 968 L562 1066 L516 1168 L572 1276 L526 1372 L548 1480', {...FULL, t0: tc, dur: 0.55, color: '#8fb3ff', width: 9, tip: false, dot: false, snd: 'crack', ease: E.out, t1: t1 - 0.02, dout: 0.02}));
     s.add(burst({x: 540, y: 1070, t0: tc + 0.45, t1: tc + 2, n: 22}));
     s.add(tagp('اختلافات', {x: 540, y: 632, t0: tc + 0.1, cls: 'b'}));
   }
@@ -238,22 +245,26 @@ export function buildScenes(world, TL, LEAD, VE) {
   {
     const t0 = B('I7'), t1 = B('S1');
     const s = mkShot({t0, t1, in: 'light', out: 'pan', push: 0.05});
+    SH.tree2 = s;
     const g = {...FULL, t0: t0 + 0.02, dur: 0.01, snd: false, tip: false};
     s.add(draw('M540 1530 L540 1172', {...g, color: C.mute, width: 10, dotColor: C.mute}));
     s.add(draw('M540 1172 C 540 1040, 300 1010, 292 806', {...g, dash: [30, 18], width: 9, color: '#b6c2d8', dot: false}));
     s.add(draw('M600 1097 C 600 965, 840 935, 848 731', {...g, dash: [30, 18], width: 9, color: '#b6c2d8', dot: false}));
     const tn = WT('I7', 'انشعاب') - 0.25;
-    s.add(draw('M540 1390 C 560 1300, 760 1290, 905 1120', {...FULL, t0: tn, dur: 0.7, dash: [30, 18], width: 12, dot: false}));
-    s.add(diamond({x: 540, y: 1390, d: 36, color: C.blue, t0: tn, snd: false}));
-    s.add(pulse({x: 540, y: 1390, t0: tn + 0.1, t1}));
-    s.add(burst({x: 905, y: 1120, t0: tn + 0.7, t1: tn + 2.2, n: 16}));
-    s.add(tagp('بل انشعاب', {x: 905, y: 1040, t0: tn + 0.75, cls: 'b'}));
+    // the new branch is the rift of the dark scene straightening into place (see the links below)
+    const tb_ = t0 + 0.55;
+    s.add(draw('M540 1390 C 560 1300, 760 1290, 905 1120', {...FULL, t0: tb_, dur: 0.01, dash: [30, 18], width: 12, dot: false, tip: false, snd: false}));
+    s.add(diamond({x: 540, y: 1390, d: 36, color: C.blue, t0: tb_, snd: false}));
+    s.add(pulse({x: 540, y: 1390, t0: tb_ + 0.05, t1}));
+    s.add(burst({x: 905, y: 1120, t0: tb_ + 0.05, t1: tb_ + 1.6, n: 16}));
+    s.add(tagp('بل انشعاب', {x: 905, y: 1040, t0: Math.max(tb_ + 0.4, tn + 0.25), cls: 'b'}));
   }
 
   // ---------------------------------------------------------------- 6. what lies behind: three hidden reasons
   {
     const t0 = B('S1'), t1 = B('S1.c');
-    const s = mkShot({t0, t1, in: 'pan', out: 'drop', push: 0.03});
+    const s = mkShot({t0, t1, in: 'pan', out: 'blur', push: 0.03});
+    SH.behind = s;
     const X = [852, 540, 228], Y = 1090;
     const fills = [
       [WT('S1.a', 'مشرتابه'), IC.chair(), 'مشرتابه'],
@@ -270,7 +281,7 @@ export function buildScenes(world, TL, LEAD, VE) {
       css(cd, {position: 'absolute', inset: '0'});
       e.append(ph, cd);
       cue('flip', tf);
-      s.add(it(e, {x, y: Y, t0: t0 + 0.35 + i * 0.12, in: 'pop', float: 5, tick: (t) => {
+      s.add(it(e, {x, y: Y, t0: t0 + 0.35 + i * 0.12, t1: t1 - 0.1, dout: 0.05, in: 'pop', float: 3, tick: (t) => {
         const f = prog(t, tf - 0.1, tf + 0.35);
         const ang = f < 0.5 ? f * 180 : (f - 1) * 180;
         ph.style.display = f < 0.5 ? '' : 'none';
@@ -278,10 +289,6 @@ export function buildScenes(world, TL, LEAD, VE) {
         e.style.transform = `perspective(1200px) rotateY(${ang.toFixed(1)}deg)`;
       }}));
     });
-    // the magnifier sweeps across the hidden reasons
-    const mag = box(210, 210, IC.mag(), '');
-    s.add(it(mag, {x: 1010, y: 1260, t0: t0 + 0.2, t1: t0 + 3.2, in: 'pop', float: 0, snd: 'soft',
-      path: [[t0 + 0.4, {x: 870, y: 1120}], [t0 + 1.2, {x: 560, y: 1120}], [t0 + 2.0, {x: 250, y: 1120}], [t0 + 2.7, {x: 120, y: 1330, o: 0}]], pd: 0.75}));
     const tn = WT('S1.b', 'ناندریو');
     X.forEach((x, i) => s.add(draw(`M${x} 1272 C ${x} 1360, 540 1330, 540 1410`, {...FULL, t0: tn - 0.1 + i * 0.08, dur: 0.6, dash: [16, 11], width: 7, color: C.blue, tip: false, dot: false, snd: i ? false : 'draw'})));
     s.add(diamond({x: 540, y: 1414, d: 36, color: C.navy, t0: tn + 0.4, snd: 'pop'}));
@@ -291,14 +298,15 @@ export function buildScenes(world, TL, LEAD, VE) {
   // ---------------------------------------------------------------- 7. the information sheet (paper drop)
   {
     const t0 = B('S1.c'), t1 = B('S1.d');
-    const s = mkShot({t0, t1, in: 'drop', out: 'zoom', focusOut: [540, 1180], push: 0.03});
+    const s = mkShot({t0, t1, in: 'cut', out: 'zoom', focusOut: [540, 1180], push: 0.03});
+    SH.paper = s;
     const lines = [0, 1, 2, 3, 4, 5].map((i) => `<div class="ph${i === 3 ? ' b' : ''}" style="position:absolute;right:60px;top:${300 + i * 62}px;width:${[520, 470, 540, 430, 500, 300][i]}px;transform-origin:100% 50%"></div>`).join('');
     const pp = box(680, 800, `<div style="position:absolute;right:60px;top:64px;display:flex;align-items:center;gap:16px;font:950 60px Quds;color:${C.blue}"><i style="width:20px;height:20px;background:${C.ink};transform:rotate(45deg);display:block"></i>هندوکش‌غږ</div>
       <div style="position:absolute;right:60px;top:170px;width:560px;height:3px;background:#e1e7f2"></div>${lines}
       <div class="tagp b" style="position:absolute;left:60px;bottom:60px">معلومات</div>`, 'paper');
     const ph = [...pp.querySelectorAll('.ph')];
-    s.add(it(pp, {x: 540, y: 1080, t0: t0 - 0.02, in: 'fade', din: 0.05, snd: 'paper', float: 3, rk: [[0, -3]], tick: (t) => {
-      ph.forEach((p, i) => { p.style.transform = `scaleX(${E.out(prog(t, t0 + 0.5 + i * 0.12, t0 + 1.0 + i * 0.12)).toFixed(3)})`; });
+    s.add(it(pp, {x: 540, y: 1080, t0: t0 + 0.48, in: 'fade', din: 0.12, snd: false, float: 0, rk: [[0, -3]], tick: (t) => {
+      ph.forEach((p, i) => { p.style.transform = `scaleX(${E.out(prog(t, t0 + 0.75 + i * 0.12, t0 + 1.25 + i * 0.12)).toFixed(3)})`; });
     }}));
     s.add(pointer([120, 1560], [300, 1300], {t0: WT('S1.c', 'معلوماتو'), t1: t1}));
   }
@@ -307,15 +315,16 @@ export function buildScenes(world, TL, LEAD, VE) {
   {
     const t0 = B('S1.d'), t1 = B('S1.g');
     const s = mkShot({t0, t1, in: 'zoom', focusIn: [540, 1180], out: 'blur', push: 0.04});
+    SH.nodes = s;
     const node = (svg, name, o) => {
       const e = h('div', '', `<div class="node">${svg}</div><div class="nodel" style="margin-top:22px">${name}</div>`);
       css(e, {display: 'flex', flexDirection: 'column', alignItems: 'center'});
       return it(e, {in: 'pop', float: 5, ...o});
     };
-    s.add(node(IC.person(C.navy2), 'احمد مسعود', {x: 540, y: 850, t0: t0 + 0.35}));
+    s.add(node(IC.person(C.navy2), 'احمد مسعود', {x: 540, y: 850, t0: t0 + 0.35, t1: t1 - 0.1, dout: 0.05, float: 0}));
     const tI = WT('S1.d', 'ایران'), tX = WT('S1.d', 'خرابېدل');
     s.add(link([606, 1040], [790, 1215], {t0: tI + 0.15, dur: 0.5, brk: tX + 0.1, width: 10}));
-    s.add(node(IC.globe(), 'ایران', {x: 846, y: 1330, t0: tI}));
+    s.add(node(IC.globe(), 'ایران', {x: 846, y: 1330, t0: tI, t1: t1 - 0.1, dout: 0.05, float: 0}));
     const xm = h('div', 'x', '<svg viewBox="0 0 24 24" fill="none" stroke="#2a62e8" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>');
     s.add(it(xm, {x: 698, y: 1128, t0: tX + 0.25, in: 'pop', snd: false}));
     s.add(burst({x: 698, y: 1128, t0: tX + 0.12, t1: tX + 1.6, n: 16}));
@@ -338,7 +347,8 @@ export function buildScenes(world, TL, LEAD, VE) {
   // ---------------------------------------------------------------- 9. reports; the money tower topples
   {
     const t0 = B('S1.g'), t1 = B('S1.i');
-    const s = mkShot({t0, t1, in: 'blur', out: 'zoom', focusOut: [540, 1100], push: 0.03});
+    const s = mkShot({t0, t1, in: 'blur', out: 'blur', push: 0.03});
+    SH.money = s;
     const tH = B('S1.h');
     const docs = h('div', '');
     css(docs, {width: '360px', height: '330px'});
@@ -347,7 +357,8 @@ export function buildScenes(world, TL, LEAD, VE) {
       css(d, {position: 'absolute', width: '210px', height: '270px', left: 60 + i * 34 + 'px', top: 20 + i * 8 + 'px', transform: `rotate(${r}deg)`});
       docs.appendChild(d);
     });
-    s.add(it(docs, {x: 760, y: 980, t0: t0 + 0.2, in: 'down', snd: 'paper', path: [[tH, {x: 800, y: 760, s: 0.72}]], pd: 0.8}));
+    s.add(it(docs, {x: 760, y: 980, t0: t0 + 0.2, in: 'down', snd: 'paper', float: 0, path: [[tH, {x: 800, y: 760, s: 0.72}]], pd: 0.8,
+      tick: (t) => { docs.lastChild.style.visibility = t >= t1 - 0.15 ? 'hidden' : ''; }}));
     s.add(lbl('راپورونه', {x: 760, y: 1190, t0: t0 + 0.5, cls: 'md', path: [[tH, {x: 800, y: 905, s: 0.85}]], pd: 0.8}));
     // Massoud — Iran, the link already broken
     const pair = h('div', '', `<div class="node" style="position:absolute;right:0;top:0;width:150px;height:150px;box-shadow:0 14px 30px rgba(13,31,79,.16), inset 0 0 0 6px #dfe8fb"><div style="width:80px;height:80px">${IC.person(C.navy2)}</div></div>
@@ -356,7 +367,7 @@ export function buildScenes(world, TL, LEAD, VE) {
       <div style="position:absolute;right:160px;top:71px;width:40px;height:9px;border-radius:5px;background:${C.ink};transform:rotate(8deg)"></div>
       <div class="lbl sm" style="position:absolute;left:0;width:150px;top:166px">ایران</div><div class="lbl sm" style="position:absolute;right:0;width:150px;top:166px">احمد مسعود</div>`);
     css(pair, {width: '420px', height: '220px'});
-    s.add(it(pair, {x: 290, y: 990, t0: WT('S1.g', 'ایران') - 0.1, in: 'up', path: [[tH, {x: 270, y: 760, s: 0.78}]], pd: 0.8}));
+    s.add(it(pair, {x: 290, y: 990, t0: t0 + 0.5, in: 'fade', din: 0.12, snd: false, float: 0, path: [[tH, {x: 270, y: 760, s: 0.78}]], pd: 0.8}));
     const tS = WT('S1.h', 'ستونزو');
     s.add(tower({x: 540, y: 1540, t0: tH + 0.25, stagger: 0.17, bh: 92, topple: tS,
       blocks: [{w: 420}, {w: 380}, {w: 400, fall: 0, delay: 0}, {w: 350, fall: -1, delay: 0.08}, {w: 330, fall: 1, delay: 0}]}));
@@ -368,12 +379,14 @@ export function buildScenes(world, TL, LEAD, VE) {
   // ---------------------------------------------------------------- 10. the new front's council
   {
     const t0 = B('S1.i'), t1 = B('S2');
-    const s = mkShot({t0, t1, in: 'zoom', focusIn: [540, 1100], out: 'blur', push: 0.03});
+    const s = mkShot({t0, t1, in: 'cut', out: 'blur', push: 0.03});
+    SH.shura = s;
     const cd = box(880, 820, `<div class="hdr b">${icon(ICONS.shield(), 56)}<span>مقاومت اسلامي جبهه</span></div>
       <div class="nm n" style="position:absolute;left:44px;right:44px;top:148px;height:104px"><span class="av">${ICONS.person('#ffffff')}</span><span>عبدالحفیظ منصور</span></div>
       <div style="position:absolute;right:44px;top:288px;display:flex;align-items:center;gap:14px;font:900 46px Quds;color:${C.ink}"><i style="width:16px;height:16px;background:${C.blue};transform:rotate(45deg);display:block"></i>شورا</div>
       <div style="position:absolute;left:44px;right:190px;top:318px;height:3px;background:#dfe6f2"></div>`);
-    s.add(it(cd, {x: 540, y: 1070, t0: t0 + 0.05, in: 'fade', din: 0.1, snd: false, float: 3}));
+    const leadRow = cd.querySelector('.nm');
+    s.add(it(cd, {x: 540, y: 1070, t0: t0 + 0.52, in: 'fade', din: 0.12, snd: false, float: 0, tick: (t) => { leadRow.style.visibility = t >= t1 - 0.05 ? 'hidden' : ''; }}));
     const names = [['S1.j', 'غلام', 'غلام‌الدین کلانتري'], ['S1.k', 'قوماندان', 'قوماندان محمد نبي بیان'], ['S1.l', 'جنرال', 'جنرال احمد خان غوري']];
     names.forEach(([id, w, name], i) => {
       const tt = WT(id, w);
@@ -391,12 +404,13 @@ export function buildScenes(world, TL, LEAD, VE) {
   {
     const t0 = B('S2'), t1 = B('S3');
     const s = mkShot({t0, t1, in: 'pillars', out: 'tilt', push: 0.02});
+    SH.bio = s;
     s.add(pillars({t0: t0 - 0.02, cols: [[78, 108], [1002, 108]], h: 980, base: 1562, stagger: 0.08}));
     const LX = 862;
     const av = h('div', 'node', `<div style="width:84px;height:100px;margin-top:20px">${IC.person(C.navy2)}</div>`);
     css(av, {width: '150px', height: '150px', overflow: 'hidden'});
-    s.add(it(av, {x: LX, y: 690, t0: t0 + 0.4, in: 'pop'}));
-    s.add(lbl('عبدالحفیظ منصور', {x: 560, y: 690, t0: t0 + 0.55, cls: 'md'}));
+    s.add(it(av, {x: LX, y: 690, t0: t0 + 0.55, t1: t1 - 0.1, dout: 0.05, in: 'fade', din: 0.12, snd: false, float: 0}));
+    s.add(lbl('عبدالحفیظ منصور', {x: 560, y: 690, t0: t0 + 0.65, cls: 'md'}));
     const Ys = [920, 1150, 1380];
     const segs = [[765, Ys[0]], [Ys[0], Ys[1]], [Ys[1], Ys[2]]];
     const items = [
@@ -424,28 +438,35 @@ export function buildScenes(world, TL, LEAD, VE) {
   {
     const t0 = B('S3'), t1 = B('S3.a');
     const s = mkShot({t0, t1, in: 'tilt', out: 'blur', push: 0.04, pre: 0.6});
+    SH.face = s;
     s.add(draw('M-160 120 C 260 160, 720 420, 640 820 C 580 1100, 380 1300, 520 1560 C 600 1700, 820 1800, 1240 1760',
       {x: 540, y: -1280 + 1600, w: 1080, h: 3200, t0: t0 - 0.45, dur: 0.95, color: C.navy, width: 66, tip: false, dot: false, snd: 'swoosh', erase: [t0 + 0.55, 0.55]}));
     const c = box(660, 760, `<div style="position:absolute;left:50%;top:210px;width:300px;height:300px;margin-left:-150px;border-radius:50%;background:${C.pale};overflow:hidden;box-shadow:0 0 0 10px #fff, 0 0 0 16px ${C.blue}">
       <div style="position:absolute;left:58px;top:58px;width:184px;height:245px">${IC.person(C.navy2)}</div></div>
       <div class="lbl md" style="position:absolute;left:0;right:0;top:580px;font-size:54px">پخوانۍ څېره</div>`);
-    s.add(it(c, {x: 540, y: 1100, t0: t0 + 0.35, in: 'up'}));
+    s.add(it(c, {x: 540, y: 1100, t0: t0 + 0.6, t1: t1 - 0.05, dout: 0.05, in: 'fade', din: 0.15, snd: false, float: 0}));
     const faces = ['#2a62e8', '#0d1f4f', '#5b8cff'].map((bg) => `<div style="height:100px;display:flex;align-items:center;justify-content:center;gap:16px;background:${bg};color:#fff;font:900 46px Quds;border-radius:18px">نوې جبهه</div>`);
-    s.add(flip(faces, {x: 540, y: 812, t0: t0 + 0.45, w: 500, hh: 100, keys: [t0 + 1.2, t0 + 2.1], in: 'pop'}));
+    s.add(flip(faces, {x: 540, y: 812, t0: t0 + 0.75, t1: t1 - 0.05, dout: 0.1, w: 500, hh: 100, keys: [t0 + 1.35, t0 + 2.2], in: 'pop', float: 0}));
   }
 
   // ---------------------------------------------------------------- 13. five years of structures and announcements
   {
     const t0 = B('S3.a'), t1 = B('S3.c');
-    const s = mkShot({t0, t1, in: 'blur', out: 'zoom', focusOut: [540, 1090], push: 0.035});
+    const s = mkShot({t0, t1, in: 'blur', out: 'blur', push: 0.035});
+    SH.years = s;
     const tP = WT('S3.a', 'پنځو');
     const XS = [880, 710, 540, 370, 200], Y = 1240;
     s.add(draw('M990 1352 L90 1352', {...FULL, t0: t0 + 0.3, dur: 1.2, dash: [20, 13], width: 7, color: C.ink, dotR: 12, tipColor: C.blue}));
+    // the middle year is the face card folded down (see the links); the others fall in around it
+    const fallAt = [tP, tP + 0.14, null, tP + 0.28, tP + 0.42];
     XS.forEach((x, i) => {
       const e = box(150, 150, IC.cal(), '');
-      s.add(it(e, {x, y: Y, t0: tP + i * 0.14, in: 'fade', din: 0.01, snd: 'box', float: 0, tick: (t, el) => {
-        const T = t - tP - i * 0.14;
-        const y = T < 0.32 ? -900 * (1 - E.in(clamp(T / 0.32))) : -Math.abs(Math.sin((T - 0.32) * 15)) * 22 * Math.exp(-(T - 0.32) * 8);
+      const tf = fallAt[i], mid = i >= 1 && i <= 3;
+      s.add(it(e, {x, y: Y, t0: tf ?? t0 + 0.5, t1: mid ? t1 - 0.1 : undefined, dout: 0.05, in: 'fade', din: tf ? 0.01 : 0.1, snd: tf ? 'box' : false, float: 0, tick: (t, el) => {
+        if (tf == null) return;
+        const T = t - tf;
+        const y = T < 0.32 ? -520 * (1 - E.in(clamp(T / 0.32))) : -Math.abs(Math.sin((T - 0.32) * 15)) * 22 * Math.exp(-(T - 0.32) * 8);
+        el.style.opacity = clamp(T / 0.1).toFixed(3);
         el.style.transform = `translateY(${y.toFixed(1)}px) rotate(${(T < 0.32 ? (i % 2 ? 9 : -9) * (1 - T / 0.32) : 0).toFixed(1)}deg)`;
       }}));
     });
@@ -466,19 +487,20 @@ export function buildScenes(world, TL, LEAD, VE) {
   // ---------------------------------------------------------------- 14. names and slogans change; the faces do not
   {
     const t0 = B('S3.c'), t1 = B('S3.e');
-    const s = mkShot({t0, t1, in: 'zoom', focusIn: [540, 1090], out: 'drop', push: 0.035});
+    const s = mkShot({t0, t1, in: 'cut', out: 'blur', push: 0.035});
+    SH.names = s;
     const XS = [870, 540, 210], Y = 1080;
     const tF = WT('S3.d', 'مشري'), tC = WT('S3.d', 'څېرې');
-    const keys = (i) => Array.from({length: 7}, (_, k) => t0 + 0.9 + i * 0.25 + k * 1.45).filter((x) => x < t1);
+    const keys = (i) => Array.from({length: 7}, (_, k) => t0 + 1.2 + i * 0.25 + k * 1.45).filter((x) => x < t1);
     XS.forEach((x, i) => {
-      s.add(it(box(300, 540, ''), {x, y: Y, t0: t0 + 0.2 + i * 0.1, in: 'up', float: 3}));
+      s.add(it(box(300, 540, ''), {x, y: Y, t0: t0 + 0.52, in: 'fade', din: 0.12, snd: false, float: 0}));
       const nf = ['#2a62e8', '#0d1f4f', '#5b8cff', '#13296b'].map((bg) => `<div style="height:84px;display:flex;align-items:center;justify-content:center;background:${bg};color:#fff;font:900 40px Quds;border-radius:14px">نوم</div>`);
       const sf = ['#dfe8fb', '#c9d9ff', '#eef3fd', '#b9c6dc'].map((bg) => `<div style="height:84px;display:flex;align-items:center;justify-content:center;background:${bg};color:${C.navy};font:900 40px Quds;border-radius:14px">شعار</div>`);
-      s.add(flip(nf, {x, y: Y - 180, t0: t0 + 0.35 + i * 0.1, w: 240, hh: 84, keys: keys(i), in: 'pop', float: 3}));
-      s.add(flip(sf, {x, y: Y + 180, t0: t0 + 0.45 + i * 0.1, w: 240, hh: 84, keys: keys(i).map((k) => k + 0.6), in: 'pop', float: 3}));
+      s.add(flip(nf, {x, y: Y - 180, t0: t0 + 0.7 + i * 0.1, w: 240, hh: 84, keys: keys(i), in: 'pop', float: 0}));
+      s.add(flip(sf, {x, y: Y + 180, t0: t0 + 0.8 + i * 0.1, w: 240, hh: 84, keys: keys(i).map((k) => k + 0.6), in: 'pop', float: 0}));
       const av = h('div', '', `<div style="position:absolute;left:28px;top:26px;width:104px;height:140px">${IC.person(C.navy2)}</div>`);
       css(av, {width: '160px', height: '160px', borderRadius: '50%', background: C.pale, overflow: 'hidden', boxShadow: `0 0 0 6px #fff, 0 0 0 10px ${C.blue}`});
-      s.add(it(av, {x, y: Y, t0: tF + i * 0.12, in: 'pop', float: 3, snd: i ? false : 'pop'}));
+      s.add(it(av, {x, y: Y, t0: tF + i * 0.12, t1: t1 - 0.1, dout: 0.05, in: 'pop', float: 0, snd: i ? false : 'pop'}));
     });
     s.add(draw('M790 1080 L620 1080 M460 1080 L290 1080', {...FULL, t0: tC, dur: 0.5, dash: [12, 9], width: 6, color: C.blue, tip: false, dot: false}));
     s.add(tagp('هماغه پخوانۍ څېرې', {x: 540, y: 1430, t0: tC + 0.2, cls: 'b'}));
@@ -487,18 +509,19 @@ export function buildScenes(world, TL, LEAD, VE) {
   // ---------------------------------------------------------------- 15. the tug over power and money
   {
     const t0 = B('S3.e'), t1 = B('S3.f');
-    const s = mkShot({t0, t1, in: 'drop', out: 'blur', push: 0.04});
+    const s = mkShot({t0, t1, in: 'cut', out: 'blur', push: 0.04});
+    SH.tug = s;
     const C0 = [540, 1090];
     const core = box(340, 340, `<div style="position:absolute;left:44px;top:40px;width:170px;height:200px">${IC.chair()}</div><div style="position:absolute;right:30px;bottom:40px;width:130px;height:120px">${IC.coins()}</div>`, 'card');
     css(core, {borderRadius: '50%'});
     const tW = WT('S3.e', 'واک');
-    s.add(it(core, {x: C0[0], y: C0[1], t0: t0 + 0.3, in: 'pop', tick: (t, el) => { el.style.transform = `translate(${(t > tW ? 5 * Math.sin(t * 23) * Math.exp(-((t - tW) % 1.5) * 2) : 0).toFixed(1)}px, 0)`; }}));
+    s.add(it(core, {x: C0[0], y: C0[1], t0: t0 + 0.3, t1: t1 - 0.1, dout: 0.05, in: 'pop', float: 0, tick: (t, el) => { el.style.transform = `translate(${(t > tW ? 5 * Math.sin(t * 23) * Math.exp(-((t - tW) % 1.5) * 2) : 0).toFixed(1)}px, 0)`; }}));
     s.add(tagp('واک او مالي امکانات', {x: 540, y: 850, t0: tW, cls: 'b'}));
     const P = [[170, 1010], [910, 1010], [540, 1480]];
     P.forEach(([x, y], i) => {
       const tp = t0 + 0.5 + i * 0.15;
       const e = box(160, 185, IC.person(i === 1 ? C.blue : C.navy2), '');
-      s.add(it(e, {x, y, t0: tp, in: 'pop', float: 5}));
+      s.add(it(e, {x, y, t0: Math.max(t0 + 0.55, tp), in: 'fade', din: 0.15, snd: false, float: 0}));
       // a taut rope from the core to each man, pulling
       const dx = x - C0[0], dy = y - C0[1], L = Math.hypot(dx, dy);
       const ax = C0[0] + dx / L * 190, ay = C0[1] + dy / L * 190, bx = x - dx / L * 115, by = y - dy / L * 115;
@@ -515,9 +538,10 @@ export function buildScenes(world, TL, LEAD, VE) {
   // ---------------------------------------------------------------- 16. every group splits into parts
   {
     const t0 = B('S3.f'), t1 = B('S4');
-    const s = mkShot({t0, t1, in: 'blur', out: 'pan', push: 0.04});
+    const s = mkShot({t0, t1, in: 'cut', out: 'pan', push: 0.04});
+    SH.split = s;
     const tv = WT('S3.f', 'وېشل');
-    s.add(fracture({x: 540, y: 1080, t0: t0 + 0.2, w: 640, h: 330, cls: 'blk', crackAt: WT('S3.f', 'برخو') - 0.1, splitAt: tv, spread: 6,
+    s.add(fracture({x: 540, y: 1080, t0: t0 + 0.5, in: 'fade', din: 0.1, snd: false, w: 640, h: 330, cls: 'blk', crackAt: WT('S3.f', 'برخو') - 0.1, splitAt: tv, spread: 6,
       html: `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:30px;font:950 110px Quds;color:#fff"><div style="width:130px;height:110px">${IC.people()}</div>ډله</div>`,
       crack: 'M330 0 L300 90 L360 170 L310 250 L340 330 M0 150 L120 170 L210 140 L310 170 M340 175 L460 200 L560 160 L640 190',
       pieces: [[[0, 0], [51, 0], [47, 27], [48, 51], [33, 51], [19, 42], [0, 45]], [[51, 0], [100, 0], [100, 58], [87, 48], [72, 61], [53, 53], [56, 51], [47, 27]], [[0, 45], [19, 42], [33, 51], [48, 51], [56, 51], [48, 76], [53, 100], [0, 100]], [[56, 51], [53, 53], [72, 61], [87, 48], [100, 58], [100, 100], [53, 100], [48, 76]]]}));
@@ -528,9 +552,10 @@ export function buildScenes(world, TL, LEAD, VE) {
   {
     const t0 = B('S4'), t1 = B('S4.b');
     const s = mkShot({t0, t1, in: 'pan', out: 'blur', push: 0.02});
+    SH.list = s;
     const tA = B('S4.a');
     s.add(draw('M650 900 C 650 760, 430 740, 420 880 C 410 990, 540 1010, 540 1120 L540 1190', {...FULL, t0: t0 + 0.3, dur: 0.9, width: 30, color: C.ink, tipColor: C.blue, tipSize: 34, dotR: 0, t1: tA, dout: 0.3}));
-    s.add(diamond({x: 540, y: 1290, d: 46, color: C.blue, t0: t0 + 1.15, t1: tA, snd: false}));
+    s.add(diamond({x: 540, y: 1290, d: 46, color: C.blue, t0: t0 + 1.15, t1: tA, snd: false, in: 'fade', din: 0.06}));
     s.add(pulse({x: 540, y: 1050, t0: t0 + 1.2, t1: tA, per: 1.6, r0: 2, r1: 4, color: C.blue}));
     const rows = [
       ['S4.1', IC.chair(), 'د مشرتابه او واک پر سر سیالي'],
@@ -544,7 +569,7 @@ export function buildScenes(world, TL, LEAD, VE) {
       rows.map((r, i) => `<div style="position:absolute;left:40px;right:40px;top:${42 + i * RH + RH}px;height:2px;background:${i < 4 ? '#e3e9f4' : 'transparent'}"></div>`).join(''), 'paper');
     const hl = pp.querySelector('.hlrow');
     const ts = rows.map(([id]) => B(id));
-    s.add(it(pp, {x: 40, y: 300, s: 1.25, t0: tA - 0.1, in: 'fade', din: 0.05, snd: 'paper', float: 2, rk: [[0, -14], [tA, -1.5]],
+    s.add(it(pp, {x: 40, y: 300, s: 1.25, t0: tA - 0.1, t1: t1 - 0.1, dout: 0.05, in: 'fade', din: 0.05, snd: 'paper', float: 0, rk: [[0, -14], [tA, -1.5]],
       path: [[tA - 0.1, {x: 540, y: PY, s: 1}, 0.6]], tick: (t) => {
         let yk = -1;
         ts.forEach((tt, i) => { if (t >= tt) yk = yk < 0 ? i : lerp(yk, i, E.io(prog(t, tt, tt + 0.45))); });
@@ -556,21 +581,22 @@ export function buildScenes(world, TL, LEAD, VE) {
       const tt = B(id);
       const ph = h('div', '', `<div class="ph" style="width:${[460, 420, 380, 440, 400][i]}px"></div>`);
       s.add(it(ph, {x: 520, y, t0: tA + 0.4 + i * 0.1, t1: tt - 0.05, dout: 0.25, in: 'fade', float: 0, snd: false, rk: [[0, -1.5]]}));
-      s.add(check({x: 920, y, t0: tA + 0.35 + i * 0.1, tick: tt + 0.55, float: 0}));
+      s.add(check({x: 920, y, t0: tA + 0.35 + i * 0.1, t1: t1 - 0.1, dout: 0.08, tick: tt + 0.55, float: 0}));
       const ic = box(80, 80, svg, '');
-      s.add(it(ic, {x: 810, y, t0: tt + 0.05, in: 'pop', float: 0, snd: false}));
+      s.add(it(ic, {x: 810, y, t0: tt + 0.05, t1: t1 - 0.1, dout: 0.08, in: 'pop', float: 0, snd: false}));
       const tx = h('div', '', text);
       css(tx, {font: '800 40px Quds', color: C.ink, whiteSpace: 'nowrap', width: '600px', textAlign: 'right'});
-      s.add(it(tx, {x: 430, y, t0: tt, in: 'side', from: 70, float: 0, snd: false}));
+      s.add(it(tx, {x: 430, y, t0: tt, t1: t1 - 0.1, dout: 0.08, in: 'side', from: 70, float: 0, snd: false}));
     });
   }
 
   // ---------------------------------------------------------------- 18. instead of one front, many small streams
   {
     const t0 = B('S4.b'), t1 = B('S5');
-    const s = mkShot({t0, t1, in: 'blur', out: 'tilt', push: 0.03});
+    const s = mkShot({t0, t1, in: 'cut', out: 'tilt', push: 0.03});
+    SH.unity = s;
     const tZ = WT('S4.b', 'ځای'), tK = WT('S4.c', 'کوچني');
-    s.add(fracture({x: 540, y: 1000, t0: t0 + 0.25, w: 760, h: 320, cls: 'blk', crackAt: tZ + 0.35, splitAt: tK, spread: 7,
+    s.add(fracture({x: 540, y: 1000, t0: t0 + 0.5, in: 'fade', din: 0.1, snd: false, w: 760, h: 320, cls: 'blk', crackAt: tZ + 0.35, splitAt: tK, spread: 7,
       html: `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:34px;font:950 84px Quds;color:#fff"><div style="width:110px;height:130px">${IC.shield()}</div>واحده جبهه</div>`,
       crack: 'M250 0 L280 110 L230 200 L260 320 M520 0 L490 120 L540 210 L500 320 M0 160 L250 160 M260 170 L500 175 M510 165 L760 150',
       pieces: [[[0, 0], [33, 0], [37, 34], [30, 50], [0, 50]], [[33, 0], [68, 0], [64, 37], [71, 54], [34, 53], [30, 50], [37, 34]], [[68, 0], [100, 0], [100, 47], [71, 54], [64, 37]], [[0, 50], [30, 50], [34, 53], [30, 62], [34, 100], [0, 100]], [[34, 53], [71, 54], [66, 100], [34, 100], [30, 62]], [[71, 54], [100, 47], [100, 100], [66, 100]]]}));
@@ -613,6 +639,7 @@ export function buildScenes(world, TL, LEAD, VE) {
   {
     const t0 = B('S5.d'), t1 = B('S6');
     const s = mkShot({t0, t1, in: 'zoomout', out: 'iris', push: 0.03});
+    SH.scale = s;
     const tE = WT('S5.e', 'نویو');
     const drops = [0, 1, 2, 3, 4, 5].map((i) => ['L', tE + 0.1 + i * 0.45, i % 2 ? 70 : 84, 56]);
     const tilt = [[0, 0], [t0 + 1.0, 4], [t0 + 2.0, 1], ...drops.map(([, tt], i) => [tt + 0.32, -3 - i * 2.4])];
@@ -633,9 +660,11 @@ export function buildScenes(world, TL, LEAD, VE) {
   {
     const t0 = B('S6'), t1 = B('S6.b');
     const s = mkShot({t0, t1, in: 'iris', out: 'light', push: 0.05});
+    SH.dark2 = s;
     const L1 = B('S6.a') + 0.1, L2 = WT('S6.a', 'نوې'), L3 = WT('S6.a', 'انشعابونو'), L4 = WT('S6.a', 'دوام');
     const g = {...FULL, dot: false, tipColor: '#ffffff'};
-    s.add(draw('M540 1540 L540 1300', {...g, t0: L1, dur: 0.55, color: '#ffffff', width: 12, dot: true, dotColor: '#9fc0ff'}));
+    void L1;
+    s.add(draw('M540 1540 L540 1300', {...g, t0: t0 + 0.55, dur: 0.01, color: '#ffffff', width: 12, dot: true, dotColor: '#9fc0ff', tip: false, snd: false}));
     const lv = [
       [L2, [[540, 1300, 360, 1110], [540, 1300, 720, 1110]]],
       [L3, [[360, 1110, 250, 930], [360, 1110, 450, 930], [720, 1110, 630, 930], [720, 1110, 830, 930]]],
@@ -645,19 +674,21 @@ export function buildScenes(world, TL, LEAD, VE) {
       s.add(draw(`M${x0} ${y0} C ${x0} ${(y0 + y1) / 2}, ${x1} ${(y0 + y1) / 2 + 30}, ${x1} ${y1}`, {...g, t0: tt + k * 0.05, dur: 0.55, dash: [18, 12], width: 10 - li * 2, color: li === 2 && k === 7 ? '#ffffff' : '#7fa8ff', tipSize: 18 - li * 3, snd: k ? false : 'draw'}));
     }));
     const tN = WT('S6.a', 'بېلګه');
-    s.add(tagp('نوې جبهه', {x: 900, y: 690, t0: tN, cls: 'l'}));
+    s.add(tagp('نوې جبهه', {x: 900, y: 690, t0: tN, t1: t1 - 0.05, dout: 0.05, cls: 'l', float: 0}));
     s.add(pulse({x: 900, y: 760, t0: tN, t1, color: '#ffffff', bw: 3}));
   }
 
   // ---------------------------------------------------------------- 23. new names, new fronts, repeated slogans — and the same problems
   {
     const t0 = B('S6.b'), t1 = B('S6.e');
-    const s = mkShot({t0, t1, in: 'light', out: 'zoomout', push: 0.03});
+    const s = mkShot({t0, t1, in: 'light', out: 'shrink', push: 0.03});
+    SH.stamps = s;
     const tc = WT('S6.c', 'اختلافات');
     const P = [[810, 1050, 6, 'نومونه', 'نوي نومونه'], [540, 1020, -2, 'جبهې', 'نوې جبهې'], [270, 1050, -7, 'شعارونه', 'تکراري شعارونه']];
     P.forEach(([x, y, r, w, st], i) => {
       const lines = [0, 1, 2, 3, 4, 5].map((k) => `<div class="ph" style="position:absolute;right:34px;top:${74 + k * 56}px;width:${[250, 200, 262, 180, 230, 140][k]}px;height:15px"></div>`).join('');
-      s.add(it(box(330, 470, lines, 'paper'), {x, y, t0: t0 + 0.15 + i * 0.12, in: 'down', snd: 'paper', rk: [[0, r * 2.5], [t0 + 0.2 + i * 0.12, r]], path: [[tc + 0.35, {x, y: y + (i === 1 ? -26 : 26)}]], pd: 0.8}));
+      const mid = i === 1; // the middle sheet is the dark scene's «نوې جبهه» tag, unfolded (see the links)
+      s.add(it(box(330, 470, lines, 'paper'), {x, y, t0: mid ? t0 + 0.55 : t0 + 0.15 + i * 0.12, in: mid ? 'fade' : 'down', din: mid ? 0.12 : undefined, snd: mid ? false : 'paper', float: mid ? 0 : 4, rk: mid ? [[0, r]] : [[0, r * 2.5], [t0 + 0.2 + i * 0.12, r]], path: [[tc + 0.35, {x, y: y + (i === 1 ? -26 : 26)}]], pd: 0.8}));
       s.add(stamp(st, {x, y: y + 30, t0: WT('S6.b', w) - 0.15, size: st.length > 10 ? 46 : 58, rot: r - 6, path: [[tc + 0.35, {x, y: y + 20 + (i === 1 ? -26 : 26)}]], pd: 0.8}));
     });
     s.add(draw('M40 1110 L170 1080 L260 1124 L380 1082 L480 1128 L600 1080 L700 1124 L820 1084 L930 1120 L1040 1090', {...FULL, t0: tc, dur: 0.5, color: C.blue, width: 9, tip: false, dot: false, snd: 'crack', ease: E.out}));
@@ -671,7 +702,7 @@ export function buildScenes(world, TL, LEAD, VE) {
   // ---------------------------------------------------------------- 24. recap: the camera pulls back over everything; then the end card
   {
     const t0 = B('S6.e'), t1 = VE + 0.8;
-    const s = mkShot({t0, t1, in: 'zoomout', out: 'cut', push: 0});
+    const s = mkShot({t0, t1, in: 'cut', out: 'cut', push: 0});
     const mini = {
       tree: I('0 0 200 200', `<path d="M100 186 V110" stroke="${C.ink}" stroke-width="8"/><path d="M100 110 C100 80 50 80 48 40 M100 110 C100 80 150 80 152 40 M100 150 C110 130 150 130 170 100" stroke="${C.blue}" stroke-width="7" stroke-dasharray="12 8" fill="none"/>`),
       cards: I('0 0 200 200', `<rect x="18" y="40" width="74" height="110" rx="10" fill="${C.pale}" transform="rotate(-5 55 95)"/><rect x="108" y="40" width="74" height="110" rx="10" fill="#c9d9ff" transform="rotate(5 145 95)"/><path d="M100 30 L92 70 L106 100 L94 130 L102 170" stroke="${C.blue}" stroke-width="5" fill="none"/>`),
@@ -692,12 +723,14 @@ export function buildScenes(world, TL, LEAD, VE) {
       grid.appendChild(c);
     });
     const tz = t0 + 0.1;
-    s.add(it(grid, {x: 540, y: 1080, t0: t0, in: 'fade', din: 0.2, float: 0, snd: false, tick: (t, el) => {
-      const k = E.io(prog(t, tz, tz + 4.2));
-      el.style.transform = `scale(${lerp(2.6, 0.92, k).toFixed(4)}) rotate(${lerp(-4, 0, k).toFixed(2)}deg)`;
+    // the last scene folds into its own tile (stamps); the camera pulls back over every scene; at the end
+    // the whole canvas collapses into the centre as the first Hindukush disc grows from it
+    s.add(it(grid, {x: 540, y: 1080, t0: t0 - 0.1, in: 'fade', din: 0.35, float: 0, snd: false, tick: (t, el) => {
+      const k = E.io(prog(t, tz, tz + 4.2)), ke = E.in(prog(t, VE + 0.2, VE + 0.85));
+      el.style.transform = `translateY(${(-360 * lerp(3.0, 0, k)).toFixed(1)}px) scale(${(lerp(3.0, 0.92, k) * (1 - ke)).toFixed(4)}) rotate(${lerp(-3, 0, k).toFixed(2)}deg)`;
       [...el.children].forEach((c, i) => {
         const a = E.out(prog(t, tz + 0.6 + i * 0.07, tz + 1.4 + i * 0.07));
-        c.style.opacity = (i === 4 ? 1 : a).toFixed(3);
+        c.style.opacity = (i === 7 ? 1 : a).toFixed(3);
         c.style.transform = `translateY(${(Math.sin(t * 1.1 + i) * 5).toFixed(1)}px)`;
       });
     }}));
@@ -723,8 +756,154 @@ export function buildScenes(world, TL, LEAD, VE) {
     s.add(draw('M540 588 L1008 588 Q1030 588 1030 610 L1030 1550 Q1030 1572 1008 1572 L72 1572 Q50 1572 50 1550 L50 610 Q50 588 72 588 Z', {...FULL, t0: tB, dur: 1.1, width: 8, color: C.blue, tip: false, dot: false, snd: 'draw'}));
   }
 
+  // ================================================================================================
+  // CARRIED SUBJECTS — as in the reference, no scene simply replaces the last: one object of each scene
+  // travels (and changes shape) to become an object of the next. Geometry is taken from each shot's own
+  // camera at the hand-over instant, so the object leaves and lands exactly where it is drawn.
+  const scr = (S_, t, x, y, w, hh, rot = 0) => { const p = screenAt(S_, t, x, y); return {x: p.x, y: p.y, w: w * p.s, h: hh * p.s, rot: rot + p.r}; };
+  const carry = (o) => BR.push(bridge(CL, o));
+  const carryLine = (o) => BR.push(bridgeLine(CL, o));
+  const avatar = (c) => `<span style="width:54px;height:54px;border-radius:50%;background:${c === '#ffffff' ? 'rgba(255,255,255,.18)' : C.pale};overflow:hidden;display:grid;place-items:center;flex:none"><span style="width:38px;height:46px;margin-top:12px;display:block">${ICONS.person(c)}</span></span>`;
+  const rowHTML = (name, c, txt) => `<div style="display:flex;align-items:center;gap:16px;font:800 40px Quds;color:${txt};white-space:nowrap">${avatar(c)}<span>${name}</span></div>`;
+  const personHTML = (name, ring, fill, line) => `<div style="position:relative;width:390px;height:500px;flex:none">
+      <div style="position:absolute;left:50%;top:56px;width:220px;height:220px;margin-left:-110px;border-radius:50%;background:${ring};overflow:hidden"><div style="position:absolute;left:35px;top:40px;width:150px;height:190px">${ICONS.person(fill)}</div></div>
+      <div class="lbl md" style="position:absolute;left:0;right:0;top:330px;font-size:${name.length > 11 ? 40 : 46}px">${name}</div>
+      <div style="position:absolute;left:50%;top:420px;width:120px;height:8px;margin-left:-60px;border-radius:4px;background:${line}"></div></div>`;
+  const icn = (svg, pc = 52, dy = 0) => `<div style="width:${pc}%;height:${pc}%;margin-top:${dy}%">${svg}</div>`;
+  const RING = '0 22px 46px rgba(13,31,79,.18), inset 0 0 0 8px #dfe8fb';
+
+  // intro → title: the tick under the logo hops down and becomes the root of the tree
+  {
+    const a = B('T.a'), end = scr(SH.tree, a - 0.32, 540, 1530, 34, 34);
+    carry({keys: [[LEAD - 1.45, {x: 368, y: 1049, w: 16, h: 16, r: 1, c: '#0b1a3c', rot: 45}], [a - 0.32, {...end, r: 17, c: '#0b1a3c', rot: 45, arc: 170}]], shadow: 'none', snd: 'hop', hold: 0.06});
+  }
+  // title → new phase: the stretched kashida of «بېلتون» falls and lays itself down as the opposition's line
+  {
+    const T = B('T.d'), end = scr(SH.forks, T + 0.9, 550, 1150, 920, 10);
+    carry({keys: [[T + 0.36, {x: 540, y: 501, w: 1120, h: 17, r: 8, c: '#2a62e8'}], [T + 0.9, {...end, r: 5, c: '#0b1a3c'}]], shadow: 'none', snd: 'fall', hold: 0.1});
+  }
+  // the front → the rift (iris): both members lift out of their cards and become the two portraits
+  {
+    const T = B('I6'), ta = T - 0.15, tb = T + 0.62;
+    const r1 = scr(SH.org, ta, 540, 888 - 38 * 0.82, 760 * 0.82, 104 * 0.82), r2 = scr(SH.org, ta, 540, 1397, 760, 104);
+    const c1 = scr(SH.dark, tb, 300, 1070, 390, 500, -4), c2 = scr(SH.dark, tb, 780, 1070, 390, 500, 4);
+    carry({keys: [[ta, {...r1, r: 15, c: '#13296b'}], [T + 0.2, {x: r1.x - 60, y: r1.y + 40, w: 420, h: 300, r: 22, c: '#fbfcff', rot: -8}], [tb, {...c1, r: 26, c: '#fbfcff'}]],
+      html0: rowHTML('احمد مسعود', '#ffffff', '#ffffff'), html1: personHTML('احمد مسعود', C.pale, C.navy2, C.navy), snd: 'lift'});
+    carry({keys: [[ta, {...r2, r: 18, c: '#eef3fd'}], [T + 0.2, {x: r2.x + 60, y: r2.y - 60, w: 420, h: 300, r: 22, c: '#fbfcff', rot: 8}], [tb, {...c2, r: 26, c: '#fbfcff'}]],
+      html0: rowHTML('عبدالحفیظ منصور', C.navy2, C.ink), html1: personHTML('عبدالحفیظ منصور', '#c9d9ff', C.blue, C.blue), snd: false});
+  }
+  // the rift → another split (back to light): the crack straightens and becomes the tree's new branch
+  {
+    const T = B('I7'), ta = T - 0.02, tb = T + 0.55;
+    const crack = [[540, 690], [516, 784], [566, 872], [508, 968], [562, 1066], [516, 1168], [572, 1276], [526, 1372], [548, 1480]].reverse();
+    const from = crack.map(([x, y]) => { const p = screenAt(SH.dark, ta, x, y); return [p.x, p.y]; });
+    const bz = (u) => { const P = [[540, 1390], [560, 1300], [760, 1290], [905, 1120]], m = 1 - u; return [0, 1].map((k) => m * m * m * P[0][k] + 3 * m * m * u * P[1][k] + 3 * m * u * u * P[2][k] + u * u * u * P[3][k]); };
+    const to = crack.map((_, i) => { const [x, y] = bz(i / 8); const p = screenAt(SH.tree2, tb, x, y); return [p.x, p.y]; });
+    carryLine({t0: ta, t1: tb, from, to, c0: '#8fb3ff', c1: '#2a62e8', w0: 9, w1: 12, snd: 'carry'});
+  }
+  // another split → what lies behind: the magnifier comes to the new branch, then the camera follows it to the hidden reasons
+  {
+    const T = B('S1'), mg = `<div style="width:100%;height:100%">${IC.mag()}</div>`;
+    carry({keys: [[T - 1.05, {x: 790, y: 1240, w: 30, h: 30, o: 0, rot: -25}], [T - 0.75, {x: 780, y: 1240, w: 210, h: 210, o: 1, rot: 0}], [T - 0.15, {x: 735, y: 1222, w: 210, h: 210, rot: 6}],
+      [T + 0.5, {x: 870, y: 1120, w: 210, h: 210, rot: 0}], [T + 1.2, {x: 560, y: 1120, w: 210, h: 210, rot: -5}], [T + 2.0, {x: 250, y: 1120, w: 210, h: 210, rot: 5}], [T + 2.7, {x: 120, y: 1330, w: 170, h: 170, o: 0, rot: 0}]],
+    html: mg, shadow: 'none', snd: 'soft', hold: 0});
+  }
+  // the three reasons → the information sheet: the cards gather into one paper
+  {
+    const T = B('S1.c'), ta = T - 0.1, tb = T + 0.5, pap = scr(SH.paper, tb, 540, 1080, 680, 800, -3);
+    [[852, IC.chair(), 'مشرتابه'], [540, IC.globe(), 'بهرنۍ اړیکې'], [228, IC.doc(), 'سیاسي تګلارې']].forEach(([x, svg, name], i) => {
+      const a = scr(SH.behind, ta, x, 1090, 286, 360);
+      carry({keys: [[ta, {...a, r: 24, c: '#fbfcff'}], [tb + i * 0.04, {...pap, r: 10, c: '#fdfefe'}]], hold: 0.1, snd: i ? false : 'gather',
+        html0: `<div style="display:flex;flex-direction:column;align-items:center;gap:34px"><div style="width:160px;height:160px">${svg}</div><div style="font:800 ${name.length > 9 ? 38 : 44}px Quds;color:${C.ink};white-space:nowrap">${name}</div></div>`});
+    });
+  }
+  // relations → reports: Massoud and Iran shrink into the small broken pair of the next scene
+  {
+    const T = B('S1.g'), ta = T - 0.1, tb = T + 0.5;
+    [[540, 812, 425, IC.person(C.navy2)], [846, 1292, 155, IC.globe()]].forEach(([x, y, x2, svg], i) => {
+      const a = scr(SH.nodes, ta, x, y, 230, 230), b = scr(SH.money, tb, x2, 955, 150, 150);
+      carry({keys: [[ta, {...a, r: 115, c: '#fbfcff'}], [tb, {...b, r: 75, c: '#fbfcff'}]], html: icn(svg, 52), shadow: RING, snd: i ? false : 'carry'});
+    });
+  }
+  // reports → the council: the front report flies out and opens into the new front's card
+  {
+    const T = B('S1.i'), ta = T - 0.15, tb = T + 0.55;
+    const a = scr(SH.money, ta, 838, 764, 151, 194, 14), b = scr(SH.shura, tb, 540, 1070, 880, 820);
+    carry({keys: [[ta, {...a, r: 8, c: '#fdfefe'}], [tb, {...b, r: 26, c: '#fbfcff'}]], snd: 'paper',
+      html0: `<div style="width:70%">${[0, 1, 2, 3].map((k) => `<div class="ph${k === 1 ? ' b' : ''}" style="height:12px;margin:14px 0 14px auto;width:${[90, 70, 96, 60][k]}%"></div>`).join('')}</div>`});
+  }
+  // the council → biography: Mansour's row closes into his portrait at the top of the timeline
+  {
+    const T = B('S2'), ta = T - 0.05, tb = T + 0.6;
+    const a = scr(SH.shura, ta, 540, 860, 792, 104), b = scr(SH.bio, tb, 862, 690, 150, 150);
+    carry({keys: [[ta, {...a, r: 18, c: '#13296b'}], [tb, {...b, r: 75, c: '#fbfcff'}]], html0: rowHTML('عبدالحفیظ منصور', '#ffffff', '#ffffff'), html1: icn(IC.person(C.navy2), 58, 14), shadow: RING, snd: 'carry'});
+  }
+  // biography → old faces: the portrait rides the camera up and grows into the face of the next card
+  {
+    const T = B('S3'), ta = T - 0.1, tb = T + 0.62;
+    const a = scr(SH.bio, ta, 862, 690, 150, 150), b = scr(SH.face, tb, 540, 1080, 300, 300);
+    carry({keys: [[ta, {...a, r: 75, c: '#fbfcff'}], [tb, {...b, r: 150, c: '#dfe8fb'}]], html: icn(IC.person(C.navy2), 60, 16), shadow: '0 0 0 10px #ffffff, 0 22px 46px rgba(13,31,79,.2)', snd: 'carry'});
+  }
+  // the face card → five years: it folds down into the middle year
+  {
+    const T = B('S3.a'), ta = T - 0.05, tb = T + 0.5;
+    const a = scr(SH.face, ta, 540, 1100, 660, 760), b = scr(SH.years, tb, 540, 1246, 132, 120);
+    carry({keys: [[ta, {...a, r: 26, c: '#fbfcff'}], [tb, {...b, r: 14, c: '#0d1f4f'}]], html0: icn(IC.person(C.navy2), 40, 0), snd: 'carry'});
+  }
+  // three years → three fronts: the middle years rise and open into the name/slogan cards
+  {
+    const T = B('S3.c'), ta = T - 0.1, tb = T + 0.5;
+    [[710, 870], [540, 540], [370, 210]].forEach(([x0, x1], i) => {
+      const a = scr(SH.years, ta, x0, 1246, 132, 120), b = scr(SH.names, tb, x1, 1080, 300, 540);
+      carry({keys: [[ta, {...a, r: 14, c: '#0d1f4f'}], [tb + i * 0.04, {...b, r: 26, c: '#fbfcff'}]], snd: i ? false : 'carry'});
+    });
+  }
+  // the same faces → the tug: the three faces walk out and become the three men pulling at power
+  {
+    const T = B('S3.e'), ta = T - 0.1, tb = T + 0.55;
+    [[870, 910, 1010, C.blue], [540, 540, 1480, C.navy2], [210, 170, 1010, C.navy2]].forEach(([x0, x1, y1, col], i) => {
+      const a = scr(SH.names, ta, x0, 1080, 160, 160), b = scr(SH.tug, tb, x1, y1, 170, 170);
+      carry({keys: [[ta, {...a, r: 80, c: '#dfe8fb'}], [tb, {...b, r: 85, c: '#dfe8fb'}]], html: icn(IC.person(col), 66, 22), shadow: 'none', hold: 0.25, snd: i ? false : 'carry'});
+    });
+  }
+  // the tug → the split: the contested core is pressed into one block, «ډله»
+  {
+    const T = B('S3.f'), ta = T - 0.1, tb = T + 0.5;
+    const a = scr(SH.tug, ta, 540, 1090, 340, 340), b = scr(SH.split, tb, 540, 1080, 640, 330);
+    carry({keys: [[ta, {...a, r: 170, c: '#fbfcff'}], [tb, {...b, r: 22, c: '#1a3a9a'}]], snd: 'carry',
+      html0: `<div style="display:flex;gap:8px;align-items:flex-end"><div style="width:120px;height:140px">${IC.chair()}</div><div style="width:100px;height:90px">${IC.coins()}</div></div>`,
+      html1: `<div style="display:flex;align-items:center;gap:30px;font:950 110px Quds;color:#fff"><div style="width:130px;height:110px">${IC.people()}</div>ډله</div>`});
+  }
+  // the split → the causes: one shard spins away with the camera and lands as the dot of the question mark
+  {
+    const T = B('S4'), d = scr(SH.list, T + 1.15, 540, 1290, 46, 46);
+    carry({keys: [[T - 0.3, {x: 540, y: 1080, w: 16, h: 16, r: 2, c: '#2a62e8', rot: 45, o: 0}], [T - 0.1, {x: 540, y: 1076, w: 34, h: 34, r: 2, c: '#2a62e8', rot: 135, o: 1}],
+      [T + 0.6, {x: 560, y: 1170, w: 40, h: 40, r: 2, c: '#2a62e8', rot: 315, arc: 140}], [T + 1.15, {x: d.x, y: d.y, w: 46, h: 46, r: 2, c: '#2a62e8', rot: 405}]], shadow: '0 6px 14px rgba(13,31,79,.25)', snd: false, hold: 0.06});
+  }
+  // the checklist → one front: the sheet folds into the solid block «واحده جبهه»
+  {
+    const T = B('S4.b'), ta = T - 0.1, tb = T + 0.5;
+    const a = scr(SH.list, ta, 540, 1110, 920, 860, -1.5), b = scr(SH.unity, tb, 540, 1000, 760, 320);
+    carry({keys: [[ta, {...a, r: 10, c: '#fdfefe'}], [tb, {...b, r: 22, c: '#1a3a9a'}]], snd: 'carry',
+      html0: `<div style="width:84%">${[0, 1, 2, 3, 4].map((k) => `<div style="display:flex;align-items:center;gap:22px;margin:34px 0"><span style="width:56px;height:56px;border:5px solid ${C.ink};border-radius:10px;display:block;flex:none"></span><span class="ph" style="height:14px;width:${[70, 62, 56, 66, 60][k]}%;display:block"></span></div>`).join('')}</div>`,
+      html1: `<div style="display:flex;align-items:center;gap:34px;font:950 84px Quds;color:#fff"><div style="width:110px;height:130px">${IC.shield()}</div>واحده جبهه</div>`});
+  }
+  // the scale → the conclusion (iris): the scale's post survives the dark and becomes the trunk of the last tree
+  {
+    const T = B('S6'), ta = T - 0.05, tb = T + 0.55;
+    const p0 = screenAt(SH.scale, ta, 540, 1110), p1 = screenAt(SH.scale, ta, 540, 1460);
+    const q0 = screenAt(SH.dark2, tb, 540, 1300), q1 = screenAt(SH.dark2, tb, 540, 1540);
+    carryLine({t0: ta, t1: tb, from: [[p0.x, p0.y], [p1.x, p1.y]], to: [[q0.x, q0.y], [q1.x, q1.y]], c0: '#0b1a3c', c1: '#ffffff', w0: 16, w1: 12, snd: 'carry'});
+  }
+  // the conclusion → the papers (back to light): the «نوې جبهه» tag unfolds into the middle sheet
+  {
+    const T = B('S6.b'), ta = T - 0.05, tb = T + 0.55;
+    const a = scr(SH.dark2, ta, 900, 690, 196, 60), b = scr(SH.stamps, tb, 540, 1020, 330, 470, -2);
+    carry({keys: [[ta, {...a, r: 10, c: '#dfe8fb'}], [tb, {...b, r: 10, c: '#fdfefe'}]], html0: `<div style="font:800 32px Quds;color:#13296b;white-space:nowrap">نوې جبهه</div>`, snd: 'paper'});
+  }
+
   return {
     shots: S,
-    render(t) { for (const s of S) s.render(t); },
+    render(t) { for (const s of S) s.render(t); for (const b of BR) b.render(t); },
   };
 }
