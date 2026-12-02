@@ -15,3 +15,6 @@ hf/style.css
 hf/bundle.js
 hf/renders/
 hf/.hyperframes/
+renders/work-*/
+renders/.*hf-transaction*/
+renders/samples/
