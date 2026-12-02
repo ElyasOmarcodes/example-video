@@ -69,15 +69,15 @@ while len(out) < N + SR:
     out = np.concatenate([out, seg[XF:]])
 mus = out[:N].copy()
 _m = mus.mean(1) ** 2; _w = int(3 * SR)
-_r = np.sqrt(np.convolve(_m, np.ones(_w) / _w, 'same')) + 1e-6
+_r = np.sqrt(np.maximum(movavg(_m, _w), 0)) + 1e-6
 _ref = np.median(_r[int(10 * SR):int(200 * SR)])
 mus *= movavg(np.minimum(1.0, _ref / _r), int(1.5 * SR))[:, None]
 env = movavg(np.abs(voice[:, 0]), int(0.25 * SR))
 speech = movavg(np.clip(env / 0.02, 0, 1), int(0.7 * SR))
 duck = db(-8) * speech + (1 - speech)
 lift = np.ones(N)
-lift[T < LEAD] = db(3)
-lift[T > VE + 0.2] = db(2)
+lift[T < LEAD] = db(-3)
+lift[T > VE + 0.2] = db(-1)
 lift = movavg(lift, int(0.8 * SR))
 fade = np.clip(T / 1.5, 0, 1) * np.clip((DUR - T) / 2.5, 0, 1)
 mus *= (duck * lift * fade)[:, None]
@@ -191,7 +191,7 @@ for c in sorted(C['cues'], key=lambda c: c['t']):
     elif k == 'stamp':
         hit('stamp_hit', t, -17); hit('wood_hit', t + 0.01, -27)
     elif k == 'crack':
-        at('scribble', t, -27); hit('impact_deep', t + 0.3, -28)
+        at('scribble', t, -27); hit('impact_deep', t + 0.3, -30)
     elif k in ('split', 'snap'):
         hit('wood_hit', t + 0.05, -24)
     elif k == 'topple':
@@ -211,11 +211,11 @@ for c in sorted(C['cues'], key=lambda c: c['t']):
     elif k == 'glitch':
         at('glitch_ui', t, -20); hit('impact_logo', t + 0.05, -22)
     elif k == 'introDrop':
-        hit('wh_fast', t + 0.5, -24)
+        hit('wh_fast', t + 0.5, -27)
     elif k == 'introLand':
-        hit('impact_deep', t, -23)
+        hit('impact_deep', t, -28)
     elif k == 'introMark':
-        hit('impact_logo', t + 0.08, -21)
+        hit('impact_logo', t + 0.08, -26)
     elif k == 'introWord':
         hit('sweep_short', t + 0.35, -27)
     elif k == 'introGlide':
@@ -225,6 +225,10 @@ hit('sweep_small', 0.7, -28)
 
 # ------------------------------------------------------------------ master
 mix = voice + mus + fx
+if os.environ.get('STEMS'):
+    for nm_, b_ in (('voice', voice), ('mus', mus), ('fx', fx)):
+        r_ = [20 * np.log10(np.sqrt(np.mean(b_[i_:i_ + int(0.4 * SR)] ** 2)) + 1e-9) for i_ in range(0, int(4.2 * SR), int(0.2 * SR))]
+        print(nm_, ' '.join(f'{v:.0f}' for v in r_))
 peak = np.max(np.abs(mix))
 if peak > 0.98:
     mix *= 0.98 / peak
