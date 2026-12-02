@@ -20,5 +20,9 @@ Hindukush blue/navy palette on cool paper with a faint blue grid and a giant fad
 - Type: Al-Quds only. Thumbnail = first frame of the film (`thumb/thumbnail.png`) and the mp4 cover.
 - Sound: `tools/cues.mjs` dumps the cue registry → `tools/sound.py`: voice + Mixkit "Vastness" bed (low,
   ducked) + Mixkit effects aligned on their peaks → −14 LUFS.
-- Render: `tools/capture.mjs` — the whole film in ONE continuous capture, muxed once with the mix and the cover;
-  HandBrake H.265 copy with `tools/handbrake.sh`.
+- Scenes are linked: every scene hands one object to the next (`bridge`/`bridgeLine` in `src/shots.js`, the links
+  section at the end of `src/scenes.js`), placed from each shot's camera pose at the hand-over instant.
+- Render: HyperFrames (`tools/hf_render.sh`): the same engine driven through the `hf-seek` protocol, BeginFrame
+  capture in chrome-headless-shell, 4 workers feeding ONE streaming encoder — one continuous pass (~18 min for
+  the film). `tools/capture.mjs` is the older single-browser path. Then the mix and the cover (thumbnail as
+  attached picture) are muxed once, and a HandBrake H.265 copy is made with `tools/handbrake.sh`.
