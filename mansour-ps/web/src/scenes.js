@@ -415,7 +415,7 @@ export function buildScenes(world, TL, LEAD, VE, CL) {
     const segs = [[765, Ys[0]], [Ys[0], Ys[1]], [Ys[1], Ys[2]]];
     const items = [
       ['S2.a', 'احمد', IC.people(), 'د احمد شاه مسعود', 'نږدې ملګری'],
-      ['S2.b', 'بنسټ', IC.build(), 'د مسعود بنسټ مشري', 'د اوږدې مودې لپاره'],
+      ['S2.b', 'بنسټ', IC.build(), 'د مسعود بنسټ', 'د فرهنګي برخې مشري'],
       ['S2.c', 'دفترونو', IC.office(), 'د ایران مېشتو دفترونو', 'فعال غړی'],
     ];
     items.forEach(([id, w, svg, l1, l2], i) => {
