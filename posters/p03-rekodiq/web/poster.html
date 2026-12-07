@@ -1,0 +1,37 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(modam_black.ttf);font-weight:900}
+@font-face{font-family:M;src:url(modam_bold.ttf);font-weight:700}
+*{margin:0;box-sizing:border-box}
+body{width:1440px;height:1440px;overflow:hidden;background:#030a1a;font-family:M}
+.bg{position:absolute;inset:0;background:url(bg.png) center top/cover}
+.sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,10,26,.55) 0%,rgba(3,10,26,0) 16%,rgba(3,10,26,0) 46%,rgba(3,10,26,.82) 64%,#030a1a 82%)}
+.vg{position:absolute;inset:0;box-shadow:inset 0 0 220px rgba(0,0,0,.55)}
+.logo{position:absolute;right:46px;top:40px;width:270px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.7))}
+.tag{position:absolute;left:60px;top:58px;font:700 32px M;color:#fff;background:linear-gradient(90deg,#1554ff,#3ea2ff);padding:8px 30px;border-radius:30px;box-shadow:0 10px 30px rgba(30,100,255,.5)}
+.rule{position:absolute;left:50%;width:520px;margin-left:-260px;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,#3ea2ff,transparent)}
+.title{position:absolute;left:40px;right:40px;bottom:96px;text-align:center;color:#fff;font:900 80px/1.62 M;text-shadow:0 6px 30px rgba(0,0,0,.75)}
+.title .ln{display:block;white-space:nowrap}.title .a{color:#FFA412;text-shadow:0 0 28px rgba(255,150,20,.45),0 6px 24px rgba(0,0,0,.6)}
+.title .s{font-size:.8em;color:#dbe7ff}
+</style></head><body>
+<div class="bg"></div><div class="sh"></div><div class="vg"></div>
+<img class="logo" src="logo.png">
+<div class="tag" id="tg">ریکو ډیک</div>
+<div class="rule" id="R" style="display:none"></div>
+<div class="title" id="T"></div>
+<script type="module">
+import {justify, measure} from './kashida.js';
+const q = new URLSearchParams(location.search);
+const t = q.get('title') || '';
+if (!t) { tg.style.display='none'; }
+if (t) {
+  const lines = t.split('/').map(s=>s.trim()), plain = lines.map(l=>l.replace(/[{}]/g,''));
+  let PX = 84; const MAXW = 1340;
+  while (Math.max(...plain.map(l=>measure(l,PX,900)))>MAXW && PX>40) PX-=2;
+  T.style.fontSize = PX+'px';
+  const W = plain.map(l=>measure(l,PX,900)), MX = Math.max(...W);
+  // calligraphic justification only where the stretch stays natural: lines within 15% of the widest, ≤2 kashida a word
+  const J = plain.map((l,i)=> W[i]/MX >= 0.85 && W[i] < MX - 2 ? justify([l],PX,900,MX,2)[0] : l);
+  T.innerHTML = J.map((l,i)=>{ let o=l; for (const m of (lines[i].match(/\{[^}]+\}/g)||[])) { const w=m.slice(1,-1); o=o.replace(new RegExp(w.split('').map(c=>c===' '?' ':c).join('ـ*')), x=>`<span class="a">${x}</span>`);} return `<span class="ln">${o}</span>`;}).join('');
+}
+document.fonts.ready.then(()=>{ if (t) { const r=T.getBoundingClientRect(); R.style.display=''; R.style.top=(r.top-18)+'px'; } window.READY=1 });
+</script></body></html>
