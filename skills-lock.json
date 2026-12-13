@@ -1,41 +1,47 @@
 {
-  "version": 2,
   "skills": {
     "animation-vocabulary": {
-      "source": "emilkowalski/skills",
-      "sourceType": "github",
+      "computedHash": "e1d19134dc63dfb09379f7b42557b63b6123becdd36d15bae991d0b6ca5b2110",
       "skillPath": "skills/animation-vocabulary/SKILL.md",
-      "computedHash": "e1d19134dc63dfb09379f7b42557b63b6123becdd36d15bae991d0b6ca5b2110"
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
     },
     "ffmpeg": {
-      "source": "digitalsamba/claude-code-video-toolkit",
-      "sourceType": "github",
+      "computedHash": "ff8e85c81bac9a0bc655b94893f06e60e34c42f3faa98ee60e2cdd51a0215013",
       "skillPath": ".claude/skills/ffmpeg/SKILL.md",
-      "computedHash": "ff8e85c81bac9a0bc655b94893f06e60e34c42f3faa98ee60e2cdd51a0215013"
+      "source": "digitalsamba/claude-code-video-toolkit",
+      "sourceType": "github"
+    },
+    "find-skills": {
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
     },
     "remotion-best-practices": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
+      "computedHash": "55e6029eeafb7f64bfcaef013f7b9f569dfcc4db6554c6d6fb833ad141ec1494",
       "skillPath": "skills/remotion-best-practices/SKILL.md",
-      "computedHash": "55e6029eeafb7f64bfcaef013f7b9f569dfcc4db6554c6d6fb833ad141ec1494"
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-create": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
+      "computedHash": "f81a5c7addd97fd553274c78ec93b274cf48df4d58e071b74158c8b6e547f348",
       "skillPath": "skills/remotion-create/SKILL.md",
-      "computedHash": "f81a5c7addd97fd553274c78ec93b274cf48df4d58e071b74158c8b6e547f348"
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-render": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
+      "computedHash": "266306e064e8be13d93c85fac3a9bbd6ef542acac5c1961cfbd3c51b84e02827",
       "skillPath": "skills/remotion-render/SKILL.md",
-      "computedHash": "266306e064e8be13d93c85fac3a9bbd6ef542acac5c1961cfbd3c51b84e02827"
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "review-animations": {
-      "source": "emilkowalski/skills",
-      "sourceType": "github",
+      "computedHash": "50f1de2394b88bb3433eca1e30da6866a4e310963d872a66af20ca77fd77f07d",
       "skillPath": "skills/review-animations/SKILL.md",
-      "computedHash": "50f1de2394b88bb3433eca1e30da6866a4e310963d872a66af20ca77fd77f07d"
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
