@@ -1,0 +1,53 @@
+/* Hindukush Ghag — two-ink print collage. Shared faces and classes (scene roots are styled in each scene). */
+@font-face { font-family: Quds; src: url("../fonts/quds_bold.ttf"); font-weight: 700; }
+@font-face { font-family: Quds; src: url("../fonts/quds_extrabold.ttf"); font-weight: 800; }
+@font-face { font-family: Quds; src: url("../fonts/quds_black.ttf"); font-weight: 900; }
+@font-face { font-family: Quds; src: url("../fonts/quds_extrablack.ttf"); font-weight: 950; }
+
+:root {
+  --paper: #FBFAF7;
+  --navy: #0B1B3F;
+  --navy2: #001C43;
+  --or1: #F8A008;
+  --or2: #F07800;
+  --orange: linear-gradient(135deg, #F8A008 0%, #F28A06 55%, #F07800 100%);
+}
+
+.hk-abs { position: absolute; }
+.hk-full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.hk-cut { position: absolute; display: block; }
+.hk-paper { position: absolute; inset: 0; background-color: #FBFAF7; }
+.hk-fibre { position: absolute; inset: 0; background-image: url("../img/paper.png"); background-size: 512px 512px;
+  mix-blend-mode: multiply; opacity: 0.6; }
+.hk-grid { position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(245, 154, 10, 0.16) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(245, 154, 10, 0.16) 1.5px, transparent 1.5px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 64% 46% at 50% 42%, #000 25%, rgba(0, 0, 0, 0.35) 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 64% 46% at 50% 42%, #000 25%, rgba(0, 0, 0, 0.35) 62%, transparent 100%); }
+.hk-orange { background: linear-gradient(135deg, #F8A008 0%, #F28A06 55%, #F07800 100%); }
+.hk-navy { background: #0B1B3F; }
+
+/* type: Al-Quds only */
+.hk-t { font-family: Quds; direction: rtl; white-space: nowrap; color: #0B1B3F; }
+.hk-hd { font-family: Quds; font-weight: 900; direction: rtl; white-space: nowrap; color: #0B1B3F; line-height: 1.28; }
+.hk-w { display: inline-block; white-space: pre; position: relative; isolation: isolate; }
+
+/* printed tags: paper with an orange tab on the reading side */
+.hk-tag { position: absolute; display: flex; align-items: center; gap: 16px; padding: 10px 26px 14px 28px;
+  background: #FFFFFF; color: #0B1B3F; font: 800 44px/1.2 Quds; border-radius: 8px; direction: rtl; white-space: nowrap;
+  box-shadow: 0 10px 22px rgba(10, 26, 58, 0.16), 0 1px 0 rgba(10, 26, 58, 0.08); }
+.hk-tag::before { content: ""; display: block; width: 10px; height: 46px; border-radius: 3px;
+  background: linear-gradient(180deg, #F8A008, #F07800); }
+.hk-tag.o { background: linear-gradient(135deg, #F8A008 0%, #F28A06 55%, #F07800 100%); }
+.hk-tag.o::before { background: #0B1B3F; }
+.hk-tag.n { background: #0B1B3F; color: #FFFFFF; }
+.hk-tag.dash { background: rgba(255, 255, 255, 0.55); color: rgba(11, 27, 63, 0.55); box-shadow: none;
+  outline: 3px dashed rgba(11, 27, 63, 0.35); outline-offset: -3px; }
+.hk-tag.dash::before { background: rgba(11, 27, 63, 0.25); }
+
+/* marker swiped behind a word, right to left */
+.hk-mk { position: absolute; left: -12px; right: -12px; top: 50%; height: 46%; border-radius: 6px 10px 8px 12px;
+  background: linear-gradient(90deg, #F8A008, #F07800); transform-origin: right center; z-index: -1; }
+.hk-strike { position: absolute; left: -16px; right: -16px; top: 52%; height: 10px; border-radius: 5px;
+  background: #F07800; transform-origin: right center; }

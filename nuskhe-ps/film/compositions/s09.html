@@ -1,0 +1,108 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s09-world { position: absolute; inset: 0; }
+    #s09-board { position: absolute; inset: 0; }
+    #s09-map { position: absolute; left: 140px; top: 400px; width: 800px; height: 610.4px;
+      filter: drop-shadow(0 12px 14px rgba(10, 26, 58, 0.16)); }
+    #s09-chess { position: absolute; left: 380px; top: 548px; width: 360px; }
+    #s09-glove { position: absolute; left: 365px; top: 98px; width: 600px; }
+    #s09-str { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #s09-fig { position: absolute; left: 390px; top: 1150px; width: 300px; height: 315.73px; }
+    #s09-chair { position: absolute; left: 405px; top: 104px; width: 270px; }
+    #s09-path { position: absolute; left: 536px; top: 520px; width: 16px; height: 622px;
+      background: repeating-linear-gradient(to top, #F28A06 0px, #F28A06 26px, rgba(242, 138, 6, 0) 26px, rgba(242, 138, 6, 0) 42px);
+      border-radius: 8px; }
+    #s09-ah { position: absolute; left: 518px; top: 640px; width: 52px; height: 46px; }
+    #s09-tg1 { left: 70px; top: 330px; }
+    #s09-tg2 { left: 546px; top: 860px; }
+    #s09-tg3 { left: 70px; top: 270px; }
+    #s09-tg4 { right: 70px; top: 270px; }
+    #s09-tg5 { left: 706px; top: 236px; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
+    <div id="s09-world" data-layout-allow-overlap>
+      <div id="s09-board">
+        <svg id="s09-map" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div id="s09-arrows"></div>
+        <img id="s09-chess" class="hk-cut" src="assets/img/chess.png" alt="" />
+      </div>
+      <img id="s09-chair" class="hk-cut" src="assets/img/chair_o.png" alt="" />
+      <div id="s09-path"></div>
+      <svg id="s09-ah" viewBox="0 0 52 46" xmlns="http://www.w3.org/2000/svg">
+        <path d="M26 4 L48 42 L4 42 Z" fill="#F07800" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" />
+      </svg>
+      <svg id="s09-str" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+        <path id="s09-line" d="M546 702 L544 1160" stroke="#0B1B3F" stroke-width="4" fill="none" stroke-linecap="round" />
+      </svg>
+      <img id="s09-glove" class="hk-cut" src="assets/img/glove.png" alt="" />
+      <img id="s09-fig" class="hk-cut" src="assets/img/figures.png" alt="" />
+      <div id="s09-tg1" class="hk-tag n">استخباراتي سازمانونه</div>
+      <div id="s09-tg2" class="hk-tag o">ملاتړ</div>
+      <div id="s09-tg3" class="hk-tag o">بهرني فشار</div>
+      <div id="s09-tg4" class="hk-tag n">نیابتي جګړې</div>
+      <div id="s09-tg5" class="hk-tag n">واک</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s09"), w = S.w, n = S.n;
+      const tl = gsap.timeline({ paused: true });
+      gsap.set("#s09-tg2", { xPercent: -50 });
+
+      // «له نړیوالو استخباراتي سازمانونو څخه»: a gloved hand comes down over the opponents
+      tl.fromTo("#s09-glove", { x: 420, y: -640, rotation: 10, opacity: 0 }, { x: 0, y: 0, rotation: 0, opacity: 1, duration: 1.0, ease: "expo.out" }, w(136) - 0.1);
+      tl.fromTo("#s09-glove", { y: 0 }, { y: -10, duration: 0.9, ease: "sine.inOut", repeat: 3, yoyo: true }, w(136) + 0.9);
+      HK.stamp(tl, "#s09-tg1", w(137) - 0.04, { rot: -2 });
+      // «د ملاتړ ترلاسه کولو»: a string drops from its fingers to them
+      HK.draw(tl, document.getElementById("s09-line"), w(141) - 0.14, 0.42, { ease: "power2.in" });
+      HK.stamp(tl, "#s09-tg2", w(141) + 0.12, { rot: 3 });
+      gsap.set("#s09-fig", { transformOrigin: "51% 2%" });
+      tl.fromTo("#s09-fig", { rotation: 0 }, { keyframes: [{ rotation: 2.2, duration: 0.45, ease: "sine.inOut" },
+        { rotation: -1.8, duration: 0.6, ease: "sine.inOut" }, { rotation: 0, duration: 0.45, ease: "sine.inOut" }] }, w(142) - 0.1);
+
+      // «د بهرني فشار او نیابتي جګړې له لارې»: the hand lifts away; the country is pressed from outside
+      const xB = w(144) - 0.05;
+      tl.to("#s09-glove", { y: -760, x: 160, opacity: 0, filter: "blur(14px)", duration: 0.34, ease: "power3.in" }, xB);
+      HK.out(tl, ["#s09-line", "#s09-tg2", "#s09-tg1"], xB, { y: -40, dur: 0.24, stagger: 0.03 });
+      const M = HK.map(document.getElementById("s09-map"), { outline: "#0B1B3F", ow: 11, sw: 1.3 });
+      M.under.setAttribute("fill", "#FFFFFF");
+      gsap.set("#s09-map", { transformOrigin: "50% 50%" });
+      tl.fromTo("#s09-map", { scale: 1.1, opacity: 0, filter: "blur(10px) drop-shadow(0 12px 14px rgba(10,26,58,0.16))" },
+        { scale: 1, opacity: 1, filter: "blur(0px) drop-shadow(0 12px 14px rgba(10,26,58,0.16))", duration: 0.55, ease: "expo.out" }, xB + 0.2);
+      const box = document.getElementById("s09-arrows");
+      const ar = [[150, 600, 0], [128, 850, 0], [932, 560, 180], [950, 800, 180]].map(([x, y, a], k) => {
+        const d = HK.arrow(box, x, y, a, { id: "s09g" });
+        const dx = a === 0 ? -560 : 560;
+        tl.fromTo(d, { x: dx, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, w(146) - 0.14 + k * 0.07);
+        tl.to(d, { x: a === 0 ? 22 : -22, duration: 0.2, ease: "power2.inOut", repeat: 3, yoyo: true }, w(147) + 0.18);
+        return d;
+      });
+      HK.stamp(tl, "#s09-tg3", w(146) - 0.02, { rot: -3 });
+      tl.to("#s09-map", { scaleX: 0.965, duration: 0.2, ease: "power2.inOut", repeat: 3, yoyo: true }, w(147) + 0.18);
+      // proxy war: the pieces are set down on the country
+      gsap.set("#s09-chess", { transformOrigin: "50% 100%" });
+      tl.fromTo("#s09-chess", { y: -520, opacity: 0, rotation: -6 }, { y: 0, opacity: 1, rotation: 0, duration: 0.55, ease: "power3.in" }, w(149) - 0.5);
+      HK.shake(tl, "#s09-board", w(149) + 0.05, 0.32, 8, 19);
+      HK.stamp(tl, "#s09-tg4", w(149) + 0.02, { rot: 2 });
+
+      // «واک ته د رسېدو هڅې»: the chair of power; their path climbs towards it and stops short
+      const xC = w(153) - 0.3;
+      HK.out(tl, ["#s09-tg3", "#s09-tg4"], xC, { y: -30, dur: 0.25 });
+      tl.fromTo("#s09-board", { opacity: 1, scale: 1, filter: "blur(0px)" }, { opacity: 0.2, scale: 0.94, filter: "blur(3px)", duration: 0.5, ease: "power2.inOut" }, xC);
+      tl.fromTo("#s09-chair", { scale: 1.3, opacity: 0, rotation: 6 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.42, ease: "power4.out" }, w(153) - 0.06);
+      HK.stamp(tl, "#s09-tg5", w(153) + 0.2, { rot: -3 });
+      tl.fromTo("#s09-path", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(24% 0% 0% 0%)", duration: 1.05, ease: "power2.out" }, w(156) - 0.3);
+      tl.fromTo("#s09-ah", { y: 480, opacity: 0 }, { y: 0, opacity: 1, duration: 1.05, ease: "power2.out" }, w(156) - 0.3);
+      // «هڅې»: it strains and does not arrive
+      tl.to("#s09-ah", { keyframes: [{ y: -14, duration: 0.18, ease: "power2.out" }, { y: 4, duration: 0.2, ease: "power2.in" },
+        { y: -9, duration: 0.18, ease: "power2.out" }, { y: 2, duration: 0.2, ease: "power2.in" }] }, w(157));
+      HK.drift(tl, "#s09-chair", w(153) + 0.4, n - w(153) - 0.75, { s0: 1, s1: 1.04 });
+
+      // leave: a whip upwards hands the frame to the next shot
+      const xE = n - 0.3;
+      tl.to("#s09-world", { y: -520, opacity: 0, filter: "blur(16px)", duration: 0.3, ease: "power3.in" }, xE);
+      window.__timelines["s09"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,88 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s14-world { position: absolute; inset: 0; }
+    #s14-only { position: absolute; left: 0; top: 64px; width: 1080px; text-align: center; font-size: 150px; font-weight: 950; }
+    #s14-fig { position: absolute; left: 375px; top: 300px; width: 330px; height: 347.3px; }
+    #s14-card { position: absolute; left: 650px; top: 380px; width: 330px; height: 220px; border-radius: 12px;
+      background: linear-gradient(135deg, #F8A008 0%, #F28A06 55%, #F07800 100%);
+      box-shadow: 0 0 0 7px #FFFFFF, 0 18px 24px rgba(10, 26, 58, 0.22); }
+    #s14-card i { position: absolute; display: block; }
+    #s14-card .r1, #s14-card .r2 { left: 28px; top: 74px; width: 66px; height: 66px; border-radius: 50%; border: 8px solid #0B1B3F; box-sizing: border-box; }
+    #s14-card .r2 { left: 70px; }
+    #s14-card .b1 { right: 28px; top: 46px; width: 140px; height: 22px; border-radius: 4px; background: #0B1B3F; }
+    #s14-card .b2 { right: 28px; top: 92px; width: 160px; height: 12px; border-radius: 3px; background: rgba(11, 27, 63, 0.5); }
+    #s14-card .b3 { right: 28px; top: 120px; width: 118px; height: 12px; border-radius: 3px; background: rgba(11, 27, 63, 0.5); }
+    #s14-card .b4 { right: 28px; top: 148px; width: 150px; height: 12px; border-radius: 3px; background: rgba(11, 27, 63, 0.5); }
+    #s14-docs { position: absolute; left: 90px; top: 430px; width: 300px; }
+    .s14-t { left: 540px; }
+    #s14-t1 { top: 790px; }
+    #s14-t2 { top: 872px; }
+    #s14-t3 { top: 954px; }
+    #s14-eq { position: absolute; left: 400px; top: 1052px; width: 280px; height: 120px; overflow: visible; }
+    #s14-gov { position: absolute; left: 0; top: 1190px; width: 1080px; text-align: center; font: 800 46px/1.3 Quds; }
+    #s14-b1 { left: 560px; top: 1272px; }
+    #s14-b2 { left: 140px; top: 1272px; }
+    .s14-d { outline: 4px dashed #F07800; outline-offset: 7px; }
+  </style>
+  <div id="root" data-composition-id="s14" data-width="1080" data-height="1920">
+    <div id="s14-world" data-layout-allow-overlap>
+      <div id="s14-only" class="hk-hd"><span class="hk-w">یوازې<i class="hk-mk"></i></span></div>
+      <div id="s14-card"><i class="r1"></i><i class="r2"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+      <img id="s14-docs" class="hk-cut" src="assets/img/docs.png" alt="" />
+      <img id="s14-fig" class="hk-cut" src="assets/img/figures.png" alt="" />
+      <div id="s14-t1" class="hk-tag n s14-t"><span id="s14-t1t">د څو سیاسي څېرو راټولېدل</span></div>
+      <div id="s14-t2" class="hk-tag n s14-t"><span id="s14-t2t">د یوې جبهې جوړول</span></div>
+      <div id="s14-t3" class="hk-tag n s14-t"><span id="s14-t3t">د ګډې اعلامیې خپرول</span></div>
+      <svg id="s14-eq" viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="s14-og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8A008" /><stop offset="1" stop-color="#F07800" /></linearGradient></defs>
+        <g id="s14-e1"><rect x="20" y="22" width="240" height="30" rx="8" fill="url(#s14-og)" stroke="#FFFFFF" stroke-width="6" /></g>
+        <g id="s14-e2"><rect x="20" y="70" width="240" height="30" rx="8" fill="url(#s14-og)" stroke="#FFFFFF" stroke-width="6" /></g>
+        <path id="s14-slu" d="M196 -8 L84 128" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" fill="none" />
+        <path id="s14-sl" d="M196 -8 L84 128" stroke="#0B1B3F" stroke-width="22" stroke-linecap="round" fill="none" />
+      </svg>
+      <div id="s14-gov" class="hk-t">د حکومتولۍ لپاره</div>
+      <div id="s14-b1" class="hk-tag s14-d">عملي برنامې</div>
+      <div id="s14-b2" class="hk-tag s14-d">ولسي مشروعیت</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s14"), w = S.w, n = S.n;
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(".s14-t", { xPercent: -50 });
+      gsap.set("#s14-world", { transformOrigin: "540px 760px" });
+      HK.drift(tl, "#s14-world", 0, n, { s1: 1.03, y1: -8 });
+
+      // «یوازې»: only
+      HK.stamp(tl, "#s14-only", w(243) - 0.04, { from: 1.4, rot: 0, spin: 0, dur: 0.32 });
+      HK.mark(tl, HK.$("#s14-only .hk-mk"), w(243) + 0.3, { dur: 0.4 });
+      // the sum on the left side of the equation, item by item
+      HK.land(tl, "#s14-fig", w(245) - 0.22, { y: 420, dur: 0.7 });
+      HK.stamp(tl, "#s14-t1", w(244) - 0.06, { rot: 0, spin: 0, from: 1.15 });
+      HK.wordsAt(tl, HK.split(document.getElementById("s14-t1t")), [w(244), w(245), w(246), w(247), w(248)]);
+      HK.land(tl, "#s14-card", w(250) - 0.2, { x: 520, r0: 22, r: 8, dur: 0.66 });
+      HK.stamp(tl, "#s14-t2", w(249) - 0.06, { rot: 0, spin: 0, from: 1.15 });
+      HK.wordsAt(tl, HK.split(document.getElementById("s14-t2t")), [w(249), w(250), w(251), w(252)]);
+      HK.land(tl, "#s14-docs", w(255) - 0.24, { x: -520, r0: -24, r: -7, dur: 0.66 });
+      HK.stamp(tl, "#s14-t3", w(254) - 0.06, { rot: 0, spin: 0, from: 1.15 });
+      HK.wordsAt(tl, HK.split(document.getElementById("s14-t3t")), [w(254), w(255), w(256), w(257)]);
+
+      // «د حکومتولۍ لپاره»: an equals sign, and the right side it would need
+      gsap.set("#s14-e1", { svgOrigin: "260 37" });
+      gsap.set("#s14-e2", { svgOrigin: "260 85" });
+      tl.fromTo("#s14-e1", { scaleX: 0 }, { scaleX: 1, duration: 0.36, ease: "power3.out" }, w(258) - 0.12);
+      tl.fromTo("#s14-e2", { scaleX: 0 }, { scaleX: 1, duration: 0.36, ease: "power3.out" }, w(258) - 0.02);
+      HK.wordsAt(tl, HK.split(document.getElementById("s14-gov")), [w(258), w(259), w(260)]);
+      HK.stamp(tl, "#s14-b1", w(262) - 0.05, { rot: -2 });
+      HK.stamp(tl, "#s14-b2", w(265) - 0.05, { rot: 2 });
+
+      // «معنا نه لري»: the equals sign is struck through
+      HK.draw(tl, document.getElementById("s14-slu"), w(268) - 0.06, 0.24, { ease: "power3.out" });
+      HK.draw(tl, document.getElementById("s14-sl"), w(268) - 0.04, 0.24, { ease: "power3.out" });
+      HK.shake(tl, "#s14-eq", w(268) + 0.2, 0.3, 7, 5);
+      tl.to(["#s14-b1", "#s14-b2"], { opacity: 0.42, duration: 0.4, ease: "power2.out", stagger: 0.06 }, w(269));
+      window.__timelines["s14"] = tl;
+    })();
+  </script>
+</template>

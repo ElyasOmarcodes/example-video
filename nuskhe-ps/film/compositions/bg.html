@@ -1,0 +1,17 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+  </style>
+  <div id="root" data-composition-id="bg" data-width="1080" data-height="1920">
+    <div class="hk-paper"></div>
+    <div id="bg-grid" class="hk-grid"></div>
+    <div class="hk-fibre"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      HK.grid(tl, "#bg-grid", { s0: 0, d: HKD.end });
+      window.__timelines["bg"] = tl;
+    })();
+  </script>
+</template>

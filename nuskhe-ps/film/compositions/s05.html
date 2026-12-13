@@ -1,0 +1,122 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s05-world { position: absolute; inset: 0; }
+    #s05-bld { position: absolute; left: 260px; top: 430px; width: 560px; height: 460px; }
+    .s05-sl { position: absolute; inset: 0; }
+    .s05-sl img { position: absolute; left: 0; top: 0; width: 560px; height: 460px; }
+    #s05-cracks { position: absolute; left: 0; top: 0; width: 560px; height: 460px; overflow: visible; }
+    #s05-dol { position: absolute; left: 6px; top: 770px; width: 330px; }
+    #s05-helw { position: absolute; left: 600px; top: 205px; width: 440px; height: 197px; }
+    #s05-hel { position: absolute; left: 0; top: 0; width: 440px; }
+    #s05-pod { position: absolute; left: 792px; top: 800px; width: 255px; }
+    #s05-title { position: absolute; left: 0; top: 60px; width: 1080px; text-align: center; font-size: 96px; }
+    #s05-bar { position: absolute; left: 120px; top: 1262px; width: 840px; height: 74px; border-radius: 10px;
+      background: #FFFFFF; box-shadow: 0 8px 18px rgba(10, 26, 58, 0.14); overflow: hidden; }
+    #s05-fill { position: absolute; inset: 0; background: linear-gradient(90deg, #F07800, #F8A008); transform-origin: right center; }
+    #s05-barl { position: absolute; right: 26px; top: 0; height: 74px; font: 800 42px/74px Quds; color: #0B1B3F; direction: rtl; }
+    #s05-bar::after { content: ""; position: absolute; inset: 0; border: 3px solid #0B1B3F; border-radius: 10px; }
+    #s05-tg1 { left: 30px; top: 1090px; }
+    #s05-tg2 { left: 610px; top: 384px; }
+    #s05-tg3 { left: 742px; top: 1090px; }
+    .s05-c { top: 0; }
+    #s05-dots { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1080" data-height="1920">
+    <div id="s05-world">
+      <div id="s05-bld">
+        <div class="s05-sl"><img src="assets/img/building.png" alt="" /></div>
+        <div class="s05-sl"><img src="assets/img/building.png" alt="" /></div>
+        <div class="s05-sl"><img src="assets/img/building.png" alt="" /></div>
+        <div class="s05-sl"><img src="assets/img/building.png" alt="" /></div>
+        <div class="s05-sl"><img src="assets/img/building.png" alt="" /></div>
+        <div class="s05-sl"><img src="assets/img/building.png" alt="" /></div>
+        <svg id="s05-cracks" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path class="s05-ku" d="M200 110 L214 150 L198 180 L224 222 L210 262 L236 300" stroke="#FFFFFF" stroke-width="13" />
+            <path class="s05-ku" d="M372 84 L360 122 L384 160 L366 196 L382 236" stroke="#FFFFFF" stroke-width="13" />
+            <path class="s05-ku" d="M96 232 L118 270 L104 306 L136 344 L124 384 L150 420" stroke="#FFFFFF" stroke-width="13" />
+            <path class="s05-ku" d="M300 296 L286 334 L312 366 L296 404 L318 450" stroke="#FFFFFF" stroke-width="13" />
+            <path class="s05-ku" d="M470 218 L452 258 L476 292 L458 330 L480 372 L462 410" stroke="#FFFFFF" stroke-width="13" />
+            <path class="s05-k" d="M200 110 L214 150 L198 180 L224 222 L210 262 L236 300" stroke="#F07800" stroke-width="6" />
+            <path class="s05-k" d="M372 84 L360 122 L384 160 L366 196 L382 236" stroke="#F07800" stroke-width="6" />
+            <path class="s05-k" d="M96 232 L118 270 L104 306 L136 344 L124 384 L150 420" stroke="#F07800" stroke-width="6" />
+            <path class="s05-k" d="M300 296 L286 334 L312 366 L296 404 L318 450" stroke="#F07800" stroke-width="6" />
+            <path class="s05-k" d="M470 218 L452 258 L476 292 L458 330 L480 372 L462 410" stroke="#F07800" stroke-width="6" />
+          </g>
+        </svg>
+      </div>
+      <img id="s05-dol" class="hk-cut" src="assets/img/dollars_o.png" alt="" />
+      <div id="s05-helw"><img id="s05-hel" class="hk-cut" src="assets/img/helicopter.png" alt="" /></div>
+      <img id="s05-pod" class="hk-cut" src="assets/img/podium.png" alt="" />
+    </div>
+    <div id="s05-title" class="hk-hd">پخوانی جمهوري رژیم</div>
+    <div id="s05-bar"><div id="s05-fill"></div><div id="s05-barl">دوه لسیزې</div></div>
+    <div id="s05-tg1" class="hk-tag o">مالي مرستې</div>
+    <div id="s05-tg2" class="hk-tag n">پوځي حضور</div>
+    <div id="s05-tg3" class="hk-tag n">سیاسي ملاتړ</div>
+    <div id="s05-c1" class="hk-tag s05-c" style="right: 100px; top: 1000px">فساد</div>
+    <div id="s05-c2" class="hk-tag s05-c" style="left: 80px; top: 1092px">پر بهرنیو مرستو اتکاء</div>
+    <div id="s05-c3" class="hk-tag s05-c" style="right: 100px; top: 1184px">سیاسي اختلافات</div>
+    <div id="s05-c4" class="hk-tag s05-c" style="left: 80px; top: 1276px">د دولتي بنسټونو کمزورتیا</div>
+    <div id="s05-c5" class="hk-tag s05-c" style="right: 100px; top: 1368px">د ولسي باور نشتوالی</div>
+    <canvas id="s05-dots" width="1080" height="1920"></canvas>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s05"), w = S.w;
+      const tl = gsap.timeline({ paused: true });
+      const $$ = HK.$$;
+      gsap.set("#s05-world", { transformOrigin: "540px 660px" });
+      gsap.set("#s05-bld", { transformOrigin: "50% 100%" });
+      // six bands of the same print: the building is one piece until it falls
+      const sl = $$("#s05-bld .s05-sl");
+      sl.forEach((s, k) => { s.style.clipPath = `inset(${(k * 100 / 6).toFixed(2)}% 0% ${(100 - (k + 1) * 100 / 6).toFixed(2)}% 0%)`; });
+      HK.drift(tl, "#s05-world", 0, w(67) - 0.15, { s1: 1.025 });
+
+      // title: the subject of the sentence
+      HK.wordsAt(tl, HK.split(document.getElementById("s05-title")), [w(45), w(46), w(47)]);
+      // «دوه لسیزې»: the bar of the two decades fills while the props arrive
+      HK.land(tl, "#s05-bar", w(49) - 0.25, { y: 40, dur: 0.5 });
+      tl.fromTo("#s05-fill", { scaleX: 0 }, { scaleX: 1, duration: w(66) + 0.4 - w(49), ease: "none" }, w(49));
+      // the three props of the republic, each on its word
+      HK.land(tl, "#s05-dol", w(53) - 0.1, { x: -440, r0: -24, r: -3, dur: 0.75 });
+      HK.stamp(tl, "#s05-tg1", w(55), { rot: -3 });
+      tl.fromTo("#s05-helw", { x: 760, y: -90, rotation: 10, opacity: 0 }, { x: 0, y: 0, rotation: -2, opacity: 1, duration: 1.0, ease: "power3.out" }, w(59) - 0.15);
+      tl.fromTo("#s05-hel", { y: 0 }, { y: -9, duration: 0.85, ease: "sine.inOut", repeat: 13, yoyo: true }, w(59) + 0.85);
+      HK.stamp(tl, "#s05-tg2", w(60) + 0.08, { rot: 2 });
+      HK.land(tl, "#s05-pod", w(63) - 0.12, { y: 460, dur: 0.75 });
+      HK.stamp(tl, "#s05-tg3", w(64) + 0.05, { rot: -2 });
+
+      // «په پای کې»: the camera rises to the facade; the reasons crack it one by one
+      const xC = w(67) - 0.12;
+      HK.out(tl, ["#s05-title", "#s05-bar", "#s05-tg1", "#s05-tg2", "#s05-tg3"], xC, { y: -26, dur: 0.3, stagger: 0.03 });
+      tl.to("#s05-world", { y: -170, scale: 1.08, duration: 1.0, ease: "power2.inOut" }, xC + 0.05);
+      const tags = ["#s05-c1", "#s05-c2", "#s05-c3", "#s05-c4", "#s05-c5"];
+      const ty = [1000, 1092, 1184, 1276, 1368];
+      const right = [true, false, true, false, true];
+      const at = [w(71), w(73), w(78), w(81), w(87)];
+      const ku = $$("#s05-cracks .s05-ku"), kk = $$("#s05-cracks .s05-k");
+      at.forEach((t, k) => {
+        HK.draw(tl, ku[k], t - 0.02, 0.36, { ease: "power3.out" });
+        HK.draw(tl, kk[k], t, 0.36, { ease: "power3.out" });
+        HK.shake(tl, "#s05-bld", t, 0.22, 4, 20 + k);
+        HK.stamp(tl, tags[k], t + 0.04, { rot: right[k] ? -2 : 2 });
+      });
+
+      // «خپل دوام له لاسه ورکړ»: it falls; the props are still standing
+      HK.shake(tl, "#s05-bld", w(93), 0.4, 9, 33);
+      tl.to("#s05-cracks", { opacity: 0, duration: 0.12 }, w(94));
+      const r = HK.rng(77);
+      sl.slice().reverse().forEach((s, k) => {
+        const dir = r() < 0.5 ? -1 : 1;
+        tl.to(s, { y: 560 + k * 50, x: dir * (30 + r() * 70), rotation: dir * (8 + r() * 18), opacity: 0,
+          duration: 1.0, ease: "power2.in" }, w(94) + k * 0.05);
+      });
+      HK.shake(tl, "#s05-world", w(95) + 0.3, 0.35, 8, 41);
+      // the dust is printed in orange and becomes the next chapter's ground
+      HK.dots(tl, document.getElementById("s05-dots"), S.v(49.5), 0.95, { grad: "orange", cx: 540, cy: 760, pitch: 42, seed: 13 });
+      window.__timelines["s05"] = tl;
+    })();
+  </script>
+</template>

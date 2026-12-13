@@ -1,0 +1,113 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s16-sheet { position: absolute; inset: 0; }
+    #s16-arch { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible;
+      filter: drop-shadow(0 12px 12px rgba(10, 26, 58, 0.18)); }
+    #s16-bw { position: absolute; left: 0; top: 0; width: 1080px; height: 1300px; overflow: hidden; }
+    #s16-bld { position: absolute; left: 150px; top: 659px; width: 780px; }
+    #s16-h0 { position: absolute; left: 0; top: 112px; width: 1080px; text-align: center; font-size: 96px; line-height: 1.3; }
+    #s16-head { position: absolute; left: 0; top: 112px; width: 1080px; text-align: center; font-size: 96px; }
+    .s16-pw { position: absolute; }
+    .s16-pw img { position: absolute; left: 0; top: 0; }
+    .s16-pw .hk-tag { position: absolute; left: 50%; font-size: 40px; padding: 6px 20px 10px 22px; }
+    #s16-pw1 { left: 10px; top: 640px; width: 200px; height: 201px; }
+    #s16-pw1 img { width: 200px; }
+    #s16-pw1 .hk-tag { top: 214px; }
+    #s16-pw2 { left: 860px; top: 690px; width: 210px; height: 94px; }
+    #s16-pw2 img { width: 210px; }
+    #s16-pw2 .hk-tag { top: 108px; }
+    #s16-pw3 { left: 880px; top: 1000px; width: 160px; height: 198.5px; }
+    #s16-pw3 img { width: 160px; }
+    #s16-pw3 .hk-tag { top: 210px; }
+    #s16-key { left: 540px; top: 540px; }
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1080" data-height="1920">
+    <div id="s16-sheet" data-layout-allow-overlap>
+      <div class="hk-paper"></div>
+      <div id="s16-grid" class="hk-grid"></div>
+      <div class="hk-fibre"></div>
+      <div id="s16-bw"><img id="s16-bld" class="hk-cut" src="assets/img/building.png" alt="" /></div>
+      <div id="s16-h0" class="hk-hd"><div><span class="hk-w">د</span> <span class="hk-w">پرځېدلي</span> <span class="hk-w">جمهوري</span> <span class="hk-w">رژیم</span></div><div><span class="hk-w">تجربې</span> <span class="hk-w">وښوده</span></div></div>
+      <div id="s16-head" class="hk-hd">بهرنی ملاتړ</div>
+      <svg id="s16-arch" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+        <g id="s16-blocks" fill="#FFFFFF" stroke="#0B1B3F" stroke-width="5" stroke-linejoin="round"></g>
+        <path id="s16-slot" fill="rgba(245,154,10,0.10)" stroke="#F07800" stroke-width="5" stroke-dasharray="14 10" stroke-linejoin="round" />
+        <line id="s16-ground" x1="110" y1="1302" x2="970" y2="1302" stroke="#0B1B3F" stroke-width="8" stroke-linecap="round" />
+      </svg>
+      <div id="s16-pw1" class="s16-pw"><img class="hk-cut" src="assets/img/dollars_o.png" alt="" /><div class="hk-tag n">مالي</div></div>
+      <div id="s16-pw2" class="s16-pw"><img class="hk-cut" src="assets/img/helicopter.png" alt="" /><div class="hk-tag n">پوځي</div></div>
+      <div id="s16-pw3" class="s16-pw"><img class="hk-cut" src="assets/img/podium.png" alt="" /><div class="hk-tag n">ډیپلوماټیک</div></div>
+      <div id="s16-key" class="hk-tag o">کورني مشروعیت</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s16"), w = S.w, n = S.n;
+      const tl = gsap.timeline({ paused: true });
+      HK.grid(tl, "#s16-grid", S);
+      HK.tearIn(tl, document.getElementById("s16-sheet"), 0, 0.8, { dir: "ltr", seed: 67, slant: 70 });
+      gsap.set(".s16-pw .hk-tag", { xPercent: -50 });
+      gsap.set("#s16-key", { xPercent: -50 });
+
+      // «د پرځېدلي جمهوري رژیم تجربې»: the republic stands, cracks, and sinks into the ground
+      HK.wordsAt(tl, HK.$$("#s16-h0 .hk-w"), [w(277), w(278), w(279), w(280), w(281), w(282)].map((v) => Math.max(v, 0.12)));
+      gsap.set("#s16-bld", { transformOrigin: "50% 100%" });
+      tl.fromTo("#s16-bld", { y: 0, rotation: 0 }, { y: 0, rotation: -2.5, duration: 0.3, ease: "sine.inOut" }, w(278) + 0.05);
+      tl.to("#s16-bld", { rotation: 1.5, duration: 0.3, ease: "sine.inOut" }, w(278) + 0.35);
+      tl.to("#s16-bld", { y: 700, rotation: 5, duration: 0.8, ease: "power2.in" }, w(280) - 0.1);
+      HK.shake(tl, "#s16-sheet", w(280) + 0.55, 0.3, 7, 3);
+      HK.out(tl, ["#s16-h0"], w(282) + 0.12, { y: -30, dur: 0.3 });
+
+      // «وښوده»: a state is an arch; it stands only with its keystone
+      const NS = "http://www.w3.org/2000/svg", g = document.getElementById("s16-blocks");
+      const cx = 540, cy = 1000, R0 = 200, R1 = 330;
+      const pt = (r, a) => `${(cx + r * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(cy - r * Math.sin(a * Math.PI / 180)).toFixed(1)}`;
+      const seg = (a0, a1) => `M${pt(R1, a0)} A${R1} ${R1} 0 0 0 ${pt(R1, a1)} L${pt(R0, a1)} A${R0} ${R0} 0 0 1 ${pt(R0, a0)} Z`;
+      const blocks = [];
+      const mkp = (d) => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); g.appendChild(p); blocks.push(p); return p; };
+      // pillars, then the voussoirs from both springs upwards; the crown (80°-100°) stays empty
+      const pl = mkp(`M${cx - R1} ${cy} L${cx - R0} ${cy} L${cx - R0} 1300 L${cx - R1} 1300 Z`);
+      const pr = mkp(`M${cx + R0} ${cy} L${cx + R1} ${cy} L${cx + R1} 1300 L${cx + R0} 1300 Z`);
+      const vs = [];
+      for (let k = 0; k < 4; k++) {
+        vs.push(mkp(seg(180 - k * 20 - 0.8, 180 - (k + 1) * 20 + 0.8)));
+        vs.push(mkp(seg(k * 20 + 20 - 0.8, k * 20 + 0.8)));
+      }
+      document.getElementById("s16-slot").setAttribute("d", seg(99.2, 80.8));
+      gsap.set("#s16-slot", { svgOrigin: "540 735" });
+      const build = w(282) - 0.15;
+      gsap.set("#s16-ground", { svgOrigin: "540 1302" });
+      tl.fromTo("#s16-ground", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, build - 0.2);
+      [pl, pr].forEach((p, k) => tl.fromTo(p, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, build + k * 0.06));
+      vs.forEach((p, k) => { gsap.set(p, { svgOrigin: "540 1000" }); tl.fromTo(p, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, build + 0.18 + Math.floor(k / 2) * 0.12 + (k % 2) * 0.04); });
+      tl.fromTo("#s16-slot", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, build + 0.7);
+      tl.fromTo("#s16-slot", { strokeDashoffset: 0 }, { strokeDashoffset: -96, duration: n - build - 0.7, ease: "none" }, build + 0.7);
+      HK.stamp(tl, "#s16-head", w(284) - 0.04, { from: 1.2, rot: 0, spin: 0, dur: 0.32 });
+
+      // «مالي، پوځي او ډیپلوماټیک»: each kind of support is tried in the keystone's place, and does not fit
+      const fin = [[110, 740], [965, 737], [960, 1099]];
+      const at = [w(285) - 0.5, w(286) - 0.2, w(288) - 0.5];
+      ["#s16-pw1", "#s16-pw2", "#s16-pw3"].forEach((id, k) => {
+        const dx = 540 - fin[k][0], dy = 640 - fin[k][1], s = k === 1 ? 1 : -1;
+        tl.fromTo(id, { x: dx, y: dy - 900, rotation: 0, opacity: 1 }, { keyframes: [
+          { x: dx, y: dy, rotation: 0, duration: 0.42, ease: "power2.in" },
+          { x: dx + s * 18, y: dy - 46, rotation: s * 12, duration: 0.2, ease: "power2.out" },
+          { x: 0, y: 0, rotation: s * 5, duration: 0.58, ease: "power3.inOut" }] }, at[k]);
+        tl.to("#s16-slot", { scale: 1.06, duration: 0.1, ease: "power2.out", repeat: 1, yoyo: true }, at[k] + 0.42);
+      });
+
+      // «د کورني مشروعیت»: this is the piece that belongs there
+      HK.stamp(tl, "#s16-key", w(291) - 0.04, { rot: 0, spin: 0, from: 1.3 });
+      tl.to("#s16-slot", { fill: "rgba(245,154,10,0.32)", duration: 0.3, ease: "power1.out" }, w(291));
+      // «ځای نه شي نیولی»: without it the crown sags
+      const crownL = vs[6], crownR = vs[7];
+      gsap.set(crownL, { svgOrigin: "430 780" });
+      gsap.set(crownR, { svgOrigin: "650 780" });
+      tl.to(crownL, { x: 8, y: 14, rotation: 3, duration: 0.5, ease: "power2.in" }, w(293));
+      tl.to(crownR, { x: -8, y: 14, rotation: -3, duration: 0.5, ease: "power2.in" }, w(293) + 0.05);
+      ["#s16-pw1", "#s16-pw2", "#s16-pw3"].forEach((id, k) => tl.to(id, { y: 10, duration: 0.14, ease: "power2.out", repeat: 1, yoyo: true }, w(296) + k * 0.06));
+      window.__timelines["s16"] = tl;
+    })();
+  </script>
+</template>

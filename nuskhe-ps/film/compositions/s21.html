@@ -1,0 +1,105 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s21-sheet { position: absolute; inset: 0; }
+    .s21-h { position: absolute; left: 0; width: 1080px; text-align: center; }
+    #s21-h1 { top: 84px; font-size: 150px; font-weight: 950; }
+    #s21-h2 { top: 108px; font-size: 100px; }
+    #s21-map { position: absolute; left: 90px; top: 300px; width: 900px; height: 686.7px;
+      filter: drop-shadow(0 14px 16px rgba(10, 26, 58, 0.18)); }
+    #s21-az { position: absolute; inset: 0; }
+    #s21-arc { position: absolute; left: 110px; top: 330px; width: 860px; height: 640px; }
+    .s21-half { position: absolute; inset: 0; background: #FFFFFF; border-radius: 10px; overflow: hidden;
+      box-shadow: 0 16px 26px rgba(10, 26, 58, 0.2); }
+    .s21-half .tint { position: absolute; inset: 0; background-image: url("assets/img/paper.png"); background-size: 512px 512px; opacity: 0.5; }
+    .s21-half img { position: absolute; }
+    .s21-half .b { left: 180px; top: 120px; width: 500px; }
+    .s21-half .h { left: 520px; top: 40px; width: 320px; }
+    .s21-half .d { left: 30px; top: 330px; width: 250px; }
+    #s21-t1 { left: 540px; top: 1162px; }
+    #s21-t2 { left: 540px; top: 1252px; }
+    #s21-ctl { left: 540px; top: 1060px; }
+    #s21-gl { position: absolute; left: 0; top: 1068px; width: 1080px; text-align: center; font: 800 50px/1.3 Quds; }
+    #s21-bar { position: absolute; left: 330px; top: 1160px; width: 640px; height: 76px; border-radius: 12px; background: #FFFFFF;
+      box-shadow: 0 10px 20px rgba(10, 26, 58, 0.16); overflow: hidden; }
+    #s21-fill { position: absolute; inset: 0; background: #0B1B3F; transform-origin: right center; }
+    #s21-bar::after { content: ""; position: absolute; inset: 0; border: 4px solid #0B1B3F; border-radius: 12px; }
+    #s21-zero { position: absolute; left: 90px; top: 1104px; width: 230px; height: 190px; text-align: center; font: 950 150px/190px Quds; direction: rtl; }
+    #s21-zero span { background: linear-gradient(160deg, #F8A008 10%, #F07800 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  </style>
+  <div id="root" data-composition-id="s21" data-width="1080" data-height="1920">
+    <div id="s21-sheet" data-layout-allow-overlap>
+      <div class="hk-paper"></div>
+      <div id="s21-grid" class="hk-grid"></div>
+      <div class="hk-fibre"></div>
+      <div id="s21-h1" class="s21-h hk-hd">افغانستان</div>
+      <div id="s21-h2" class="s21-h hk-hd">اوسنی حاکم نظام</div>
+      <svg id="s21-map" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="s21-az">
+      <div id="s21-arc">
+        <div class="s21-half" id="s21-a1"><div class="tint"></div><img class="b hk-cut" src="assets/img/building.png" alt="" /><img class="h hk-cut" src="assets/img/helicopter.png" alt="" /><img class="d hk-cut" src="assets/img/dollars.png" alt="" /></div>
+        <div class="s21-half" id="s21-a2"><div class="tint"></div><img class="b hk-cut" src="assets/img/building.png" alt="" /><img class="h hk-cut" src="assets/img/helicopter.png" alt="" /><img class="d hk-cut" src="assets/img/dollars.png" alt="" /></div>
+      </div>
+      </div>
+      <div id="s21-t1" class="hk-tag n"><span id="s21-t1t">د تېرو شلو کلونو</span></div>
+      <div id="s21-t2" class="hk-tag"><span id="s21-t2t">سیاسي او امنیتي شرایطو</span></div>
+      <div id="s21-ctl" class="hk-tag n"><span id="s21-ctlt">واک او اداري کنټرول</span></div>
+      <div id="s21-gl" class="hk-t">د پراخو پوځي نښتو کچه</div>
+      <div id="s21-bar"><div id="s21-fill"></div></div>
+      <div id="s21-zero"><span>صفر</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s21"), w = S.w, n = S.n;
+      const tl = gsap.timeline({ paused: true });
+      HK.grid(tl, "#s21-grid", S);
+      HK.tearIn(tl, document.getElementById("s21-sheet"), 0, 0.8, { dir: "ltr", seed: 97, slant: 60 });
+      gsap.set(["#s21-t1", "#s21-t2", "#s21-ctl"], { xPercent: -50 });
+
+      // «افغانستان د تېرو شلو کلونو ... توپیر لري»: the archive of the past is pinned up, then torn away
+      HK.stamp(tl, "#s21-h1", w(377) - 0.04, { from: 1.25, rot: 0, spin: 0, dur: 0.34 });
+      const r = HK.rng(101), ys = [];
+      for (let k = 0; k <= 22; k++) ys.push([50 + (r() * 2 - 1) * 3.2 + Math.sin(k * 1.1) * 1.4, k * 100 / 22]);
+      const edge = ys.map(([x, y]) => `${x.toFixed(2)}% ${y.toFixed(2)}%`);
+      document.getElementById("s21-a1").style.clipPath = `polygon(0% 0%, ${edge.join(", ")}, 0% 100%)`;
+      document.getElementById("s21-a2").style.clipPath = `polygon(100% 0%, ${edge.join(", ")}, 100% 100%)`;
+      gsap.set("#s21-az", { scale: 1.15, y: 100, transformOrigin: "540px 650px" });
+      tl.fromTo("#s21-arc", { y: 260, opacity: 0, rotation: -3 }, { y: 0, opacity: 1, rotation: -1, duration: 0.7, ease: "expo.out" }, 0.4);
+      HK.stamp(tl, "#s21-t1", w(378) - 0.08, { rot: 0, spin: 0, from: 1.15 });
+      HK.wordsAt(tl, HK.split(document.getElementById("s21-t1t")), [w(378), w(379), w(380), w(381)]);
+      HK.stamp(tl, "#s21-t2", w(383) - 0.06, { rot: 0, spin: 0, from: 1.15 });
+      HK.wordsAt(tl, HK.split(document.getElementById("s21-t2t")), [w(383), w(384), w(385), w(386)]);
+      HK.drift(tl, "#s21-arc", 1.1, w(388) - 1.1, { r0: -1, r1: -1, s1: 1.03 });
+      // «توپیر لري»: torn apart
+      const xT = w(388) + 0.1;
+      tl.to("#s21-a1", { x: -640, rotation: -14, opacity: 0, duration: 0.6, ease: "power3.in" }, xT);
+      tl.to("#s21-a2", { x: 640, rotation: 12, opacity: 0, duration: 0.6, ease: "power3.in" }, xT + 0.04);
+      HK.out(tl, ["#s21-t1", "#s21-t2"], xT, { y: -24, dur: 0.3 });
+
+      // the country today
+      const M = HK.map(document.getElementById("s21-map"), { outline: "#0B1B3F", ow: 12, sw: 1.4 });
+      M.under.setAttribute("fill", "#FFFFFF");
+      gsap.set("#s21-map", { transformOrigin: "50% 50%" });
+      tl.fromTo("#s21-map", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, xT + 0.25);
+      HK.drift(tl, "#s21-map", xT + 0.85, n - xT - 0.85, { s0: 1, s1: 1.04 });
+      // «اوسنی حاکم نظام»
+      HK.out(tl, "#s21-h1", w(390) - 0.2, { y: -30, dur: 0.24 });
+      HK.wordsAt(tl, HK.split(document.getElementById("s21-h2")), [w(390), w(391), w(392)]);
+      // «په ټول هېواد کې»: the whole country fills, province by province from Kabul
+      const order = M.provs.map((p, i) => i).sort((a, b) =>
+        Math.hypot(M.c[a][0] - M.kabul[0], M.c[a][1] - M.kabul[1]) - Math.hypot(M.c[b][0] - M.kabul[0], M.c[b][1] - M.kabul[1]));
+      order.forEach((i, k) => tl.fromTo(M.provs[i], { fill: "#FFFFFF" }, { fill: "#F59A0A", duration: 0.3, ease: "power1.out" }, w(394) - 0.1 + k * 0.028));
+      HK.stamp(tl, "#s21-ctl", w(397) - 0.06, { rot: 0, spin: 0, from: 1.15 });
+      HK.wordsAt(tl, HK.split(document.getElementById("s21-ctlt")), [w(397), w(398), w(399), w(400)]);
+
+      // «د پراخو پوځي نښتو کچه صفر ته راټیټه شوې»: the gauge drains to nothing
+      HK.out(tl, "#s21-ctl", w(402), { y: -20, dur: 0.26 });
+      HK.wordsAt(tl, HK.split(document.getElementById("s21-gl")), [w(403), w(404), w(405), w(406), w(407)]);
+      tl.fromTo("#s21-bar", { x: 700, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, w(403) - 0.2);
+      tl.fromTo("#s21-fill", { scaleX: 1 }, { scaleX: 0, duration: 1.3, ease: "power2.inOut" }, w(408) - 0.15);
+      HK.stamp(tl, "#s21-zero", w(408) - 0.02, { from: 1.7, rot: 0, spin: 0, dur: 0.34 });
+      window.__timelines["s21"] = tl;
+    })();
+  </script>
+</template>

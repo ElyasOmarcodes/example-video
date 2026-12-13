@@ -1,0 +1,114 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s13-sheet { position: absolute; inset: 0; }
+    #s13-head { position: absolute; left: 0; top: 118px; width: 1080px; text-align: center; font-size: 92px; }
+    #s13-pz { position: absolute; inset: 0; }
+    #s13-ghost { position: absolute; left: 50px; top: 400px; width: 980px; height: 740px; overflow: visible; }
+    .s13-pc { position: absolute; left: 50px; top: 400px; width: 980px; height: 740px;
+      filter: drop-shadow(0 14px 14px rgba(10, 26, 58, 0.2)); }
+    .s13-pc svg { position: absolute; left: 0; top: 0; width: 980px; height: 740px; overflow: visible; }
+    .s13-tx { position: absolute; width: 420px; height: 300px; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; font: 800 46px/1.32 Quds; color: #0B1B3F; direction: rtl; white-space: nowrap; }
+    #s13-tag { left: 540px; top: 1186px; }
+  </style>
+  <div id="root" data-composition-id="s13" data-width="1080" data-height="1920">
+    <div id="s13-sheet" data-layout-allow-overlap>
+      <div class="hk-paper"></div>
+      <div id="s13-grid" class="hk-grid"></div>
+      <div class="hk-fibre"></div>
+      <div id="s13-head" class="hk-hd">د دغو جریانونو ترمنځ</div>
+      <div id="s13-pz">
+        <svg id="s13-ghost" viewBox="-70 -70 980 740" xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#0B1B3F" stroke-width="4" stroke-dasharray="16 12" stroke-linejoin="round" opacity="0.45">
+            <path id="s13-g1" /><path id="s13-g2" /><path id="s13-g3" /><path id="s13-g4" />
+          </g>
+        </svg>
+        <div id="s13-p1" class="s13-pc"><svg viewBox="-70 -70 980 740"><path class="s13-b" /><path class="s13-o" /></svg>
+          <div class="s13-tx" style="left: 70px; top: 70px"><div><span class="hk-w">د</span> <span class="hk-w">مشرتابه</span></div><div><span class="hk-w">پر</span> <span class="hk-w">سر</span> <span class="hk-w">سیالۍ</span></div></div></div>
+        <div id="s13-p2" class="s13-pc"><svg viewBox="-70 -70 980 740"><path class="s13-b" /><path class="s13-o" /></svg>
+          <div class="s13-tx" style="left: 490px; top: 70px"><div><span class="hk-w">خپلمنځي</span></div><div><span class="hk-w">اختلافات</span></div></div></div>
+        <div id="s13-p3" class="s13-pc"><svg viewBox="-70 -70 980 740"><path class="s13-b" /><path class="s13-o" /></svg>
+          <div class="s13-tx" style="left: 70px; top: 370px"><div><span class="hk-w">د</span> <span class="hk-w">ګډ</span> <span class="hk-w">سیاسي</span></div><div><span class="hk-w">لیدلوري</span> <span class="hk-w">نشتوالی</span></div></div></div>
+        <div id="s13-p4" class="s13-pc"><svg viewBox="-70 -70 980 740"><path class="s13-b" /><path class="s13-o" /></svg>
+          <div class="s13-tx" style="left: 490px; top: 370px"><div><span class="hk-w">د</span> <span class="hk-w">شخصي</span></div><div><span class="hk-w">ګټو</span> <span class="hk-w">ټکر</span></div></div></div>
+      </div>
+      <div id="s13-tag" class="hk-tag o">منسجم سیاسي بدیل</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s13"), w = S.w, n = S.n;
+      const tl = gsap.timeline({ paused: true });
+      HK.grid(tl, "#s13-grid", S);
+      HK.tearIn(tl, document.getElementById("s13-sheet"), 0, 0.8, { dir: "btt", seed: 61, slant: 50 });
+
+      // a two-by-two jigsaw: each weakness is one piece
+      const knob = (A, B, nx, ny) => {
+        const L = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / L, uy = (B[1] - A[1]) / L, m = L / 2;
+        const P = (s, t) => `${(A[0] + ux * s + nx * t).toFixed(1)} ${(A[1] + uy * s + ny * t).toFixed(1)}`;
+        return `L${P(m - 32, 0)} C${P(m - 20, 0)} ${P(m - 14, 14)} ${P(m - 22, 26)} C${P(m - 40, 50)} ${P(m - 22, 64)} ${P(m, 64)} ` +
+          `C${P(m + 22, 64)} ${P(m + 40, 50)} ${P(m + 22, 26)} C${P(m + 14, 14)} ${P(m + 20, 0)} ${P(m + 32, 0)} L${B[0]} ${B[1]}`;
+      };
+      const D = [
+        `M0 0 L420 0 ${knob([420, 0], [420, 300], 1, 0)} ${knob([420, 300], [0, 300], 0, 1)} Z`,
+        `M420 0 L840 0 L840 300 ${knob([840, 300], [420, 300], 0, -1)} ${knob([420, 300], [420, 0], 1, 0)} Z`,
+        `M0 300 ${knob([0, 300], [420, 300], 0, 1)} ${knob([420, 300], [420, 600], -1, 0)} L0 600 Z`,
+        `M420 300 ${knob([420, 300], [840, 300], 0, -1)} L840 600 L420 600 ${knob([420, 600], [420, 300], -1, 0)} Z`,
+      ];
+      const pcs = [1, 2, 3, 4].map((k) => document.getElementById("s13-p" + k));
+      const ovs = [];
+      pcs.forEach((pc, k) => {
+        const b = pc.querySelector(".s13-b"), o = pc.querySelector(".s13-o");
+        b.setAttribute("d", D[k]); b.setAttribute("fill", "#FFFFFF"); b.setAttribute("stroke", "#0B1B3F"); b.setAttribute("stroke-width", "5"); b.setAttribute("stroke-linejoin", "round");
+        o.setAttribute("d", D[k]); o.setAttribute("fill", "#F59A0A"); o.setAttribute("stroke", "#0B1B3F"); o.setAttribute("stroke-width", "5"); o.setAttribute("stroke-linejoin", "round");
+        ovs.push(o);
+        document.getElementById("s13-g" + (k + 1)).setAttribute("d", D[k]);
+      });
+      const ctr = [[280, 220], [700, 220], [280, 520], [700, 520]];
+      pcs.forEach((pc, k) => gsap.set(pc, { transformOrigin: `${ctr[k][0]}px ${ctr[k][1]}px` }));
+      // the puzzle a touch larger, centred in the stage
+      gsap.set("#s13-pz", { scale: 1.06, transformOrigin: "540px 770px" });
+      gsap.set("#s13-tag", { xPercent: -50 });
+      HK.wordsAt(tl, HK.split(document.getElementById("s13-head")), [w(206) + 0.05, w(207), w(208), w(209)]);
+
+      // where each piece lands: never quite where it belongs
+      const off = [[-46, -40, -8], [52, -28, 7], [-40, 52, 6], [46, 42, -7]];
+      const land = [w(211) - 0.28, w(215) - 0.22, w(217) - 0.12, w(223) - 0.16];
+      const words = [[w(210), w(211), w(212), w(213), w(214)], [w(215), w(216)], [w(217), w(218), w(219), w(220), w(221)], [w(223), w(224), w(225), w(226)]];
+      pcs.forEach((pc, k) => {
+        const [x, y, r] = off[k], t = land[k];
+        tl.fromTo(pc, { x: x * 9, y: y * 9, rotation: r * 4, opacity: 0 }, { x, y, rotation: r, opacity: 1, duration: 0.75, ease: "expo.out" }, t);
+        HK.wordsAt(tl, Array.from(pc.querySelectorAll(".hk-w")), words[k].map((v) => Math.max(v, t + 0.22)));
+        // the orange is on the piece being named, then it dries to paper
+        tl.fromTo(ovs[k], { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, t);
+        if (k < 3) tl.to(ovs[k], { opacity: 0, duration: 0.45, ease: "power2.inOut" }, land[k + 1] + 0.1);
+      });
+      // «ټکر»: it knocks against its neighbour and back
+      tl.to("#s13-p4", { x: off[3][0] - 16, rotation: off[3][2] - 2, duration: 0.07, ease: "power2.out", repeat: 3, yoyo: true }, w(226) + 0.02);
+      tl.to(ovs[3], { opacity: 0, duration: 0.45, ease: "power2.inOut" }, w(228));
+      // «هغه ستونزې دي»: the four are the problem
+      pcs.forEach((pc, k) => tl.to(pc, { scale: 1.035, duration: 0.2, ease: "power2.out", repeat: 1, yoyo: true }, w(228) + k * 0.06));
+
+      // «د یوه منسجم سیاسي بدیل»: the shape they should make, and it is not made
+      tl.fromTo("#s13-ghost", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" }, w(233) - 0.25);
+      HK.stamp(tl, "#s13-tag", w(233) - 0.02, { rot: 0 });
+      pcs.forEach((pc, k) => {
+        const [x, y, r] = off[k];
+        tl.to(pc, { x: x * 0.3, y: y * 0.3, rotation: r * 0.3, duration: 0.6, ease: "power2.inOut" }, w(237) - 0.1 + k * 0.04);
+        // «مخه یې نیولې»: they are thrown back apart
+        tl.to(pc, { x: x * 1.35, y: y * 1.35, rotation: r * 1.5, duration: 0.42, ease: "expo.out" }, w(239) - 0.04 + k * 0.03);
+      });
+      HK.shake(tl, "#s13-tag", w(239), 0.32, 8, 31);
+
+      // leave: the pieces scatter off the frame
+      const xE = n - 0.36;
+      pcs.forEach((pc, k) => {
+        const [x, y, r] = off[k];
+        tl.to(pc, { x: x * 16, y: y * 16, rotation: r * 5, opacity: 0, duration: 0.42, ease: "power3.in" }, xE + k * 0.02);
+      });
+      HK.out(tl, ["#s13-head", "#s13-tag", "#s13-ghost"], xE, { y: -30, dur: 0.3 });
+      window.__timelines["s13"] = tl;
+    })();
+  </script>
+</template>

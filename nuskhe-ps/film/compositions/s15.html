@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s15-ground { position: absolute; inset: 0; background: #0B1B3F; }
+    #s15-grid { position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.07) 1.5px, transparent 1.5px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1.5px, transparent 1.5px);
+      background-size: 72px 72px;
+      -webkit-mask-image: radial-gradient(ellipse 64% 46% at 50% 42%, #000 25%, rgba(0, 0, 0, 0.35) 62%, transparent 100%);
+      mask-image: radial-gradient(ellipse 64% 46% at 50% 42%, #000 25%, rgba(0, 0, 0, 0.35) 62%, transparent 100%); }
+    .s15-l { position: absolute; left: 0; width: 1080px; text-align: center; color: #FFFFFF; }
+    #s15-l1 { top: 250px; font-size: 150px; font-weight: 950; }
+    #s15-l2 { top: 452px; font-size: 118px; font-weight: 950; }
+    #s15-no { background: linear-gradient(160deg, #F8A008 10%, #F07800 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #s15-stage { position: absolute; inset: 0; }
+    #s15-chair { position: absolute; left: 395px; top: 690px; width: 290px; }
+    #s15-cr { position: absolute; left: 440px; top: 1040px; width: 200px; height: 434.3px; }
+    .s15-c { position: absolute; inset: 0; }
+    .s15-c img { position: absolute; left: 0; top: 0; width: 200px; height: 434.3px; }
+  </style>
+  <div id="root" data-composition-id="s15" data-width="1080" data-height="1920">
+    <div id="s15-ground"></div>
+    <div id="s15-grid"></div>
+    <div id="s15-stage" data-layout-allow-overlap>
+      <div id="s15-cr">
+        <div class="s15-c" id="s15-c1"><img src="assets/img/crutches.png" alt="" /></div>
+        <div class="s15-c" id="s15-c2"><img src="assets/img/crutches.png" alt="" /></div>
+      </div>
+      <img id="s15-chair" class="hk-cut" src="assets/img/chair_o.png" alt="" />
+    </div>
+    <div id="s15-l1" class="s15-l hk-hd"><span class="hk-w">بهرنی</span> <span class="hk-w">ملاتړ</span></div>
+    <div id="s15-l2" class="s15-l hk-hd"><span class="hk-w">د</span> <span class="hk-w">واک</span> <span class="hk-w">تضمین</span> <span class="hk-w" id="s15-no">نه دی</span></div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s15"), w = S.w, n = S.n;
+      const tl = gsap.timeline({ paused: true });
+      HK.grid(tl, "#s15-grid", S);
+      // chapter three: navy floods out from the centre
+      HK.flood(tl, "#s15-ground", 0, 0.7, { x: 540, y: 820 });
+      HK.flood(tl, "#s15-grid", 0.05, 0.7, { x: 540, y: 820 });
+      const l1 = HK.$$("#s15-l1 .hk-w"), l2 = HK.$$("#s15-l2 .hk-w");
+      [w(270), w(271)].forEach((t, k) => HK.stamp(tl, l1[k], t - 0.03, { from: 1.35, rot: 0, spin: 0, dur: 0.3 }));
+      [w(272), w(273), w(274)].forEach((t, k) => HK.stamp(tl, l2[k], t - 0.03, { from: 1.35, rot: 0, spin: 0, dur: 0.3 }));
+      HK.stamp(tl, l2[3], w(275) - 0.03, { from: 1.8, rot: 0, spin: 0, dur: 0.34 });
+
+      // the chair of power, held up on crutches
+      const P = [[0, 50], [50, 100]];
+      HK.$$("#s15-cr .s15-c").forEach((el, k) => { el.style.clipPath = `inset(0% ${100 - P[k][1]}% 0% ${P[k][0]}%)`; });
+      gsap.set("#s15-chair", { transformOrigin: "50% 100%" });
+      tl.fromTo("#s15-cr", { y: 520, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, w(271) - 0.2);
+      tl.fromTo("#s15-chair", { y: -220, rotation: -6, scale: 1.12, opacity: 0 }, { y: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.55, ease: "power3.out" }, w(273) - 0.3);
+      tl.to("#s15-chair", { rotation: 2.5, duration: 0.35, ease: "sine.inOut", repeat: 1, yoyo: true }, w(274));
+      // «نه دی»: the crutches slide out and the chair goes down
+      tl.to("#s15-c1", { x: -120, rotation: -24, opacity: 0, duration: 0.5, ease: "power3.in" }, w(275) + 0.06);
+      tl.to("#s15-c2", { x: 120, rotation: 24, opacity: 0, duration: 0.5, ease: "power3.in" }, w(275) + 0.1);
+      tl.to("#s15-chair", { y: 470, rotation: 21, duration: 0.6, ease: "power2.in" }, w(275) + 0.22);
+      tl.to("#s15-chair", { opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power2.in" }, w(275) + 0.62);
+      HK.shake(tl, "#s15-l2", w(275) + 0.3, 0.3, 6, 13);
+      window.__timelines["s15"] = tl;
+    })();
+  </script>
+</template>

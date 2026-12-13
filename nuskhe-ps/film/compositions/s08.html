@@ -1,0 +1,142 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s08-sheet { position: absolute; inset: 0; }
+    #s08-lesson { position: absolute; inset: 0; }
+    #s08-head { position: absolute; left: 0; top: 112px; width: 1080px; text-align: center; font-size: 120px; }
+    #s08-pad { position: absolute; left: 240px; top: 300px; width: 600px; height: 776px; }
+    .s08-hw { position: absolute; inset: 0; }
+    .s08-half { position: absolute; inset: 0; }
+    .s08-half img { position: absolute; left: 0; top: 0; width: 600px; height: 776px; }
+    .s08-tape { position: absolute; width: 132px; height: 40px; border-radius: 4px; background: rgba(11, 27, 63, 0.86);
+      box-shadow: 0 4px 8px rgba(10, 26, 58, 0.18); }
+    #s08-stamp { position: absolute; left: 165px; top: 555px; width: 750px; height: 214px; box-sizing: border-box;
+      border: 12px solid #0B1B3F; border-radius: 20px; background: rgba(255, 255, 255, 0.8);
+      font: 950 150px/190px Quds; text-align: center; color: #0B1B3F; direction: rtl; white-space: nowrap; }
+    #s08-loop { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #s08-win { position: absolute; left: 90px; top: 250px; width: 900px; height: 930px; }
+    #s08-wins { position: absolute; inset: 0; filter: drop-shadow(0 14px 14px rgba(10, 26, 58, 0.28)); }
+    #s08-wini { position: absolute; inset: 0; overflow: hidden; background: #FFFFFF; }
+    #s08-hall { position: absolute; left: -50px; top: -420px; width: 1000px; height: 1768px; }
+    #s08-winb { position: absolute; inset: 0; box-shadow: inset 0 0 0 10px #FFFFFF; }
+    #s08-head2 { position: absolute; left: 0; top: 104px; width: 1080px; text-align: center; font-size: 92px; }
+    #s08-fig { position: absolute; left: 200px; top: 600px; width: 680px; height: 715.65px; }
+    .s08-f { position: absolute; inset: 0; }
+    .s08-f img { position: absolute; left: 0; top: 0; width: 680px; height: 715.65px; }
+    #s08-tg1 { left: 540px; top: 1318px; }
+    #s08-tg2 { left: 540px; top: 1318px; }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1080" data-height="1920">
+    <div id="s08-sheet" data-layout-allow-overlap>
+      <div class="hk-paper"></div>
+      <div id="s08-grid" class="hk-grid"></div>
+      <div class="hk-fibre"></div>
+      <div id="s08-win"><div id="s08-wins">
+        <div id="s08-wini"><img id="s08-hall" src="assets/img/hall_o.jpg" alt="" /><i id="s08-winb"></i></div>
+      </div></div>
+      <div id="s08-head2" class="hk-hd">په بهرنیو هېوادونو کې</div>
+      <div id="s08-lesson">
+        <div id="s08-head" class="hk-hd">د تېرو تجربو</div>
+        <div id="s08-pad">
+          <div id="s08-top" class="s08-hw">
+            <div class="s08-half" id="s08-toph"><img src="assets/img/rx_o.png" alt="" /></div>
+            <i class="s08-tape" id="s08-tp1"></i><i class="s08-tape" id="s08-tp2"></i>
+          </div>
+          <div id="s08-bot" class="s08-hw">
+            <div class="s08-half" id="s08-both"><img src="assets/img/rx_o.png" alt="" /></div>
+            <i class="s08-tape" id="s08-tp3"></i>
+          </div>
+        </div>
+        <div id="s08-stamp">درانه درس</div>
+      </div>
+      <svg id="s08-loop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+        <g fill="none" stroke-linecap="round">
+          <path id="s08-lu" d="M622 468 A470 500 0 1 0 900 639" stroke="#FFFFFF" stroke-width="26" />
+          <path id="s08-lo" d="M622 468 A470 500 0 1 0 900 639" stroke="#F28A06" stroke-width="12" />
+        </g>
+        <polygon id="s08-lh" points="0,0 0,0 0,0" fill="#F07800" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" />
+      </svg>
+      <div id="s08-fig">
+        <div class="s08-f" id="s08-f1"><img src="assets/img/figures.png" alt="" /></div>
+        <div class="s08-f" id="s08-f2"><img src="assets/img/figures.png" alt="" /></div>
+        <div class="s08-f" id="s08-f3"><img src="assets/img/figures.png" alt="" /></div>
+      </div>
+      <div id="s08-tg1" class="hk-tag n"><span id="s08-tg1t">تش په نوم مخالفین</span></div>
+      <div id="s08-tg2" class="hk-tag o">سیاسي ائتلافونه</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s08"), w = S.w, n = S.n;
+      const tl = gsap.timeline({ paused: true });
+      HK.grid(tl, "#s08-grid", S);
+      // a fresh sheet is torn down over the chapter card
+      HK.tearIn(tl, document.getElementById("s08-sheet"), 0, 0.8, { dir: "ttb", seed: 31, slant: 40 });
+
+      // the prescription that already failed is pinned up as the lesson
+      const P = HK.splitPolys(9, 47);
+      document.getElementById("s08-toph").style.clipPath = P.top;
+      document.getElementById("s08-both").style.clipPath = P.bot;
+      gsap.set("#s08-tp1", { left: -38, top: 10, rotation: -38 });
+      gsap.set("#s08-tp2", { left: 506, top: 6, rotation: 34 });
+      gsap.set("#s08-tp3", { left: 480, top: 718, rotation: -30 });
+      gsap.set("#s08-stamp", { rotation: -7 });
+      HK.wordsAt(tl, HK.split(document.getElementById("s08-head")), [w(107) + 0.18, w(108), w(109)]);
+      tl.fromTo("#s08-top", { x: -26, y: -300, rotation: -16, opacity: 0 }, { x: -26, y: -18, rotation: -5, opacity: 1, duration: 0.75, ease: "expo.out" }, 0.3);
+      tl.fromTo("#s08-bot", { x: 20, y: -260, rotation: 12, opacity: 0 }, { x: 20, y: 26, rotation: 4, opacity: 1, duration: 0.75, ease: "expo.out" }, 0.42);
+      // «درانه درس»: the stamp comes down hard and the sheet gives under it
+      tl.fromTo("#s08-stamp", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, w(111) - 0.06);
+      tl.to("#s08-pad", { y: 16, duration: 0.18, ease: "power2.out" }, w(111) + 0.12);
+      HK.shake(tl, "#s08-pad", w(111) + 0.12, 0.3, 7, 8);
+      gsap.set("#s08-lesson", { transformOrigin: "1000px 80px" });
+      gsap.set(["#s08-tg1", "#s08-tg2"], { xPercent: -50 });
+      HK.drift(tl, "#s08-lesson", 0, w(115) - 0.2, { s1: 1.03, y1: -8 });
+
+      // «د اوسني نظام ... مخالفین»: the lesson is pinned to the corner; the opponents walk in
+      tl.to("#s08-lesson", { scale: 0.5, x: 0, y: 0, duration: 0.8, ease: "power2.inOut" }, w(115) - 0.15);
+      const f = HK.$$("#s08-fig .s08-f");
+      const cut = [0, 34.82, 67.85, 100];
+      f.forEach((el, k) => { el.style.clipPath = `inset(0% ${(100 - cut[k + 1]).toFixed(2)}% 0% ${cut[k].toFixed(2)}%)`; });
+      const spread = [-52, 0, 52];
+      [w(116) + 0.02, w(117) + 0.08, w(118) + 0.2].forEach((t, k) => {
+        tl.fromTo(f[k], { x: spread[k] + (k - 1) * 60, y: 380, opacity: 0 }, { x: spread[k], y: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, t - 0.12);
+      });
+      HK.stamp(tl, "#s08-tg1", w(120) - 0.06, { rot: -2 });
+      HK.wordsAt(tl, HK.split(document.getElementById("s08-tg1t")), [w(120), w(121), w(122), w(123)]);
+
+      // «یو ځل بیا»: the same loop, from the old lesson round the new faces and back to it
+      const lu = document.getElementById("s08-lu"), lo = document.getElementById("s08-lo");
+      const L = lo.getTotalLength(), e1 = lo.getPointAtLength(L), e0 = lo.getPointAtLength(L - 3);
+      const dx = e1.x - e0.x, dy = e1.y - e0.y, m = Math.hypot(dx, dy), ux = dx / m, uy = dy / m;
+      const tip = [e1.x + ux * 34, e1.y + uy * 34], b = [e1.x - ux * 4, e1.y - uy * 4];
+      document.getElementById("s08-lh").setAttribute("points",
+        `${tip[0].toFixed(1)},${tip[1].toFixed(1)} ${(b[0] - uy * 28).toFixed(1)},${(b[1] + ux * 28).toFixed(1)} ${(b[0] + uy * 28).toFixed(1)},${(b[1] - ux * 28).toFixed(1)}`);
+      HK.draw(tl, lu, w(124) - 0.31, 0.75, { ease: "power2.inOut" });
+      HK.draw(tl, lo, w(124) - 0.29, 0.75, { ease: "power2.inOut" });
+      gsap.set("#s08-lh", { transformOrigin: `${e1.x}px ${e1.y}px` });
+      tl.fromTo("#s08-lh", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)" }, w(124) + 0.4);
+      tl.fromTo("#s08-lesson", { rotation: 0 }, { rotation: -3, duration: 0.3, ease: "power2.out" }, w(126));
+
+      // «په بهرنیو هېوادونو کې»: a conference hall abroad is torn open behind them
+      const xB = w(128) - 0.53;
+      HK.out(tl, ["#s08-loop", "#s08-lesson"], xB, { x: 260, dur: 0.32 });
+      HK.out(tl, "#s08-tg1", xB, { y: 18, dur: 0.26 });
+      HK.tearIn(tl, document.getElementById("s08-wini"), xB - 0.05, 0.75, { dir: "rtl", seed: 44, slant: 60 });
+      tl.fromTo("#s08-hall", { scale: 1.0 }, { scale: 1.09, duration: n - xB + 0.95, ease: "none" }, xB - 0.05);
+      HK.wordsAt(tl, HK.split(document.getElementById("s08-head2")), [xB + 0.1, w(128), w(129), w(130)]);
+
+      // «د سیاسي ائتلافونو جوړولو»: the three close ranks
+      HK.stamp(tl, "#s08-tg2", w(132) - 0.04, { rot: 2 });
+      f.forEach((el, k) => tl.to(el, { x: 0, duration: 0.5, ease: "power3.inOut" }, w(133) + 0.1));
+
+      // hand-off: the opponents step down to the foot of the next shot
+      const xE = n - 0.62;
+      HK.out(tl, ["#s08-head2", "#s08-tg2"], xE, { y: -24, dur: 0.26, stagger: 0.04 });
+      tl.to("#s08-win", { y: -520, opacity: 0, filter: "blur(16px)", duration: 0.34, ease: "power3.in" }, xE + 0.04);
+      gsap.set("#s08-fig", { transformOrigin: "0px 0px" });
+      // lands exactly on the next shot's figures: box (390, 1150), 300 px wide
+      tl.to("#s08-fig", { x: 190, y: 550, scale: 300 / 680, duration: 0.56, ease: "power2.inOut" }, xE);
+      window.__timelines["s08"] = tl;
+    })();
+  </script>
+</template>

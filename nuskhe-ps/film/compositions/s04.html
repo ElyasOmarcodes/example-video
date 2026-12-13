@@ -1,0 +1,83 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s04-world { position: absolute; inset: 0; }
+    #s04-map { position: absolute; left: 50px; top: 340px; width: 980px; height: 747.8px;
+      filter: drop-shadow(0 14px 16px rgba(10, 26, 58, 0.18)); }
+    #s04-title { position: absolute; left: 0; top: 96px; width: 1080px; text-align: center; font-size: 150px; font-weight: 950; }
+    .s04-ar { position: absolute; width: 230px; height: 74px; }
+    #s04-bld { left: 260px; top: 430px; width: 560px; height: 460px; }
+    #s04-t1 { left: 70px; top: 1150px; }
+    #s04-t2 { left: 600px; top: 1150px; }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1080" data-height="1920">
+    <div id="s04-world">
+      <svg id="s04-map" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="s04-arrows"></div>
+    </div>
+    <img id="s04-bld" class="hk-cut" src="assets/img/building.png" alt="" />
+    <div id="s04-title" class="hk-hd">افغانستان</div>
+    <div id="s04-t1" class="hk-tag o">بهرنی ملاتړ</div>
+    <div id="s04-t2" class="hk-tag n">جمهوري رژیم</div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s04"), w = S.w;
+      const tl = gsap.timeline({ paused: true });
+      const M = HK.map(document.getElementById("s04-map"), { outline: "#0B1B3F", ow: 12, sw: 1.4 });
+      M.under.setAttribute("fill", "#FFFFFF");
+      const sc = 980 / M.w, ox = 50, oy = 340;
+      const K = [ox + M.kabul[0] * sc, oy + M.kabul[1] * sc];
+      HK.drift(tl, "#s04-world", 0, S.v(23.75), { s1: 1.045, y1: -10 });
+
+      // the country is printed province by province, from Kabul outwards
+      const order = M.provs.map((p, i) => i).sort((a, b) =>
+        Math.hypot(M.c[a][0] - M.kabul[0], M.c[a][1] - M.kabul[1]) - Math.hypot(M.c[b][0] - M.kabul[0], M.c[b][1] - M.kabul[1]));
+      tl.fromTo(M.under, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, w(19) - 0.35);
+      // each province is inked orange, then dries to paper white
+      order.forEach((i, k) => {
+        const t = w(19) - 0.25 + k * 0.035;
+        tl.fromTo(M.provs[i], { opacity: 0, fill: "#F6A21C" }, { opacity: 1, duration: 0.18, ease: "power2.out" }, t);
+        tl.to(M.provs[i], { fill: "#FFFFFF", duration: 0.7, ease: "power2.inOut" }, t + 0.25);
+      });
+      HK.stamp(tl, "#s04-title", w(19) - 0.05, { from: 1.12, rot: 0, spin: 0, dur: 0.4 });
+
+      // foreign powers' support arrives from every edge and points at Kabul
+      const starts = [[90, 300], [0, 760], [110, 1210], [990, 1190], [1080, 600], [960, 250]];
+      const box = document.getElementById("s04-arrows");
+      starts.forEach((p, k) => {
+        const ang = Math.atan2(K[1] - p[1], K[0] - p[0]);
+        const dist = Math.hypot(K[0] - p[0], K[1] - p[1]);
+        const stop = Math.max(150, dist - 330);           // the tip stops short of Kabul
+        const tip = [p[0] + Math.cos(ang) * stop, p[1] + Math.sin(ang) * stop];
+        const d = document.createElement("div");
+        d.className = "s04-ar";
+        d.style.left = (tip[0] - 230) + "px";
+        d.style.top = (tip[1] - 37) + "px";
+        d.innerHTML = '<svg width="230" height="74" viewBox="0 0 230 74"><defs><linearGradient id="s04g' + k + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8A008"/><stop offset="1" stop-color="#F07800"/></linearGradient></defs>' +
+          '<path d="M6 26 H150 V8 L224 37 L150 66 V48 H6 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>' +
+          '<path d="M6 26 H150 V8 L224 37 L150 66 V48 H6 Z" fill="url(#s04g' + k + ')"/></svg>';
+        box.appendChild(d);
+        gsap.set(d, { rotation: ang * 180 / Math.PI, transformOrigin: "230px 37px" });
+        const t = w(26) + k * 0.09;
+        tl.fromTo(d, { x: -Math.cos(ang) * 520, y: -Math.sin(ang) * 520, opacity: 0 },
+          { x: 0, y: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, t);
+      });
+      HK.stamp(tl, "#s04-t1", w(28), { rot: -3 });
+
+      // the republic rises on Kabul
+      gsap.set("#s04-bld", { transformOrigin: "50% 100%" });
+      const bx = K[0] - 540, by = K[1] + 12 - 890;
+      tl.fromTo("#s04-bld", { x: bx, y: by, scale: 0.04, opacity: 0 }, { x: bx, y: by, scale: 0.5, opacity: 1, duration: 1.0, ease: "expo.out" }, w(32) - 0.1);
+      HK.stamp(tl, "#s04-t2", w(33), { rot: 2 });
+      // «ړنګېدو»: it shudders
+      HK.shake(tl, "#s04-bld", w(41), 0.45, 10, 4);
+      // hand-off: the building is carried to the centre of the next shot
+      const xE = S.v(23.85);
+      HK.out(tl, ["#s04-title", "#s04-t1", "#s04-t2"], xE - 0.1, { y: -30, dur: 0.3 });
+      HK.out(tl, "#s04-world", xE - 0.05, { s: 0.92, dur: 0.42, blur: 12 });
+      tl.to("#s04-bld", { x: 0, y: 0, scale: 1, duration: 0.62, ease: "power2.inOut" }, xE);
+      window.__timelines["s04"] = tl;
+    })();
+  </script>
+</template>

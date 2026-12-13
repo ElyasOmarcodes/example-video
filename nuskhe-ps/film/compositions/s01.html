@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s01-flood { position: absolute; inset: 0; background: linear-gradient(135deg, #F8A008 0%, #F28A06 55%, #F07800 100%); }
+    #s01-sheet { position: absolute; inset: 0; }
+    #s01-mark { position: absolute; left: 745px; top: 782px; width: 152px; height: 235px; }
+    #s01-word { position: absolute; left: 183px; top: 782px; width: 562px; height: 235px; }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1080" data-height="1920">
+    <div id="s01-flood"></div>
+    <div id="s01-sheet">
+      <div class="hk-paper"></div>
+      <div id="s01-grid" class="hk-grid"></div>
+      <div class="hk-fibre"></div>
+      <img id="s01-word" src="assets/brand/logo_word.png" alt="" />
+      <img id="s01-mark" src="assets/brand/logo_mark.png" alt="" />
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s01");
+      const tl = gsap.timeline({ paused: true });
+      HK.grid(tl, "#s01-grid", S);
+      // the torn poster is flooded orange from the prescription, then a clean sheet is torn in with the brand
+      HK.flood(tl, "#s01-flood", 0, 0.5, { x: 560, y: 520, r: 2200 });
+      HK.tearIn(tl, document.getElementById("s01-sheet"), 0.34, 0.62, { dir: "rtl", seed: 19, rim: "#FFFFFF", shade: "rgba(122,56,0,0.18)" });
+      tl.fromTo("#s01-mark", { opacity: 0, scale: 1.45, filter: "blur(10px)", rotation: -8 },
+        { opacity: 1, scale: 1, filter: "blur(0px)", rotation: 0, duration: 0.42, ease: "expo.out" }, 0.66);
+      tl.fromTo("#s01-word", { clipPath: "inset(0% 0% 0% 100%)", x: 40 },
+        { clipPath: "inset(0% 0% 0% 0%)", x: 0, duration: 0.55, ease: "power3.out" }, 0.86);
+      tl.fromTo(["#s01-mark", "#s01-word"], { y: 0 }, { y: -14, duration: 1.4, ease: "sine.inOut" }, 0.7);
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>

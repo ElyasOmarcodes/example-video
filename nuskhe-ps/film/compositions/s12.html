@@ -1,0 +1,74 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s12-sheet { position: absolute; inset: 0; }
+    #s12-ground { position: absolute; inset: 0; background: linear-gradient(135deg, #F8A008 0%, #F28A06 55%, #F07800 100%); }
+    #s12-grid { position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 1.5px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1.5px, transparent 1.5px);
+      background-size: 72px 72px;
+      -webkit-mask-image: radial-gradient(ellipse 64% 46% at 50% 42%, #000 25%, rgba(0, 0, 0, 0.35) 62%, transparent 100%);
+      mask-image: radial-gradient(ellipse 64% 46% at 50% 42%, #000 25%, rgba(0, 0, 0, 0.35) 62%, transparent 100%); }
+    .s12-l { position: absolute; left: 0; width: 1080px; text-align: center; font-size: 128px; font-weight: 950; }
+    #s12-l1 { top: 250px; }
+    #s12-l2 { top: 420px; }
+    #s12-crk { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #s12-fig { position: absolute; left: 270px; top: 720px; width: 540px; height: 568.3px; }
+    .s12-f { position: absolute; inset: 0; }
+    .s12-f img { position: absolute; left: 0; top: 0; width: 540px; height: 568.3px; }
+    #s12-base { position: absolute; left: 150px; top: 1262px; width: 780px; height: 22px; border-radius: 4px; background: #0B1B3F; }
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
+    <div id="s12-sheet" data-layout-allow-overlap>
+      <div id="s12-ground"></div>
+      <div id="s12-grid"></div>
+      <div id="s12-l1" class="s12-l hk-hd"><span class="hk-w">د</span> <span class="hk-w">مخالفـو</span> <span class="hk-w">جریانونـو</span></div>
+      <div id="s12-l2" class="s12-l hk-hd"><span class="hk-w">اساسي</span> <span class="hk-w" id="s12-weak">کمزورتیاوې</span></div>
+      <div id="s12-base"></div>
+      <div id="s12-fig">
+        <div class="s12-f" id="s12-f1"><img src="assets/img/figures.png" alt="" /></div>
+        <div class="s12-f" id="s12-f2"><img src="assets/img/figures.png" alt="" /></div>
+        <div class="s12-f" id="s12-f3"><img src="assets/img/figures.png" alt="" /></div>
+      </div>
+      <svg id="s12-crk" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+        <path id="s12-c1u" d="M372 436 L358 474 L380 508 L360 546 L376 582 L362 612" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+        <path id="s12-c1" d="M372 436 L358 474 L380 508 L360 546 L376 582 L362 612" fill="none" stroke="#0B1B3F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s12"), w = S.w, n = S.n;
+      const tl = gsap.timeline({ paused: true });
+      HK.grid(tl, "#s12-grid", S);
+      // chapter two: an orange sheet is torn in over the question
+      HK.tearIn(tl, document.getElementById("s12-sheet"), 0, 0.78, { dir: "rtl", seed: 57, slant: 70, rim: "#FFE2B0", shade: "rgba(94,42,2,0.16)" });
+      const l1 = HK.$$("#s12-l1 .hk-w"), l2 = HK.$$("#s12-l2 .hk-w");
+      [w(201), w(202), w(203)].forEach((t, k) => HK.stamp(tl, l1[k], t - 0.03, { from: 1.35, rot: 0, spin: 0, dur: 0.3 }));
+      HK.stamp(tl, l2[0], w(204) - 0.03, { from: 1.35, rot: 0, spin: 0, dur: 0.3 });
+      HK.stamp(tl, l2[1], w(205) - 0.03, { from: 1.35, rot: 0, spin: 0, dur: 0.3 });
+
+      // the opponents stand together on one base ...
+      const f = HK.$$("#s12-fig .s12-f");
+      const cut = [0, 34.82, 67.85, 100], r = HK.rng(71);
+      // jagged vertical cuts, so the three come apart like a torn photograph
+      const edge = (x0) => { const pts = []; for (let k = 0; k <= 16; k++) pts.push([x0 + (r() * 2 - 1) * 1.6, k * 100 / 16]); return pts; };
+      const e1 = edge(cut[1]), e2 = edge(cut[2]);
+      const P = (pts) => pts.map(([x, y]) => `${x.toFixed(2)}% ${y.toFixed(2)}%`);
+      f[0].style.clipPath = `polygon(0% 0%, ${P(e1).join(", ")}, 0% 100%)`;
+      f[1].style.clipPath = `polygon(${P(e1).join(", ")}, ${P(e2.slice().reverse()).join(", ")})`;
+      f[2].style.clipPath = `polygon(${P(e2).join(", ")}, 100% 100%, 100% 0%)`;
+      tl.fromTo("#s12-fig", { y: 420, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, 0.45);
+      tl.fromTo("#s12-base", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 0.55);
+      HK.drift(tl, "#s12-fig", 1.2, w(205) - 1.3, { y0: 0, y1: -8, s0: 1, s1: 1.02 });
+      // ... «کمزورتیاوې»: the word cracks and the three come apart
+      HK.draw(tl, document.getElementById("s12-c1u"), w(205) + 0.16, 0.3, { ease: "power3.out" });
+      HK.draw(tl, document.getElementById("s12-c1"), w(205) + 0.18, 0.3, { ease: "power3.out" });
+      HK.shake(tl, "#s12-l2", w(205) + 0.18, 0.3, 6, 9);
+      const sp = [[-70, -5], [0, 3], [72, 6]];
+      f.forEach((el, k) => tl.fromTo(el, { x: 0, rotation: 0 }, { x: sp[k][0], rotation: sp[k][1], duration: 0.8, ease: "expo.out" }, w(205) + 0.28 + k * 0.04));
+      tl.to("#s12-base", { scaleX: 0.0, opacity: 0, duration: 0.5, ease: "power3.in" }, w(205) + 0.3);
+      window.__timelines["s12"] = tl;
+    })();
+  </script>
+</template>

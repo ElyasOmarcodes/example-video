@@ -1,0 +1,80 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s11-world { position: absolute; inset: 0; }
+    #s11-map { position: absolute; left: 40px; top: 300px; width: 1000px; height: 763px; overflow: visible;
+      filter: drop-shadow(0 16px 18px rgba(10, 26, 58, 0.22)); }
+    .s11-h { position: absolute; left: 0; width: 1080px; text-align: center; }
+    #s11-h1 { top: 112px; font-size: 110px; }
+    #s11-h2 { top: 98px; font-size: 130px; font-weight: 950; }
+    #s11-h3 { top: 122px; font-size: 92px; }
+    #s11-q { position: absolute; left: 380px; top: 380px; width: 380px; height: 560px; font: 950 470px/560px Quds;
+      text-align: center; direction: rtl; }
+    #s11-q span { background: linear-gradient(160deg, #F8A008 10%, #F07800 90%); -webkit-background-clip: text;
+      background-clip: text; color: transparent; -webkit-text-stroke: 10px #FFFFFF; paint-order: stroke fill; }
+    #s11-fig { position: absolute; left: 375px; top: 1150px; width: 330px; height: 347.3px; }
+    .s11-d { outline: 4px dashed #F07800; outline-offset: 7px; }
+    #s11-tg1 { left: 80px; top: 620px; }
+    #s11-tg2 { left: 760px; top: 850px; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
+    <div id="s11-world" data-layout-allow-overlap>
+      <svg id="s11-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 763">
+        <defs><clipPath id="s11-clip"></clipPath></defs>
+        <g id="s11-under" fill="#0B1B3F" stroke="#0B1B3F" stroke-width="16" stroke-linejoin="round"></g>
+        <g clip-path="url(#s11-clip)">
+          <rect width="1000" height="763" fill="#1B3463" />
+          <image id="s11-crowd" href="assets/img/crowd.jpg" x="0" y="-700" width="1000" height="1768" preserveAspectRatio="none" />
+        </g>
+        <g id="s11-borders" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round" opacity="0.5"></g>
+      </svg>
+      <div id="s11-q"><span>؟</span></div>
+      <img id="s11-fig" class="hk-cut" src="assets/img/figures.png" alt="" />
+    </div>
+    <div id="s11-h1" class="s11-h hk-hd">د هېواد دننه</div>
+    <div id="s11-h2" class="s11-h hk-hd">اساسي پوښتنه</div>
+    <div id="s11-h3" class="s11-h hk-hd"><span class="hk-w">د</span> <span class="hk-w">مخالفینو</span> <span class="hk-w">لپاره</span> <span class="hk-w">ننګونه<i class="hk-mk"></i></span></div>
+    <div id="s11-tg1" class="hk-tag s11-d">ټولنیز ملاتړ</div>
+    <div id="s11-tg2" class="hk-tag s11-d">باور</div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s11"), w = S.w, n = S.n;
+      const tl = gsap.timeline({ paused: true });
+      // the country's outline, the people inside it
+      const NS = "http://www.w3.org/2000/svg", Mp = window.HKMAP;
+      const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+      const clip = document.getElementById("s11-clip"), under = document.getElementById("s11-under"), bd = document.getElementById("s11-borders");
+      Mp.prov.forEach((p) => { mk("path", { d: p.d }, clip); mk("path", { d: p.d }, under); mk("path", { d: p.d }, bd); });
+
+      // «د هېواد دننه»: the country rises into the frame with its people in it
+      gsap.set("#s11-map", { transformOrigin: "50% 50%" });
+      tl.fromTo("#s11-map", { y: 420, scale: 0.9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.0);
+      tl.fromTo("#s11-crowd", { scale: 1 }, { scale: 1.12, transformOrigin: "50% 62%", duration: n + 0.9, ease: "none" }, 0);
+      HK.wordsAt(tl, HK.split(document.getElementById("s11-h1")), [w(176) + 0.05, w(177), w(178)]);
+      HK.drift(tl, "#s11-world", 0.6, n - 0.6, { s1: 1.03, y1: -10 });
+
+      // «د ټولنیز ملاتړ او باور»: what they would need is drawn only as empty, dashed labels
+      HK.stamp(tl, "#s11-tg1", w(181) - 0.04, { rot: -3 });
+      HK.stamp(tl, "#s11-tg2", w(184) - 0.04, { rot: 3 });
+      // «څرنګوالی»: they waver
+      tl.to("#s11-tg1", { rotation: 1, duration: 0.5, ease: "sine.inOut", repeat: 3, yoyo: true }, w(188));
+      tl.to("#s11-tg2", { rotation: -1, duration: 0.55, ease: "sine.inOut", repeat: 3, yoyo: true }, w(188) + 0.12);
+
+      // «یوه اساسي پوښتنه ده»
+      HK.out(tl, "#s11-h1", w(191) - 0.12, { y: -30, dur: 0.24 });
+      HK.stamp(tl, "#s11-h2", w(192) - 0.04, { from: 1.25, rot: 0, spin: 0, dur: 0.34 });
+      HK.stamp(tl, "#s11-q", w(193) + 0.02, { from: 1.7, rot: 6, spin: 9, dur: 0.34 });
+
+      // «او د مخالفینو لپاره ننګونه ده»: the opponents stand outside, below it
+      HK.out(tl, "#s11-h2", w(196) - 0.2, { y: -30, dur: 0.24 });
+      HK.wordsAt(tl, HK.$$("#s11-h3 .hk-w"), [w(196), w(197), w(198), w(199)]);
+      HK.mark(tl, HK.$("#s11-h3 .hk-mk"), w(199) + 0.22, { dur: 0.42 });
+      // «یې»: the opponents stand below the country from the start, outside it
+      tl.fromTo("#s11-fig", { y: 380, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, w(176) - 0.05);
+      tl.to("#s11-fig", { y: -16, duration: 0.22, ease: "power2.out", repeat: 1, yoyo: true }, w(197) - 0.05);
+      tl.to("#s11-q", { scale: 1.08, duration: 0.18, ease: "power2.out", repeat: 1, yoyo: true }, w(199) + 0.2);
+      window.__timelines["s11"] = tl;
+    })();
+  </script>
+</template>

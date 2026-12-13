@@ -1,0 +1,91 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s17-world { position: absolute; inset: 0; }
+    #s17-vz { position: absolute; inset: 0; }
+    #s17-vw { position: absolute; left: 230px; top: 140px; width: 620px; height: 647.4px; }
+    #s17-vane { position: absolute; left: 0; top: 0; width: 620px; }
+    #s17-wind { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    .s17-t { left: 540px; }
+    #s17-t1 { top: 1150px; }
+    #s17-t2 { top: 1238px; }
+    #s17-own { left: 30px; top: 318px; }
+    .s17-k { position: absolute; left: 250px; top: 860px; width: 580px; height: 132px; border-radius: 14px; background: #FFFFFF;
+      box-shadow: 0 12px 22px rgba(10, 26, 58, 0.16), 0 0 0 3px rgba(11, 27, 63, 0.08); }
+    .s17-k img { position: absolute; right: 26px; top: 50%; }
+    .s17-k i { position: absolute; display: block; left: 32px; height: 14px; border-radius: 4px; background: rgba(11, 27, 63, 0.32); }
+    .s17-k i.a { top: 40px; width: 210px; height: 20px; background: #0B1B3F; }
+    .s17-k i.b { top: 76px; width: 270px; }
+    #s17-pri { top: 1318px; }
+  </style>
+  <div id="root" data-composition-id="s17" data-width="1080" data-height="1920">
+    <div id="s17-world" data-layout-allow-overlap>
+      <div id="s17-vz"><div id="s17-vw"><img id="s17-vane" class="hk-cut" src="assets/img/vane.png" alt="" /></div></div>
+      <svg id="s17-wind" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+        <g fill="none" stroke="#F28A06" stroke-width="9" stroke-linecap="round">
+          <path class="s17-wl" d="M1120 250 C 980 230, 880 280, 760 250 S 560 220, 470 250" />
+          <path class="s17-wl" d="M1140 420 C 1000 400, 900 450, 780 420 S 600 390, 520 420" />
+          <path class="s17-wl" d="M1110 560 C 990 540, 900 590, 790 560 S 640 530, 560 560" />
+          <path class="s17-wl" d="M1130 690 C 1010 670, 930 720, 830 690 S 690 660, 620 690" />
+        </g>
+      </svg>
+      <div id="s17-k1" class="s17-k"><img class="hk-cut" src="assets/img/dollars_o.png" alt="" style="width: 118px; margin-top: -59px" /><i class="a"></i><i class="b"></i></div>
+      <div id="s17-k2" class="s17-k"><img class="hk-cut" src="assets/img/helicopter.png" alt="" style="width: 170px; margin-top: -38px" /><i class="a"></i><i class="b"></i></div>
+      <div id="s17-k3" class="s17-k"><img class="hk-cut" src="assets/img/podium.png" alt="" style="width: 92px; margin-top: -57px" /><i class="a"></i><i class="b"></i></div>
+      <div id="s17-t1" class="hk-tag n s17-t">نړیوال قدرتونه</div>
+      <div id="s17-t2" class="hk-tag n s17-t">استخباراتي سازمانونه</div>
+      <div id="s17-own" class="hk-tag o">خپلې ګټې</div>
+      <div id="s17-pri" class="hk-tag n s17-t">سیاسي لومړیتوبونه</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s17"), w = S.w, n = S.n;
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(".s17-t", { xPercent: -50 });
+      gsap.set("#s17-world", { transformOrigin: "540px 700px" });
+      HK.drift(tl, "#s17-world", 0, n - 0.32, { s1: 1.035, y1: -10 });
+
+      // a weathervane: it points wherever the wind of interest blows
+      gsap.set("#s17-vw", { transformOrigin: "50% 50%" });
+      tl.fromTo("#s17-vw", { y: -420, opacity: 0, rotation: -6 }, { y: 0, opacity: 1, rotation: 0, duration: 0.8, ease: "expo.out" }, 0.0);
+      HK.stamp(tl, "#s17-t1", w(297) + 0.02, { rot: 0, spin: 0, from: 1.2 });
+      HK.stamp(tl, "#s17-t2", w(300) - 0.03, { rot: 0, spin: 0, from: 1.2 });
+      // «خپلې ګټې»: it swings round to their own interests
+      tl.to("#s17-vw", { scaleX: -1, duration: 0.5, ease: "power2.inOut" }, w(302) - 0.12);
+      HK.stamp(tl, "#s17-own", w(303) - 0.04, { rot: -3 });
+      tl.to("#s17-vw", { rotation: -3, duration: 0.4, ease: "sine.inOut", repeat: 1, yoyo: true }, w(304));
+
+      // «سیاسي لومړیتوبونه»: their priorities, in an order
+      const xP = w(305) - 0.1;
+      HK.out(tl, ["#s17-t1", "#s17-t2"], xP, { y: -26, dur: 0.26, stagger: 0.04 });
+      // the vane steps back to make room for the cards
+      gsap.set("#s17-vz", { transformOrigin: "540px 140px" });
+      tl.fromTo("#s17-vz", { scale: 1.42, y: 40 }, { scale: 1, y: 0, duration: 0.8, ease: "power3.inOut" }, xP + 0.05);
+      const ks = ["#s17-k1", "#s17-k2", "#s17-k3"], Y = [0, 150, 300];
+      ks.forEach((id, k) => tl.fromTo(id, { x: 700, y: Y[k], rotation: 6, opacity: 0 }, { x: 0, y: Y[k], rotation: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, w(308) - 0.2 + k * 0.12));
+      HK.stamp(tl, "#s17-pri", w(309) - 0.03, { rot: 0, spin: 0, from: 1.2 });
+
+      // «د شرایطو له بدلېدو سره بدلېږي»: the wind changes, the vane turns, the order is reshuffled
+      HK.$$("#s17-wind .s17-wl").forEach((p, k) => {
+        HK.draw(tl, p, w(311) - 0.1 + k * 0.08, 0.5, { ease: "power2.out" });
+        tl.to(p, { x: -260, opacity: 0, duration: 0.6, ease: "power2.in" }, w(311) + 0.45 + k * 0.08);
+      });
+      tl.to("#s17-vw", { scaleX: 1, duration: 0.42, ease: "power2.inOut" }, w(311) + 0.05);
+      tl.to("#s17-vw", { scaleX: -1, duration: 0.42, ease: "power2.inOut" }, w(313) - 0.05);
+      tl.to("#s17-vw", { scaleX: 1, duration: 0.42, ease: "power2.inOut" }, w(315) - 0.05);
+      const orders = [[1, 2, 0], [2, 0, 1]];
+      [w(313) + 0.05, w(315) + 0.05].forEach((t, j) => {
+        ks.forEach((id, k) => {
+          const to = Y[orders[j][k]], side = (k % 2 ? 1 : -1) * 60;
+          tl.to(id, { keyframes: [{ x: side, rotation: side / 20, duration: 0.22, ease: "power2.out" },
+            { x: 0, y: to, rotation: 0, duration: 0.4, ease: "power3.inOut" }] }, t + k * 0.04);
+        });
+      });
+
+      const xE = n - 0.32;
+      tl.to("#s17-world", { y: -540, opacity: 0, filter: "blur(16px)", duration: 0.32, ease: "power3.in" }, xE);
+      window.__timelines["s17"] = tl;
+    })();
+  </script>
+</template>

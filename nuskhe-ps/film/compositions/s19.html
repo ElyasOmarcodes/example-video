@@ -1,0 +1,109 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s19-world { position: absolute; inset: 0; }
+    #s19-mar { position: absolute; left: 230px; top: 170px; width: 620px; }
+    #s19-fig1 { position: absolute; left: 375px; top: 800px; width: 330px; height: 347.3px; }
+    #s19-dec { top: 1210px; }
+    #s19-no { top: 1300px; font: 950 70px/1.25 Quds; padding: 8px 34px 16px 34px; }
+    .s19-c { left: 540px; }
+    #s19-stage { position: absolute; inset: 0; }
+    #s19-st { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #s19-top { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s19-plat { position: absolute; left: 600px; top: 640px; width: 410px; height: 32px; border-radius: 5px; background: #0B1B3F;
+      box-shadow: 0 10px 16px rgba(10, 26, 58, 0.2); }
+    #s19-chair { position: absolute; left: 790px; top: 330px; width: 230px; }
+    #s19-fig2 { position: absolute; left: 40px; top: 1210px; width: 200px; height: 210.5px; }
+    #s19-cr { position: absolute; left: 720px; top: 668px; width: 170px; height: 369.2px; }
+    .s19-cc { position: absolute; inset: 0; }
+    .s19-cc img { position: absolute; left: 0; top: 0; width: 170px; height: 369.2px; }
+    #s19-power { left: 640px; top: 252px; }
+    #s19-sup { left: 640px; top: 1060px; }
+  </style>
+  <div id="root" data-composition-id="s19" data-width="1080" data-height="1920">
+    <div id="s19-world" data-layout-allow-overlap>
+      <img id="s19-mar" class="hk-cut" src="assets/img/marionette.png" alt="" />
+      <img id="s19-fig1" class="hk-cut" src="assets/img/figures.png" alt="" />
+      <div id="s19-dec" class="hk-tag s19-c" style="outline: 4px dashed #F07800; outline-offset: 7px"><span id="s19-dect">خپلواک سیاسي تصمیم</span></div>
+      <div id="s19-no" class="hk-tag o s19-c">بې برخې</div>
+      <div id="s19-stage">
+        <svg id="s19-st" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+          <line id="s19-gr" x1="30" y1="1422" x2="1050" y2="1422" stroke="#0B1B3F" stroke-width="8" stroke-linecap="round" />
+          <g id="s19-steps" fill="#0B1B3F" stroke="#FFFFFF" stroke-width="4"></g>
+          <g id="s19-ghost" fill="none" stroke="#F07800" stroke-width="5" stroke-dasharray="12 9"></g>
+        </svg>
+        <div id="s19-top">
+          <div id="s19-cr">
+            <div class="s19-cc" id="s19-c1"><img src="assets/img/crutches.png" alt="" /></div>
+            <div class="s19-cc" id="s19-c2"><img src="assets/img/crutches.png" alt="" /></div>
+          </div>
+          <div id="s19-plat"></div>
+          <img id="s19-chair" class="hk-cut" src="assets/img/chair_o.png" alt="" />
+          <div id="s19-power" class="hk-tag n">واک</div>
+        </div>
+        <img id="s19-fig2" class="hk-cut" src="assets/img/figures.png" alt="" />
+        <div id="s19-sup" class="hk-tag o">بهرنی ملاتړ</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s19"), w = S.w, n = S.n;
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(".s19-c", { xPercent: -50 });
+
+      // «د خپلواک سیاسي تصمیم ... بې برخې»: they move on someone else's strings
+      gsap.set("#s19-mar", { transformOrigin: "50% 8%" });
+      gsap.set("#s19-fig1", { transformOrigin: "50% 0%" });
+      tl.fromTo("#s19-mar", { y: -620, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "expo.out" }, 0.0);
+      tl.fromTo("#s19-fig1", { y: 420, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, 0.15);
+      tl.fromTo("#s19-mar", { rotation: 0 }, { keyframes: [{ rotation: 7, duration: 0.7, ease: "sine.inOut" }, { rotation: -6, duration: 0.9, ease: "sine.inOut" },
+        { rotation: 5, duration: 0.8, ease: "sine.inOut" }, { rotation: 0, duration: 0.6, ease: "sine.inOut" }] }, 0.9);
+      tl.fromTo("#s19-fig1", { rotation: 0, x: 0 }, { keyframes: [{ rotation: 2.4, x: 14, duration: 0.7, ease: "sine.inOut" }, { rotation: -2.2, x: -12, duration: 0.9, ease: "sine.inOut" },
+        { rotation: 1.8, x: 10, duration: 0.8, ease: "sine.inOut" }, { rotation: 0, x: 0, duration: 0.6, ease: "sine.inOut" }] }, 0.98);
+      HK.stamp(tl, "#s19-dec", w(344) - 0.06, { rot: 0, spin: 0, from: 1.15 });
+      HK.wordsAt(tl, HK.split(document.getElementById("s19-dect")), [w(344), w(345), w(346)]);
+      HK.stamp(tl, "#s19-no", w(349) - 0.03, { rot: -3, from: 1.6, spin: 6 });
+
+      // «هېڅکله واک ته نه شي رسېدلای»: stairs to the chair of power, and they stop short
+      const xB = w(352) - 0.05;
+      tl.to(["#s19-mar"], { y: -760, opacity: 0, filter: "blur(14px)", duration: 0.34, ease: "power3.in" }, xB);
+      HK.out(tl, ["#s19-fig1", "#s19-dec", "#s19-no"], xB, { y: 40, dur: 0.3, stagger: 0.03 });
+      const NS = "http://www.w3.org/2000/svg", sg = document.getElementById("s19-steps"), gg = document.getElementById("s19-ghost");
+      const steps = [], ghosts = [];
+      for (let k = 0; k < 7; k++) {
+        const x = 250 + 50 * k, y = 1422 - 107 * (k + 1);
+        const r = document.createElementNS(NS, "rect");
+        r.setAttribute("x", x); r.setAttribute("y", y); r.setAttribute("width", 50); r.setAttribute("height", 1422 - y);
+        (k < 5 ? sg : gg).appendChild(r);
+        (k < 5 ? steps : ghosts).push(r);
+      }
+      gsap.set("#s19-gr", { svgOrigin: "540 1422" });
+      tl.fromTo("#s19-gr", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, xB + 0.1);
+      tl.fromTo("#s19-fig2", { y: 300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, xB + 0.2);
+      tl.fromTo("#s19-top", { y: -700, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, xB + 0.3);
+      HK.stamp(tl, "#s19-power", w(354) - 0.04, { rot: -3 });
+      steps.forEach((r, k) => { gsap.set(r, { svgOrigin: `${275 + 50 * k} 1422` }); tl.fromTo(r, { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "power3.out" }, w(353) - 0.1 + k * 0.1); });
+      // «نه شي رسېدلای»: the last step gives way
+      tl.to(steps[4], { y: 260, rotation: 18, opacity: 0, duration: 0.55, ease: "power2.in" }, w(356) + 0.05);
+
+      // «که ورسېږي»: suppose they do get there
+      ghosts.forEach((r, k) => tl.fromTo(r, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, w(359) + k * 0.1));
+      gsap.set("#s19-fig2", { transformOrigin: "0px 0px" });
+      tl.to("#s19-fig2", { x: 560, y: -763, scale: 0.8, duration: 0.95, ease: "power2.inOut" }, w(360) - 0.35);
+
+      // «بهرنی ملاتړ واک نه شي تضمینولای»: the platform stands on crutches; they slip and it all goes down
+      HK.stamp(tl, "#s19-sup", w(365) - 0.04, { rot: 2 });
+      HK.$$("#s19-cr .s19-cc").forEach((el, k) => { el.style.clipPath = k ? "inset(0% 0% 0% 50%)" : "inset(0% 50% 0% 0%)"; });
+      gsap.set("#s19-top", { transformOrigin: "805px 1040px" });
+      tl.to("#s19-top", { rotation: 1.5, duration: 0.4, ease: "sine.inOut", repeat: 1, yoyo: true }, w(367) - 0.1);
+      tl.to("#s19-c1", { x: -90, rotation: -28, duration: 0.45, ease: "power3.in" }, w(368) + 0.02);
+      tl.to("#s19-c2", { x: 90, rotation: 28, duration: 0.45, ease: "power3.in" }, w(368) + 0.06);
+      gsap.set(["#s19-plat", "#s19-chair", "#s19-power"], { transformOrigin: "50% 100%" });
+      tl.to(["#s19-plat", "#s19-chair", "#s19-power", "#s19-fig2"], { y: "+=760", rotation: 26, opacity: 0, duration: 0.85, ease: "power2.in", stagger: 0.03 }, w(369) - 0.05);
+      tl.to(["#s19-c1", "#s19-c2"], { opacity: 0, duration: 0.3, ease: "power2.in" }, w(369) + 0.2);
+      HK.shake(tl, "#s19-st", w(370) + 0.1, 0.35, 8, 17);
+      window.__timelines["s19"] = tl;
+    })();
+  </script>
+</template>

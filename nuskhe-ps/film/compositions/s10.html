@@ -1,0 +1,86 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s10-world { position: absolute; inset: 0; }
+    #s10-pod { position: absolute; left: 590px; top: 300px; width: 470px; }
+    #s10-docs { position: absolute; left: 50px; top: 360px; width: 500px; }
+    .s10-sh { position: absolute; left: 190px; top: 430px; width: 230px; height: 300px; background: #FFFFFF; border-radius: 6px;
+      box-shadow: 0 10px 18px rgba(10, 26, 58, 0.18);
+      background-image: linear-gradient(#0B1B3F, #0B1B3F), repeating-linear-gradient(to bottom, transparent 0px, transparent 22px, rgba(11, 27, 63, 0.28) 22px, rgba(11, 27, 63, 0.28) 30px);
+      background-size: 120px 16px, 180px 210px; background-position: right 26px top 30px, right 26px top 66px; background-repeat: no-repeat; }
+    .s10-k { position: absolute; left: 390px; top: 980px; width: 300px; height: 200px; border-radius: 12px;
+      background: linear-gradient(135deg, #F8A008 0%, #F28A06 55%, #F07800 100%);
+      box-shadow: 0 0 0 7px #FFFFFF, 0 18px 24px rgba(10, 26, 58, 0.22); }
+    .s10-k i { position: absolute; display: block; }
+    .s10-k .r1, .s10-k .r2 { left: 26px; top: 64px; width: 62px; height: 62px; border-radius: 50%; border: 8px solid #0B1B3F; box-sizing: border-box; }
+    .s10-k .r2 { left: 66px; }
+    .s10-k .b1 { right: 26px; top: 40px; width: 130px; height: 20px; border-radius: 4px; background: #0B1B3F; }
+    .s10-k .b2 { right: 26px; top: 82px; width: 150px; height: 11px; border-radius: 3px; background: rgba(11, 27, 63, 0.5); }
+    .s10-k .b3 { right: 26px; top: 108px; width: 110px; height: 11px; border-radius: 3px; background: rgba(11, 27, 63, 0.5); }
+    .s10-k .b4 { right: 26px; top: 134px; width: 140px; height: 11px; border-radius: 3px; background: rgba(11, 27, 63, 0.5); }
+    #s10-pile { position: absolute; inset: 0; }
+    #s10-tg1 { left: 640px; top: 196px; }
+    #s10-tg2 { left: 90px; top: 240px; }
+    #s10-tg3 { left: 540px; top: 1290px; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+    <div id="s10-world" data-layout-allow-overlap>
+      <img id="s10-pod" class="hk-cut" src="assets/img/podium.png" alt="" />
+      <img id="s10-docs" class="hk-cut" src="assets/img/docs.png" alt="" />
+      <div id="s10-s1" class="s10-sh"></div>
+      <div id="s10-s2" class="s10-sh"></div>
+      <div id="s10-s3" class="s10-sh"></div>
+      <div id="s10-pile">
+      <div id="s10-k1" class="s10-k"><i class="r1"></i><i class="r2"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+      <div id="s10-k2" class="s10-k"><i class="r1"></i><i class="r2"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+      <div id="s10-k3" class="s10-k"><i class="r1"></i><i class="r2"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+      <div id="s10-k4" class="s10-k"><i class="r1"></i><i class="r2"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+      <div id="s10-k5" class="s10-k"><i class="r1"></i><i class="r2"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+      <div id="s10-k6" class="s10-k"><i class="r1"></i><i class="r2"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+      <div id="s10-k7" class="s10-k"><i class="r1"></i><i class="r2"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+      </div>
+      <div id="s10-tg1" class="hk-tag n">سیاسي ناستې</div>
+      <div id="s10-tg2" class="hk-tag o">ګډې اعلامیې</div>
+      <div id="s10-tg3" class="hk-tag n">پرله‌ پسې ائتلافونه</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s10"), w = S.w, n = S.n;
+      const tl = gsap.timeline({ paused: true });
+      gsap.set("#s10-tg3", { xPercent: -50 });
+      gsap.set("#s10-world", { transformOrigin: "540px 760px" });
+      HK.drift(tl, "#s10-world", 0, n - 0.32, { s1: 1.05, y1: -14 });
+
+      // «د دوی سیاسي ناستې»: the podium comes up
+      tl.fromTo("#s10-pod", { y: 760, opacity: 0, rotation: 4 }, { y: 0, opacity: 1, rotation: 0, duration: 0.72, ease: "expo.out" }, w(160) - 0.12);
+      HK.stamp(tl, "#s10-tg1", w(161) - 0.03, { rot: -2 });
+      // «ګډې اعلامیې»: statements slide in and keep piling up
+      HK.land(tl, "#s10-docs", w(163) - 0.2, { x: -660, r0: -16, r: -3, dur: 0.66 });
+      HK.stamp(tl, "#s10-tg2", w(163) + 0.04, { rot: 2 });
+      const r = HK.rng(29);
+      ["#s10-s1", "#s10-s2", "#s10-s3"].forEach((id, k) => {
+        const rot = (r() * 2 - 1) * 12, x1 = (r() * 2 - 1) * 40, y1 = (r() * 2 - 1) * 26;
+        tl.fromTo(id, { x: -520 + x1, y: -620, rotation: rot - 30, opacity: 0 },
+          { x: x1, y: y1, rotation: rot, opacity: 1, duration: 0.5, ease: "power3.out" }, w(164) - 0.18 + k * 0.24);
+      });
+
+      // «پرله‌ پسې ائتلافونه ... روان دي»: coalition sheets drop in a run and do not stop
+      const at = [w(166) - 0.12, w(166) + 0.16, w(167) + 0.04, w(168) + 0.02, w(168) + 0.32, w(170) - 0.02, w(172) + 0.06];
+      const q = HK.rng(53);
+      at.forEach((t, k) => {
+        const id = "#s10-k" + (k + 1);
+        const rot = (q() * 2 - 1) * 15, x1 = (q() * 2 - 1) * 70, y1 = (q() * 2 - 1) * 40 - k * 6;
+        tl.fromTo(id, { x: x1 + (q() * 2 - 1) * 200, y: -1250, rotation: rot + (q() < 0.5 ? -40 : 40), opacity: 1 },
+          { x: x1, y: y1, rotation: rot, duration: 0.42, ease: "power3.in" }, t - 0.42);
+        HK.shake(tl, "#s10-pile", t, 0.12, 5, 60 + k);
+      });
+      HK.stamp(tl, "#s10-tg3", w(166) - 0.04, { rot: -1 });
+
+      // the noise is swept up and out
+      const xE = n - 0.32;
+      tl.to("#s10-world", { y: -560, opacity: 0, filter: "blur(16px)", duration: 0.32, ease: "power3.in" }, xE);
+      window.__timelines["s10"] = tl;
+    })();
+  </script>
+</template>

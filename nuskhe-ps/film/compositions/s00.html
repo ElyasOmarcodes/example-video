@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s00-bld { left: 40px; top: 560px; width: 560px; }
+    #s00-pad { position: absolute; left: 240px; top: 96px; width: 620px; height: 802px; }
+    #s00-pad .half { position: absolute; inset: 0; }
+    #s00-pad img { position: absolute; left: 0; top: 0; width: 620px; height: 802px; }
+    #s00-t1, #s00-t2 { position: absolute; left: 0; width: 1080px; text-align: center; font-size: 138px; }
+    #s00-t1 { top: 930px; font-weight: 900; }
+    #s00-t2 { top: 1104px; font-weight: 950; }
+    #s00-strap { position: absolute; left: 120px; top: 1372px; width: 840px; height: 96px; background: #0B1B3F;
+      color: #FFFFFF; font: 800 44px/96px Quds; text-align: center; direction: rtl; border-radius: 6px; }
+    #s00-logo { position: absolute; left: 380px; top: 1748px; width: 320px; height: 105.3px; }
+  </style>
+  <div id="root" data-composition-id="s00" data-width="1080" data-height="1920">
+    <div class="hk-paper"></div>
+    <div id="s00-grid" class="hk-grid"></div>
+    <div class="hk-fibre"></div>
+    <img id="s00-bld" class="hk-cut" src="assets/img/building.png" alt="" />
+    <div id="s00-pad">
+      <div class="half" id="s00-top"><img src="assets/img/rx_o.png" alt="" /></div>
+      <div class="half" id="s00-bot"><img src="assets/img/rx_o.png" alt="" /></div>
+    </div>
+    <div id="s00-t1" class="hk-hd">له بهرنیو نسخو</div>
+    <div id="s00-t2" class="hk-hd"><span class="hk-w">تر</span> <span class="hk-w">تاریخـي<i class="hk-mk"></i></span> <span class="hk-w">ماتې<i class="hk-mk"></i></span></div>
+    <div id="s00-strap">ولې د پخوانۍ تجربې د بیا تکرار هڅه کېږي؟</div>
+    <img id="s00-logo" src="assets/brand/logo_full.png" alt="Hindukush" data-layout-allow-caption-zone />
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s00");
+      const tl = gsap.timeline({ paused: true });
+      HK.grid(tl, "#s00-grid", S);
+      const P = HK.splitPolys(5, 47);
+      document.querySelector("#s00-top").style.clipPath = P.top;
+      document.querySelector("#s00-bot").style.clipPath = P.bot;
+      // frame 0 is the poster: everything already printed; the tear keeps opening and the building keeps falling
+      gsap.set("#s00-pad", { rotation: -4 });
+      tl.fromTo("#s00-top", { x: -26, y: -22, rotation: -6 }, { x: -40, y: -32, rotation: -8, duration: 1.6, ease: "sine.out" }, 0);
+      tl.fromTo("#s00-bot", { x: 18, y: 26, rotation: 4 }, { x: 28, y: 36, rotation: 5.5, duration: 1.6, ease: "sine.out" }, 0);
+      tl.fromTo("#s00-bld", { rotation: -11, x: 0, y: 0 }, { rotation: -14, x: -10, y: 8, duration: 1.6, ease: "sine.in" }, 0);
+      gsap.set("#s00-t2 .hk-mk", { scaleX: 1 });
+      window.__timelines["s00"] = tl;
+    })();
+  </script>
+</template>

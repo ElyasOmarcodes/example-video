@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    #fr-strip { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #fr-shade, #fr-paper { position: absolute; left: -20px; top: 1490px; width: 1120px; height: 460px; }
+    #fr-shade { background: rgba(10, 26, 58, 0.10); }
+    #fr-paper { background-color: #FBFAF7; background-image: url("assets/img/paper.png"); background-size: 512px 512px; }
+    #fr-logo { position: absolute; left: 380px; top: 1748px; width: 320px; height: 105.3px; }
+  </style>
+  <div id="root" data-composition-id="frame" data-width="1080" data-height="1920">
+    <div id="fr-strip" data-layout-allow-caption-zone>
+      <div id="fr-shade"></div>
+      <div id="fr-paper"></div>
+      <img id="fr-logo" src="assets/brand/logo_full.png" alt="Hindukush" data-layout-allow-caption-zone />
+    </div>
+  </div>
+  <script>
+    (function () {
+      const D = HKD.sc_cap[0] + HKD.sc_cap[1] - HKD.sc.s02[0];
+      // a torn top edge for the footer strip (static, seeded)
+      const r = HK.rng(31), n = 54, pts = [], sh = [];
+      for (let k = 0; k <= n; k++) {
+        const x = -20 + 1120 * k / n, y = 40 + Math.sin(k * 0.9 + r() * 1.5) * 7 + (r() * 2 - 1) * 5;
+        pts.push(`${x.toFixed(1)}px ${y.toFixed(1)}px`);
+        sh.push(`${x.toFixed(1)}px ${(y - 7).toFixed(1)}px`);
+      }
+      document.getElementById("fr-paper").style.clipPath = `polygon(${pts.join(", ")}, 1120px 460px, 0px 460px)`;
+      document.getElementById("fr-shade").style.clipPath = `polygon(${sh.join(", ")}, 1120px 460px, 0px 460px)`;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#fr-strip", { y: 470 }, { y: 0, duration: 0.85, ease: "expo.out" }, 0.05);
+      tl.fromTo("#fr-logo", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power4.out" }, 0.45);
+      tl.to("#fr-strip", { y: 470, duration: 0.5, ease: "power3.in" }, D - 0.55);
+      window.__timelines["frame"] = tl;
+    })();
+  </script>
+</template>

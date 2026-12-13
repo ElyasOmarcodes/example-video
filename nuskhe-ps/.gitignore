@@ -1,0 +1,7 @@
+audio/*.wav
+audio/*.mp3
+film/assets/img/raw/
+film/.hyperframes/
+film/renders/
+film/node_modules/
+*.mp4

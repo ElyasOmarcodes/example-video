@@ -1,0 +1,100 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s02-sheet { position: absolute; inset: 0; }
+    #s02-cam { position: absolute; inset: 0; }
+    .s02-padbox { position: absolute; left: 240px; top: 92px; width: 600px; height: 776px; }
+    .s02-padbox img { position: absolute; left: 0; top: 0; width: 600px; height: 776px; }
+    #s02-pad .half { position: absolute; inset: 0; }
+    #s02-q { position: absolute; left: 600px; top: 250px; width: 380px; height: 560px; font: 950 470px/560px Quds;
+      text-align: center; direction: rtl; }
+    #s02-q span { background: linear-gradient(160deg, #F8A008 10%, #F07800 90%); -webkit-background-clip: text;
+      background-clip: text; color: transparent; -webkit-text-stroke: 10px #FFFFFF; paint-order: stroke fill; }
+    .s02-line { position: absolute; left: 0; width: 1080px; text-align: center; }
+    #s02-t1 { top: 930px; font-size: 138px; font-weight: 900; }
+    #s02-t2 { top: 1104px; font-size: 138px; font-weight: 950; }
+    #s02-q1 { top: 968px; font-size: 96px; }
+    #s02-q2 { top: 1112px; font-size: 96px; }
+    #s02-strap { position: absolute; left: 150px; top: 1380px; width: 930px; height: 104px; background: #0B1B3F;
+      border-radius: 10px 0 0 10px; display: flex; align-items: center; gap: 22px; padding: 0 34px; direction: rtl;
+      box-shadow: 0 12px 26px rgba(10, 26, 58, 0.2); }
+    #s02-strap img { width: 44px; height: 68px; }
+    #s02-strap .tx { font: 800 50px/1.2 Quds; color: #FFFFFF; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+    <div id="s02-sheet">
+      <div class="hk-paper"></div>
+      <div id="s02-grid" class="hk-grid"></div>
+      <div class="hk-fibre"></div>
+      <div id="s02-cam">
+        <div id="s02-c1" class="s02-padbox"><img src="assets/img/rx_o.png" alt="" /></div>
+        <div id="s02-c2" class="s02-padbox"><img src="assets/img/rx_o.png" alt="" /></div>
+        <div id="s02-c3" class="s02-padbox"><img src="assets/img/rx_o.png" alt="" /></div>
+        <div id="s02-pad" class="s02-padbox">
+          <div class="half" id="s02-top"><img src="assets/img/rx_o.png" alt="" /></div>
+          <div class="half" id="s02-bot"><img src="assets/img/rx_o.png" alt="" /></div>
+        </div>
+        <div id="s02-q"><span>؟</span></div>
+      </div>
+      <div id="s02-t1" class="s02-line hk-hd">له بهرنیو نسخو</div>
+      <div id="s02-t2" class="s02-line hk-hd"><span class="hk-w">تر</span> <span class="hk-w">تاریخـي<i class="hk-mk"></i></span> <span class="hk-w">ماتې<i class="hk-mk"></i></span></div>
+      <div id="s02-q1" class="s02-line hk-hd">ولـې د پخوانــۍ تجربــې</div>
+      <div id="s02-q2" class="s02-line hk-hd"><span class="hk-w">د<i class="hk-mk"></i></span> <span class="hk-w">بیا<i class="hk-mk"></i></span> <span class="hk-w">تکرار<i class="hk-mk"></i></span> <span class="hk-w">هڅه</span> <span class="hk-w">کېږي؟</span></div>
+      <div id="s02-strap"><img src="assets/brand/logo_mark.png" alt="" /><div class="tx" id="s02-stx">د هندوکش‌غږ تحلیلي ګرافیک</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s02"), w = S.w;
+      const tl = gsap.timeline({ paused: true });
+      HK.grid(tl, "#s02-grid", S);
+      // a clean sheet is torn in over the sting
+      HK.tearIn(tl, document.getElementById("s02-sheet"), 0, 0.85, { dir: "rtl", seed: 23 });
+      HK.drift(tl, "#s02-cam", 0, S.d, { s1: 1.06, y1: -18 });
+
+      // the prescription lands; the title is printed as it is read
+      const P = HK.splitPolys(9, 47);
+      document.getElementById("s02-top").style.clipPath = P.top;
+      document.getElementById("s02-bot").style.clipPath = P.bot;
+      HK.land(tl, "#s02-pad", 0.3, { y: -300, r0: -14, r: -4, dur: 0.8 });
+      const t1 = HK.split(document.getElementById("s02-t1"));
+      HK.wordsAt(tl, t1, [w(0), w(1), w(2)]);
+      const t2 = Array.from(document.querySelectorAll("#s02-t2 .hk-w"));
+      HK.wordsAt(tl, t2, [w(3), w(4), w(5)]);
+      const mk = Array.from(document.querySelectorAll("#s02-t2 .hk-mk"));
+      HK.mark(tl, mk[0], w(4) + 0.12);
+      HK.mark(tl, mk[1], w(5) + 0.06, { dur: 0.3 });
+      // «ماتې»: the prescription rips in two
+      tl.fromTo("#s02-top", { x: 0, y: 0, rotation: 0 }, { x: -48, y: -36, rotation: -7, duration: 0.55, ease: "expo.out" }, w(5) + 0.05);
+      tl.fromTo("#s02-bot", { x: 0, y: 0, rotation: 0 }, { x: 32, y: 42, rotation: 6, duration: 0.55, ease: "expo.out" }, w(5) + 0.05);
+      HK.shake(tl, "#s02-pad", w(5) + 0.05, 0.3, 9, 3);
+
+      // the question replaces the title; copies of the same prescription slide in
+      const xT = w(6) - 0.2;
+      HK.out(tl, ["#s02-t1", "#s02-t2"], xT, { y: -40, dur: 0.28 });
+      // the torn one is pushed out by the fresh copies
+      tl.to("#s02-top", { x: -48 - 22, y: -36 - 10, rotation: -9, duration: w(11) - w(5) - 0.85, ease: "sine.inOut" }, w(5) + 0.6);
+      tl.to("#s02-top", { x: -780, y: -140, rotation: -28, opacity: 0, duration: 0.45, ease: "power3.in" }, w(11) - 0.2);
+      tl.to("#s02-bot", { x: 780, y: 80, rotation: 24, opacity: 0, duration: 0.45, ease: "power3.in" }, w(11) - 0.12);
+      const q1 = HK.split(document.getElementById("s02-q1"));
+      HK.wordsAt(tl, q1, [w(6), w(7), w(8), w(9)]);
+      const q2 = Array.from(document.querySelectorAll("#s02-q2 .hk-w"));
+      HK.wordsAt(tl, q2, [w(10), w(11), w(12), w(13), w(14)]);
+      HK.mark(tl, Array.from(document.querySelectorAll("#s02-q2 .hk-mk")), w(11), { dur: 0.5 });
+      HK.land(tl, "#s02-c1", w(11) - 0.12, { x: 680, y: 40, r0: 16, r: -8, x1: -36, y1: 22, dur: 0.62 });
+      HK.land(tl, "#s02-c2", w(12) + 0.02, { x: 680, y: -30, r0: 18, r: -2, dur: 0.62 });
+      HK.land(tl, "#s02-c3", w(12) + 0.38, { x: 680, y: 10, r0: 20, r: 5, x1: 30, y1: -16, dur: 0.62 });
+      HK.stamp(tl, "#s02-q", w(14) + 0.42, { from: 1.7, rot: 7, spin: 9, dur: 0.34 });
+
+      // the programme's kicker
+      tl.fromTo("#s02-strap", { x: 940 }, { x: 0, duration: 0.75, ease: "expo.out" }, w(15) - 0.3);
+      HK.wordsAt(tl, HK.split(document.getElementById("s02-stx")), [w(15), w(16), w(17), w(18)]);
+
+      // leave on the pause before the narration starts: the stage clears for the map
+      const xE = S.v(12.75) - 0.12;
+      HK.out(tl, ["#s02-q1", "#s02-q2", "#s02-strap"], xE, { y: -36, dur: 0.3 });
+      tl.to("#s02-cam", { opacity: 0, filter: "blur(14px)", duration: 0.4, ease: "power3.in" }, xE + 0.05);
+      window.__timelines["s02"] = tl;
+    })();
+  </script>
+</template>
