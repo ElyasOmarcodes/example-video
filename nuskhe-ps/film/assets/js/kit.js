@@ -9,6 +9,7 @@
   HK.lead = D.lead;
   HK.scene = (id) => {
     const s0 = D.sc[id][0], d = D.sc[id][1], n = D.sc[id][2] ?? d;
+    HK._s0 = s0; HK._id = id;
     return { s0, d, n, w: (i) => r3(D.w[i][1] - s0), e: (i) => r3(D.w[i][2] - s0), v: (t) => r3(D.lead + t - s0) };
   };
   HK.rng = (seed) => {
@@ -244,4 +245,21 @@
     window.gsap.set(d, { rotation: ang, transformOrigin: `${W}px ${H / 2}px` });
     return d;
   };
+  // ---- sound-cue registry: each helper call is logged in film time (read only by tools/cues.mjs) ----
+  const HK = window.HK, r3 = (x) => Math.round(x * 1000) / 1000;
+  const log = (k, t, x = {}) => { if (window.__hkCueLog) window.__hkCueLog.push(Object.assign({ k, t: r3((HK._s0 || 0) + t), sc: HK._id }, x)); };
+  HK.cue = log;
+  const wrap = (name, f) => { const g = HK[name]; HK[name] = function () { const r = g.apply(this, arguments); f.apply(this, arguments); return r; }; };
+  wrap("stamp", (tl, el, t, o = {}) => log("stamp", t, { big: (o.from ?? 1.3) >= 1.5 }));
+  wrap("land", (tl, el, t) => log("land", t));
+  wrap("whipIn", (tl, el, t) => log("whipIn", t));
+  wrap("whipOut", (tl, el, t) => log("whipOut", t));
+  wrap("tearIn", (tl, el, t, dur) => log("tear", t, { dur }));
+  wrap("draw", (tl, p, t, dur) => log("draw", t, { dur }));
+  wrap("shake", (tl, el, t, dur) => log("shake", t, { dur }));
+  wrap("flood", (tl, el, t, dur) => log("flood", t, { dur }));
+  wrap("mark", (tl, el, t) => log("mark", t));
+  wrap("wordsAt", (tl, els, times) => times.forEach((v) => log("word", Math.max(0, v - 0.04))));
+  wrap("words", (tl, els, t) => log("word", t));
+  wrap("out", (tl, els, t) => log("out", t));
 })();

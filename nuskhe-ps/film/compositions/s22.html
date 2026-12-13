@@ -1,0 +1,89 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s22-sheet { position: absolute; inset: 0; }
+    #s22-head { position: absolute; left: 0; top: 112px; width: 1080px; text-align: center; font-size: 110px; }
+    #s22-fut { position: absolute; left: 110px; top: 300px; width: 860px; height: 520px; }
+    #s22-futs { position: absolute; inset: 0; filter: drop-shadow(0 14px 14px rgba(10, 26, 58, 0.26)); }
+    #s22-futi { position: absolute; inset: 0; overflow: hidden; background: #FFFFFF; }
+    #s22-kab { position: absolute; left: -30px; top: -560px; width: 920px; height: 1626px; }
+    #s22-futb { position: absolute; inset: 0; box-shadow: inset 0 0 0 10px #FFFFFF; }
+    .s22-blk { position: absolute; top: 860px; width: 430px; height: 330px; border-radius: 16px; background: #FFFFFF;
+      box-shadow: 0 14px 24px rgba(10, 26, 58, 0.18), 0 0 0 4px #0B1B3F inset; }
+    #s22-b1 { left: 75px; }
+    #s22-b2 { left: 575px; }
+    .s22-blk img { position: absolute; left: 50%; top: 22px; }
+    #s22-b1 img { width: 280px; margin-left: -140px; }
+    #s22-b2 img { width: 220px; margin-left: -110px; }
+    .s22-t { top: 1222px; }
+    #s22-t1 { left: 290px; }
+    #s22-t2 { left: 790px; }
+    .s22-slot { position: absolute; top: 860px; width: 430px; height: 330px; border-radius: 16px; box-sizing: border-box;
+      border: 4px dashed rgba(11, 27, 63, 0.35); background: rgba(245, 154, 10, 0.06); }
+    #s22-x { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  </style>
+  <div id="root" data-composition-id="s22" data-width="1080" data-height="1920">
+    <div id="s22-sheet" data-layout-allow-overlap>
+      <div class="hk-paper"></div>
+      <div id="s22-grid" class="hk-grid"></div>
+      <div class="hk-fibre"></div>
+      <div id="s22-head" class="hk-hd"><span class="hk-w">د</span> <span class="hk-w">هېواد</span> <span class="hk-w" id="s22-hw">راتلونکی<i class="hk-mk" id="s22-mk"></i></span></div>
+      <div id="s22-slots"><div class="s22-slot" style="left: 75px"></div><div class="s22-slot" style="left: 575px"></div></div>
+      <div id="s22-world">
+        <div id="s22-fut"><div id="s22-futs"><div id="s22-futi"><img id="s22-kab" src="assets/img/kabul.jpg" alt="" /><i id="s22-futb"></i></div></div></div>
+        <div id="s22-b1" class="s22-blk"><img class="hk-cut" src="assets/img/docs_o.png" alt="" /></div>
+        <div id="s22-b2" class="s22-blk"><img class="hk-cut" src="assets/img/rx_o.png" alt="" /></div>
+      </div>
+      <div id="s22-t1" class="hk-tag n s22-t"><span id="s22-t1t">پخوانیو سیاسي محاسبو</span><i class="hk-strike" id="s22-k1"></i></div>
+      <div id="s22-t2" class="hk-tag n s22-t"><span id="s22-t2t">وارداتي نسخو</span><i class="hk-strike" id="s22-k2"></i></div>
+      <svg id="s22-x" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="#F07800" stroke-width="22" stroke-linecap="round">
+          <path id="s22-x1" d="M120 900 L480 1150" /><path id="s22-x2" d="M480 900 L120 1150" />
+          <path id="s22-x3" d="M620 900 L960 1150" /><path id="s22-x4" d="M960 900 L620 1150" />
+        </g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s22"), w = S.w, n = S.n;
+      const tl = gsap.timeline({ paused: true });
+      HK.grid(tl, "#s22-grid", S);
+      HK.tearIn(tl, document.getElementById("s22-sheet"), 0, 0.8, { dir: "rtl", seed: 103, slant: 60 });
+      gsap.set(".s22-t", { xPercent: -50 });
+
+      // «له همدې امله، د هېواد راتلونکی»: the country's future, a picture held up on its bases
+      HK.tearIn(tl, document.getElementById("s22-futi"), 0.35, 0.7, { dir: "ttb", seed: 105, slant: 30 });
+      tl.fromTo("#s22-kab", { scale: 1.1 }, { scale: 1.0, duration: n, ease: "none" }, 0);
+      const hw = HK.$$("#s22-head .hk-w");
+      [w(416), w(417), w(418)].forEach((t, k) => HK.stamp(tl, hw[k], t - 0.04, { from: 1.3, rot: 0, spin: 0, dur: 0.3 }));
+      HK.mark(tl, "#s22-mk", w(418) + 0.3);
+      // empty bases wait under the picture
+      tl.fromTo(".s22-slot", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out", stagger: 0.12 }, 1.0);
+      tl.to(".s22-slot", { opacity: 0, duration: 0.3 }, w(424) + 0.3);
+
+      // «د پخوانیو سیاسي محاسبو او وارداتي نسخو پر بنسټ»: the two old bases slide under it
+      HK.land(tl, "#s22-b1", w(420) - 0.3, { x: -520, r0: -8, r: -1.5 });
+      HK.stamp(tl, "#s22-t1", w(420) - 0.06, { rot: -1 });
+      HK.wordsAt(tl, HK.split(document.getElementById("s22-t1t")), [w(420), w(421), w(422)]);
+      HK.land(tl, "#s22-b2", w(424) - 0.3, { x: 520, r0: 8, r: 1.5 });
+      HK.stamp(tl, "#s22-t2", w(424) - 0.06, { rot: 1 });
+      HK.wordsAt(tl, HK.split(document.getElementById("s22-t2t")), [w(424), w(425)]);
+      // «پر بنسټ»: the picture settles onto them
+      tl.to("#s22-fut", { y: 18, duration: 0.22, ease: "power2.in", repeat: 1, yoyo: true }, w(427) - 0.1);
+
+      // «نه شي ټاکل کېدای»: both bases are struck out, and the picture loses its footing
+      HK.mark(tl, "#s22-k1", w(428) - 0.02, { dur: 0.28 });
+      HK.mark(tl, "#s22-k2", w(428) + 0.08, { dur: 0.28 });
+      ["#s22-x1", "#s22-x2", "#s22-x3", "#s22-x4"].forEach((id, k) => HK.draw(tl, document.getElementById(id.slice(1)), w(429) - 0.1 + k * 0.09, 0.24, { ease: "power2.out" }));
+      tl.to(["#s22-b1", "#s22-b2"], { scale: 0.94, filter: "grayscale(1)", opacity: 0.75, duration: 0.4, ease: "power2.out" }, w(430) - 0.1);
+      gsap.set("#s22-fut", { transformOrigin: "50% 100%" });
+      tl.to("#s22-fut", { rotation: -4, y: 40, duration: 0.5, ease: "power2.in" }, w(430));
+      HK.shake(tl, "#s22-sheet", w(431) + 0.1, 0.25, 6, 7);
+
+      const xE = n - 0.3;
+      tl.to(["#s22-world", "#s22-slots", "#s22-x", "#s22-t1", "#s22-t2", "#s22-head"], { y: -520, opacity: 0, filter: "blur(16px)", duration: 0.3, ease: "power3.in", stagger: 0.02 }, xE);
+      window.__timelines["s22"] = tl;
+    })();
+  </script>
+</template>

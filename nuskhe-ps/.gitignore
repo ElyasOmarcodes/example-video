@@ -5,3 +5,4 @@ film/.hyperframes/
 film/renders/
 film/node_modules/
 *.mp4
+film/assets/audio/mix.wav

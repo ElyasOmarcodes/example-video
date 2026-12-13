@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s24-ground { position: absolute; inset: 0; background: linear-gradient(135deg, #F8A008 0%, #F28A06 55%, #F07800 100%); }
+    #s24-grid { position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 1.5px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1.5px, transparent 1.5px);
+      background-size: 72px 72px;
+      -webkit-mask-image: radial-gradient(ellipse 64% 46% at 50% 42%, #000 25%, rgba(0, 0, 0, 0.35) 62%, transparent 100%);
+      mask-image: radial-gradient(ellipse 64% 46% at 50% 42%, #000 25%, rgba(0, 0, 0, 0.35) 62%, transparent 100%); }
+    #s24-w { position: absolute; left: 0; top: 520px; width: 1080px; text-align: center; font-size: 300px; color: #FFFFFF;
+      text-shadow: 0 16px 30px rgba(120, 50, 0, 0.25); }
+    #s24-bar { position: absolute; left: 290px; top: 960px; width: 500px; height: 22px; border-radius: 11px; background: #0B1B3F; }
+  </style>
+  <div id="root" data-composition-id="s24" data-width="1080" data-height="1920">
+    <div id="s24-ground"></div>
+    <div id="s24-grid"></div>
+    <div id="s24-w" class="hk-hd" style="color: #FFFFFF">پایله</div>
+    <div id="s24-bar"></div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s24"), w = S.w, n = S.n;
+      const tl = gsap.timeline({ paused: true });
+      HK.grid(tl, "#s24-grid", S);
+      // the conclusion: orange floods out of the finished piece
+      HK.flood(tl, "#s24-ground", 0, 0.6, { x: 540, y: 770 });
+      HK.flood(tl, "#s24-grid", 0.05, 0.6, { x: 540, y: 770 });
+      HK.stamp(tl, "#s24-w", Math.max(0.2, w(455) - 0.05), { from: 1.6, rot: 0, spin: 0, dur: 0.38 });
+      gsap.set("#s24-bar", { transformOrigin: "100% 50%" });
+      tl.fromTo("#s24-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, w(455) + 0.25);
+      tl.fromTo("#s24-w", { y: 0 }, { y: -18, duration: n, ease: "sine.inOut", immediateRender: false }, 0.6);
+      window.__timelines["s24"] = tl;
+    })();
+  </script>
+</template>

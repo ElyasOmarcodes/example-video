@@ -1,0 +1,87 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s26-sheet { position: absolute; inset: 0; }
+    #s26-head { position: absolute; left: 0; top: 112px; width: 1080px; text-align: center; font-size: 96px; }
+    #s26-win { position: absolute; left: 60px; top: 290px; width: 960px; height: 1060px; }
+    #s26-wins { position: absolute; inset: 0; filter: drop-shadow(0 14px 14px rgba(10, 26, 58, 0.28)); }
+    #s26-wini { position: absolute; inset: 0; overflow: hidden; background: #FFFFFF; }
+    #s26-road { position: absolute; left: 0; top: -380px; width: 960px; height: 1697px; }
+    #s26-tint { position: absolute; inset: 0; background: #0B1B3F; opacity: 0; }
+    #s26-route { position: absolute; left: 0; top: 0; width: 960px; height: 1060px; overflow: visible; }
+    #s26-winb { position: absolute; inset: 0; box-shadow: inset 0 0 0 10px #FFFFFF; }
+    #s26-fig { position: absolute; left: 330px; top: 700px; width: 300px; height: 315.73px; }
+    #s26-card { position: absolute; left: 40px; top: 330px; width: 330px; height: 300px; border-radius: 10px; background: #FFFFFF;
+      box-shadow: 0 12px 22px rgba(10, 26, 58, 0.25); }
+    #s26-card img { position: absolute; left: 25px; top: 30px; width: 280px; filter: grayscale(1) contrast(0.9); }
+    #s26-ct { left: 205px; top: 600px; }
+    #s26-t1 { left: 540px; top: 1380px; }
+    #s26-t2 { left: 540px; top: 1380px; }
+    #s26-risk { left: 560px; top: 560px; font-size: 92px; padding: 14px 40px 22px 44px; }
+  </style>
+  <div id="root" data-composition-id="s26" data-width="1080" data-height="1920">
+    <div id="s26-sheet" data-layout-allow-overlap>
+      <div class="hk-paper"></div>
+      <div id="s26-grid" class="hk-grid"></div>
+      <div class="hk-fibre"></div>
+      <div id="s26-head" class="hk-hd">هغه سیاسي جریانونه</div>
+      <div id="s26-world">
+        <div id="s26-win"><div id="s26-wins"><div id="s26-wini"><img id="s26-road" src="assets/img/road.jpg" alt="" /><i id="s26-tint"></i>
+          <svg id="s26-route" viewBox="0 0 960 1060" xmlns="http://www.w3.org/2000/svg">
+            <path id="s26-path" d="M470 1000 C 440 860, 380 760, 300 640 S 260 520, 330 470" fill="none" stroke="#F28A06" stroke-width="12" stroke-linecap="round" stroke-dasharray="26 18" />
+          </svg>
+          <img id="s26-fig" class="hk-cut" src="assets/img/figures.png" alt="" /><i id="s26-winb"></i></div></div></div>
+        <div id="s26-card"><img class="hk-cut" src="assets/img/building.png" alt="" /></div>
+        <div id="s26-ct" class="hk-tag n">ماتې</div>
+        <div id="s26-risk" class="hk-tag o">خطر</div>
+      </div>
+      <div id="s26-t1" class="hk-tag o"><span id="s26-t1t">عبرت نه اخلي</span></div>
+      <div id="s26-t2" class="hk-tag n"><span id="s26-t2t">د یوې بلې ناکامې تجربې</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s26"), w = S.w, n = S.n;
+      const tl = gsap.timeline({ paused: true });
+      HK.grid(tl, "#s26-grid", S);
+      HK.tearIn(tl, document.getElementById("s26-sheet"), 0, 0.8, { dir: "ltr", seed: 127, slant: 60 });
+      gsap.set(["#s26-t1", "#s26-t2", "#s26-ct", "#s26-risk"], { xPercent: -50 });
+
+      // «هغه سیاسي جریانونه»: the currents, at the start of a road
+      HK.wordsAt(tl, HK.split(document.getElementById("s26-head")), [w(482), w(483), w(484)].map((v) => Math.max(v, 0.2)));
+      HK.tearIn(tl, document.getElementById("s26-wini"), 0.3, 0.7, { dir: "ttb", seed: 129, slant: 30 });
+      tl.fromTo("#s26-road", { scale: 1.12 }, { scale: 1.0, duration: n, ease: "none" }, 0);
+      gsap.set("#s26-fig", { transformOrigin: "50% 100%" });
+      tl.fromTo("#s26-fig", { y: 360, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, w(483) - 0.2);
+
+      // «د تېر جمهوري رژیم د ماتې له عواملو»: the old failure, pinned beside the road
+      HK.land(tl, "#s26-card", w(487) - 0.2, { y: -300, r0: -14, r: -5 });
+      HK.stamp(tl, "#s26-ct", w(491) - 0.05, { rot: -5 });
+      // «عبرت نه اخلي»: they look away from it
+      HK.stamp(tl, "#s26-t1", w(494) - 0.06, { rot: -1 });
+      HK.wordsAt(tl, HK.split(document.getElementById("s26-t1t")), [w(494), w(495), w(496)]);
+      tl.to("#s26-card", { opacity: 0.55, scale: 0.92, duration: 0.5, ease: "power2.out" }, w(496));
+      tl.to("#s26-ct", { opacity: 0.55, duration: 0.5 }, w(496));
+
+      // «او بیا هم پر هماغې لارې ځي»: the same road, walked again
+      HK.draw(tl, document.getElementById("s26-path"), w(498) - 0.1, w(503) - w(498) + 0.2, { ease: "power1.inOut" });
+      const walk = w(500) - 0.1, wd = w(504) - walk;
+      tl.to("#s26-fig", { x: -110, y: -420, scale: 0.42, duration: wd, ease: "sine.inOut" }, walk);
+      tl.to("#s26-fig", { rotation: 1.6, duration: 0.25, ease: "sine.inOut", repeat: Math.max(1, Math.floor(wd / 0.25) - 1), yoyo: true }, walk);
+      HK.out(tl, ["#s26-t1"], w(504) - 0.3, { y: -20, dur: 0.26 });
+
+      // «د یوې بلې ناکامې تجربې له خطر سره مخ دي»
+      HK.stamp(tl, "#s26-t2", w(504) - 0.05, { rot: 1 });
+      HK.wordsAt(tl, HK.split(document.getElementById("s26-t2t")), [w(504), w(505), w(506), w(507), w(508)]);
+      tl.to("#s26-tint", { opacity: 0.28, duration: 0.8, ease: "power1.inOut" }, w(507));
+      HK.stamp(tl, "#s26-risk", w(510) - 0.06, { from: 1.8, rot: -4, spin: 6, dur: 0.36 });
+      HK.shake(tl, "#s26-win", w(510) + 0.25, 0.32, 8, 17);
+      tl.to("#s26-fig", { y: -400, rotation: 0, duration: 0.3, ease: "power2.out" }, w(510) + 0.1);
+      tl.to("#s26-risk", { scale: 1.07, duration: 0.45, ease: "sine.inOut", repeat: 5, yoyo: true }, w(511));
+      // the last line holds: the camera keeps creeping towards the break
+      gsap.set("#s26-world", { transformOrigin: "540px 700px" });
+      tl.fromTo("#s26-world", { scale: 1 }, { scale: 1.06, duration: n - w(511) + 0.9, ease: "sine.inOut" }, w(511));
+      window.__timelines["s26"] = tl;
+    })();
+  </script>
+</template>

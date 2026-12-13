@@ -1,0 +1,109 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s23-sheet { position: absolute; inset: 0; }
+    #s23-head { position: absolute; left: 0; top: 112px; width: 1080px; text-align: center; font-size: 96px; }
+    #s23-pz { position: absolute; inset: 0; }
+    #s23-ghost { position: absolute; left: 50px; top: 400px; width: 980px; height: 740px; overflow: visible; }
+    .s23-pc { position: absolute; left: 50px; top: 400px; width: 980px; height: 740px;
+      filter: drop-shadow(0 14px 14px rgba(10, 26, 58, 0.2)); }
+    .s23-pc svg { position: absolute; left: 0; top: 0; width: 980px; height: 740px; overflow: visible; }
+    .s23-tx { position: absolute; width: 420px; height: 300px; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; font: 800 46px/1.32 Quds; color: #0B1B3F; direction: rtl; white-space: nowrap; }
+    #s23-all { position: absolute; left: 50px; top: 400px; width: 980px; height: 740px; overflow: visible; }
+    #s23-tag { left: 540px; top: 1200px; font-size: 54px; }
+  </style>
+  <div id="root" data-composition-id="s23" data-width="1080" data-height="1920">
+    <div id="s23-sheet" data-layout-allow-overlap>
+      <div class="hk-paper"></div>
+      <div id="s23-grid" class="hk-grid"></div>
+      <div class="hk-fibre"></div>
+      <div id="s23-head" class="hk-hd"><span class="hk-w">بلکې</span> <span class="hk-w">هر</span> <span class="hk-w">سیاسي</span> <span class="hk-w">بدیل</span> <span class="hk-w">باید</span></div>
+      <div id="s23-pz">
+        <svg id="s23-ghost" viewBox="-70 -70 980 740" xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#0B1B3F" stroke-width="4" stroke-dasharray="16 12" stroke-linejoin="round" opacity="0.4">
+            <path id="s23-g1" /><path id="s23-g2" /><path id="s23-g3" /><path id="s23-g4" />
+          </g>
+        </svg>
+        <div id="s23-p1" class="s23-pc"><svg viewBox="-70 -70 980 740"><path class="s23-b" /><path class="s23-o" /></svg>
+          <div class="s23-tx" style="left: 70px; top: 70px"><div><span class="hk-w">د</span> <span class="hk-w">افغانستان</span></div><div><span class="hk-w">اوسني</span> <span class="hk-w">واقعیتونه</span></div></div></div>
+        <div id="s23-p2" class="s23-pc"><svg viewBox="-70 -70 980 740"><path class="s23-b" /><path class="s23-o" /></svg>
+          <div class="s23-tx" style="left: 490px; top: 70px"><div><span class="hk-w">ملي</span> <span class="hk-w">ګټې</span></div></div></div>
+        <div id="s23-p3" class="s23-pc"><svg viewBox="-70 -70 980 740"><path class="s23-b" /><path class="s23-o" /></svg>
+          <div class="s23-tx" style="left: 70px; top: 370px"><div><span class="hk-w">د</span> <span class="hk-w">خلکو</span></div><div><span class="hk-w">غوښتنې</span></div></div></div>
+        <div id="s23-p4" class="s23-pc"><svg viewBox="-70 -70 980 740"><path class="s23-b" /><path class="s23-o" /></svg>
+          <div class="s23-tx" style="left: 490px; top: 370px"><div><span class="hk-w">د</span> <span class="hk-w">حکومتولۍ</span></div><div><span class="hk-w">عملي</span> <span class="hk-w">اړتیاوې</span></div></div></div>
+        <svg id="s23-all" viewBox="-70 -70 980 740" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="s23-gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8A008" /><stop offset="0.55" stop-color="#F28A06" /><stop offset="1" stop-color="#F07800" /></linearGradient></defs>
+          <rect id="s23-rim" x="0" y="0" width="840" height="600" rx="6" fill="none" stroke="#F07800" stroke-width="14" />
+        </svg>
+      </div>
+      <div id="s23-tag" class="hk-tag o">سیاسي بدیل</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s23"), w = S.w, n = S.n;
+      const tl = gsap.timeline({ paused: true });
+      HK.grid(tl, "#s23-grid", S);
+      HK.tearIn(tl, document.getElementById("s23-sheet"), 0, 0.8, { dir: "btt", seed: 109, slant: 50 });
+      gsap.set("#s23-tag", { xPercent: -50 });
+      gsap.set("#s23-pz", { scale: 1.06, transformOrigin: "540px 770px" });
+      const hw = HK.$$("#s23-head .hk-w");
+      HK.wordsAt(tl, hw, [w(432), w(433), w(434), w(435), w(436)]);
+
+      // the same jigsaw as before; this time each piece is a real base, and it fits
+      const knob = (A, B, nx, ny) => {
+        const L = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / L, uy = (B[1] - A[1]) / L, m = L / 2;
+        const P = (s, t) => `${(A[0] + ux * s + nx * t).toFixed(1)} ${(A[1] + uy * s + ny * t).toFixed(1)}`;
+        return `L${P(m - 32, 0)} C${P(m - 20, 0)} ${P(m - 14, 14)} ${P(m - 22, 26)} C${P(m - 40, 50)} ${P(m - 22, 64)} ${P(m, 64)} ` +
+          `C${P(m + 22, 64)} ${P(m + 40, 50)} ${P(m + 22, 26)} C${P(m + 14, 14)} ${P(m + 20, 0)} ${P(m + 32, 0)} L${B[0]} ${B[1]}`;
+      };
+      const D = [
+        `M0 0 L420 0 ${knob([420, 0], [420, 300], 1, 0)} ${knob([420, 300], [0, 300], 0, 1)} Z`,
+        `M420 0 L840 0 L840 300 ${knob([840, 300], [420, 300], 0, -1)} ${knob([420, 300], [420, 0], 1, 0)} Z`,
+        `M0 300 ${knob([0, 300], [420, 300], 0, 1)} ${knob([420, 300], [420, 600], -1, 0)} L0 600 Z`,
+        `M420 300 ${knob([420, 300], [840, 300], 0, -1)} L840 600 L420 600 ${knob([420, 600], [420, 300], -1, 0)} Z`,
+      ];
+      const pcs = [1, 2, 3, 4].map((k) => document.getElementById("s23-p" + k)), ovs = [];
+      pcs.forEach((pc, k) => {
+        const b = pc.querySelector(".s23-b"), o = pc.querySelector(".s23-o");
+        [b, o].forEach((p) => { p.setAttribute("d", D[k]); p.setAttribute("stroke", "#0B1B3F"); p.setAttribute("stroke-width", "5"); p.setAttribute("stroke-linejoin", "round"); });
+        b.setAttribute("fill", "#FFFFFF"); o.setAttribute("fill", "url(#s23-gr)");
+        ovs.push(o);
+        document.getElementById("s23-g" + (k + 1)).setAttribute("d", D[k]);
+      });
+      tl.fromTo("#s23-ghost", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, w(433));
+      const ctr = [[280, 220], [700, 220], [280, 520], [700, 520]];
+      pcs.forEach((pc, k) => gsap.set(pc, { transformOrigin: `${ctr[k][0]}px ${ctr[k][1]}px` }));
+      const from = [[-420, -300, -24], [440, -320, 22], [-440, 340, 20], [430, 360, -22]];
+      const land = [w(437) - 0.3, w(441) - 0.3, w(443) - 0.3, w(447) - 0.3];
+      const words = [[w(437), w(438), w(439), w(440)], [w(441), w(442)], [w(443), w(444), w(445)], [w(447), w(448), w(449), w(450)]];
+      pcs.forEach((pc, k) => {
+        const [x, y, r] = from[k], t = land[k];
+        // fly in, overshoot a hair, click into place
+        tl.fromTo(pc, { x, y, rotation: r, opacity: 0, scale: 1.08 }, { keyframes: [
+          { x: x * -0.03, y: y * -0.03, rotation: r * -0.05, opacity: 1, scale: 1.0, duration: 0.5, ease: "expo.out" },
+          { x: 0, y: 0, rotation: 0, duration: 0.16, ease: "power2.inOut" }] }, t);
+        tl.to(pc, { scale: 0.985, duration: 0.07, ease: "power2.out", repeat: 1, yoyo: true }, t + 0.66);
+        HK.wordsAt(tl, Array.from(pc.querySelectorAll(".hk-w")), words[k].map((v) => Math.max(v, t + 0.3)));
+        tl.fromTo(ovs[k], { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, t + 0.1);
+        if (k < 3) tl.to(ovs[k], { opacity: 0, duration: 0.45, ease: "power2.inOut" }, land[k + 1] + 0.1);
+      });
+      tl.to(ovs[3], { opacity: 0, duration: 0.4, ease: "power2.inOut" }, w(450) + 0.5);
+      tl.to("#s23-ghost", { opacity: 0, duration: 0.3 }, w(450) + 0.3);
+
+      // «په پام کې ونیسي»: whole at last: one shape, one colour, one name
+      const t0 = w(451) - 0.1;
+      ovs.forEach((o, k) => tl.to(o, { opacity: 1, duration: 0.3, ease: "power2.out" }, t0 + k * 0.07));
+      tl.fromTo("#s23-rim", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, t0 + 0.3);
+      pcs.forEach((pc, k) => tl.to(pc, { scale: 1.03, duration: 0.22, ease: "power2.out", repeat: 1, yoyo: true }, t0 + 0.3));
+      HK.stamp(tl, "#s23-tag", w(452) - 0.05, { rot: 0, spin: 0, from: 1.5, dur: 0.34 });
+      tl.to("#s23-tag", { scale: 1.06, duration: 0.3, ease: "sine.inOut", repeat: 1, yoyo: true }, w(454) + 0.2);
+
+      const xE = n - 0.36;
+      tl.to(["#s23-head", "#s23-pz", "#s23-tag"], { scale: 1.25, opacity: 0, filter: "blur(14px)", duration: 0.36, ease: "power3.in" }, xE);
+      window.__timelines["s23"] = tl;
+    })();
+  </script>
+</template>

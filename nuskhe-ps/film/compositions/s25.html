@@ -1,0 +1,85 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s25-sheet { position: absolute; inset: 0; }
+    #s25-head { position: absolute; left: 0; top: 112px; width: 1080px; text-align: center; font-size: 110px; }
+    #s25-art { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #s25-bw { position: absolute; left: 0; top: 0; width: 1080px; height: 1290px; overflow: hidden; }
+    #s25-bz { position: absolute; inset: 0; }
+    #s25-bld { position: absolute; left: 170px; top: 484px; width: 740px; }
+    #s25-sup { left: 540px; top: 300px; font-size: 56px; }
+    #s25-key { left: 540px; top: 1330px; font-size: 52px; }
+  </style>
+  <div id="root" data-composition-id="s25" data-width="1080" data-height="1920">
+    <div id="s25-sheet" data-layout-allow-overlap>
+      <div class="hk-paper"></div>
+      <div id="s25-grid" class="hk-grid"></div>
+      <div class="hk-fibre"></div>
+      <div id="s25-head" class="hk-hd"><span class="hk-w">د</span> <span class="hk-w">افغانستان</span> <span class="hk-w">تاریخ<i class="hk-mk" id="s25-mk"></i></span></div>
+      <svg id="s25-art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <rect id="s25-ghost" x="200" y="500" width="680" height="786" rx="8" fill="rgba(245,154,10,0.06)" stroke="#0B1B3F" stroke-width="4" stroke-dasharray="16 12" opacity="0.45" />
+        <g stroke="#0B1B3F" stroke-width="6" stroke-linecap="round" fill="none">
+          <path id="s25-c0" d="M540 262 L540 300" />
+          <path id="s25-c1" d="M500 384 L250 500" />
+          <path id="s25-c2" d="M580 384 L830 500" />
+        </g>
+        <line id="s25-ground" x1="80" y1="1292" x2="1000" y2="1292" stroke="#0B1B3F" stroke-width="8" stroke-linecap="round" />
+      </svg>
+      <div id="s25-bw"><div id="s25-bz"><img id="s25-bld" class="hk-cut" src="assets/img/scaffold_o.png" alt="" />
+        <svg id="s25-crk" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible" xmlns="http://www.w3.org/2000/svg">
+          <path id="s25-k0" d="M560 520 L536 610 L578 690 L540 772 L586 862 L548 950 L590 1040 L552 1130 L580 1230" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" stroke-linecap="round" />
+          <path id="s25-k1" d="M560 520 L536 610 L578 690 L540 772 L586 862 L548 950 L590 1040 L552 1130 L580 1230" fill="none" stroke="#0B1B3F" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+        </svg></div></div>
+      <div id="s25-sup" class="hk-tag o">بهرنی ملاتړ</div>
+      <div id="s25-key" class="hk-tag n"><span id="s25-keyt">د بقاء تضمین</span><i class="hk-strike" id="s25-st"></i></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("s25"), w = S.w, n = S.n;
+      const tl = gsap.timeline({ paused: true });
+      HK.grid(tl, "#s25-grid", S);
+      HK.tearIn(tl, document.getElementById("s25-sheet"), 0, 0.75, { dir: "rtl", seed: 113, slant: 60 });
+      gsap.set(["#s25-sup", "#s25-key"], { xPercent: -50 });
+
+      // «د افغانستان تاریخ ثابته کړې»
+      const hw = HK.$$("#s25-head .hk-w");
+      [w(456), w(457), w(458)].forEach((t, k) => HK.stamp(tl, hw[k], Math.max(0.15, t - 0.04), { from: 1.3, rot: 0, spin: 0, dur: 0.3 }));
+      HK.mark(tl, "#s25-mk", w(459));
+      gsap.set("#s25-ground", { svgOrigin: "540 1292" });
+      tl.fromTo("#s25-ground", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, 0.5);
+      tl.fromTo("#s25-ghost", { opacity: 0 }, { opacity: 0.45, duration: 0.4, ease: "power1.out" }, 0.75);
+      tl.fromTo("#s25-ghost", { strokeDashoffset: 0 }, { strokeDashoffset: -112, duration: 6, ease: "none" }, 1.5);
+
+      // «بهرنی ملاتړ»: a crane's hook comes down: support from outside
+      HK.draw(tl, document.getElementById("s25-c0"), w(462) - 0.45, 0.4, { ease: "power2.out" });
+      tl.fromTo("#s25-sup", { y: -360, opacity: 0, rotation: -6 }, { y: 0, opacity: 1, rotation: 0, duration: 0.6, ease: "expo.out" }, w(462) - 0.35);
+      tl.to("#s25-sup", { rotation: 2, duration: 0.5, ease: "sine.inOut", repeat: 5, yoyo: true }, w(463) + 0.3);
+      HK.draw(tl, document.getElementById("s25-c1"), w(464) - 0.1, 0.35, { ease: "power2.out" });
+      HK.draw(tl, document.getElementById("s25-c2"), w(464), 0.35, { ease: "power2.out" });
+
+      // «د یوه نظام په جوړولو کې مرسته کولی شي»: the system is raised floor by floor
+      tl.to("#s25-ghost", { opacity: 0, duration: 0.5 }, w(470));
+      tl.fromTo("#s25-bld", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: w(471) - w(465) + 0.3, ease: "steps(7)" }, w(465) - 0.1);
+      tl.fromTo("#s25-bld", { y: 14 }, { y: 0, duration: 0.3, ease: "power2.out" }, w(471) + 0.2);
+
+      // «خو د هغه د بقاء تضمین»: the hook lets go and is gone
+      const xH = w(473) + 0.05;
+      tl.to(["#s25-c1", "#s25-c2"], { opacity: 0, duration: 0.18, ease: "power1.in" }, xH);
+      tl.to("#s25-sup", { y: -420, rotation: 8, opacity: 0, duration: 0.6, ease: "power3.in" }, xH + 0.12);
+      tl.to("#s25-c0", { y: -320, opacity: 0, duration: 0.6, ease: "power3.in" }, xH + 0.12);
+      HK.stamp(tl, "#s25-key", w(476) - 0.06, { rot: -1 });
+      HK.wordsAt(tl, HK.split(document.getElementById("s25-keyt")), [w(476), w(477), w(478)]);
+
+      // «نه شي کېدای»: struck out; the building cracks and goes down
+      HK.mark(tl, "#s25-st", w(479) - 0.02, { dur: 0.3 });
+      HK.draw(tl, document.getElementById("s25-k0"), w(479) + 0.05, 0.4, { ease: "power2.in" });
+      HK.draw(tl, document.getElementById("s25-k1"), w(479) + 0.05, 0.4, { ease: "power2.in" });
+      HK.shake(tl, "#s25-sheet", w(479) + 0.45, 0.3, 7, 9);
+      gsap.set("#s25-bz", { transformOrigin: "540px 1290px" });
+      tl.to("#s25-bz", { y: 420, rotation: 4, duration: 1.0, ease: "power2.in" }, w(480) + 0.15);
+      tl.to("#s25-key", { y: 10, duration: 0.15, ease: "power2.out", repeat: 1, yoyo: true }, w(481));
+      window.__timelines["s25"] = tl;
+    })();
+  </script>
+</template>
