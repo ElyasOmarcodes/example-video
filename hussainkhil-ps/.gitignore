@@ -7,3 +7,5 @@ film/assets/audio/mix.wav
 film/.hyperframes/
 film/renders/
 tools/__pycache__/
+out/work-*/
+out/.hussainkhil*
