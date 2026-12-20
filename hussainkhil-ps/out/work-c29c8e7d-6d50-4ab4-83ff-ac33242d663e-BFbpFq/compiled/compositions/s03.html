@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s03-w1 { left: 60px; top: 520px; width: 960px; height: 640px; }
+    #s03-w2 { left: 590px; top: 1050px; width: 430px; height: 380px; }
+    #s03-c1 { left: 90px; top: 1210px; }
+    #s03-c2 { left: 140px; top: 1320px; }
+    #s03-pin { position: absolute; left: 785px; top: 1180px; width: 64px; height: 84px; }
+    #s03-h { font-size: 104px; }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1080" data-height="1920">
+    <div class="stage" id="s03-st">
+      <div class="win" id="s03-w1" data-label="پېښور · <em>فقیر آباد</em>" data-ry="10" data-rx="6"><div class="pic"><div class="kb" id="s03-k1"><video id="s03-v1" class="clip" data-start="0" data-duration="4.5" src="assets/video/street.mp4" muted playsinline data-end="4.5" data-has-audio="false"></video></div></div></div>
+      <div class="win" id="s03-w2" data-label="<em>پېښور</em>" data-ry="-16" data-rx="5" data-z="120"><div class="pic"><div class="kb" id="s03-k2"><video id="s03-v2" class="clip" data-start="0" data-duration="4.5" src="assets/video/aerial.mp4" muted playsinline data-end="4.5" data-has-audio="false"></video></div></div></div>
+      <svg id="s03-pin" viewBox="0 0 64 84"><path d="M32 82C32 82 4 50 4 30a28 28 0 0 1 56 0c0 20-28 52-28 52z" fill="#E0262B"/><circle cx="32" cy="30" r="11" fill="#fff"/></svg>
+      <div class="chip red" id="s03-c1"><s></s>فقیر آباد</div>
+      <div class="chip" id="s03-c2"><s></s>تېره شپه</div>
+    </div>
+    <div class="head" id="s03-h" data-ws="16-20" data-ac="19,20" data-k="تېره شپه"></div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s03");
+      HK.cam(tl, "#s03-st", 0, S.d, { s0: 1.0, s1: 1.05, x1: -8 });
+      HK.win(tl, "#s03-w1", 0.0, S.n, { out: "none" });
+      HK.win(tl, "#s03-w2", S.w(16) - 0.25, S.n, { out: "none", from: "right" });
+      HK.push(tl, "#s03-k1", 0, S.d, { s0: 1.03, s1: 1.14, x1: -20 });
+      HK.push(tl, "#s03-k2", 0.8, S.d - 0.8, { s0: 1.05, s1: 1.18 });
+      HK.head(tl, "#s03-h", S, { t0: 0.1 });
+      HK.chip(tl, "#s03-c2", 0.3, S.n);
+      tl.fromTo("#s03-pin", { opacity: 0, y: -140, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "bounce.out" }, S.w(19) - 0.1);
+      tl.fromTo("#s03-pin", { scaleY: 1 }, { scaleY: 0.94, transformOrigin: "50% 100%", duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, S.w(19) + 0.45);
+      HK.cue("click", S.w(19) + 0.25);
+      HK.chip(tl, "#s03-c1", S.w(19), S.n);
+      HK.leave(tl, "s03", S.n - 0.1);
+      window.__timelines["s03"] = tl;
+    })();
+  </script>
+</template>

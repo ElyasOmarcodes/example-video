@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #F7F5F1; }
+    #c00-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(245,154,10,.12) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(245,154,10,.12) 1.5px, transparent 1.5px); background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 55%, #000 25%, transparent 100%); mask-image: radial-gradient(ellipse 70% 50% at 50% 55%, #000 25%, transparent 100%); }
+    #c00-glow { position: absolute; left: 90px; top: 640px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(248,160,8,.55), rgba(248,160,8,0) 68%); }
+    #c00-w { left: 120px; top: 640px; width: 840px; height: 1090px; }
+    #c00-w .pic { background: linear-gradient(180deg, #FFF6E6, #FDE3B4); }
+    #c00-man { position: absolute; left: 70px; bottom: 0; width: 700px; height: 909px; }
+    #c00-man img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+    #c00-xh { left: 483px; top: 352px; }
+    #c00-k { position: absolute; left: 0; right: 0; top: 150px; text-align: center; font: 800 44px/1.3 Quds; color: #F07800; direction: rtl; }
+    #c00-h { top: 225px; font-size: 112px; }
+    #c00-tag { left: 140px; top: 1600px; }
+  </style>
+  <div id="root" data-composition-id="c00" data-width="1080" data-height="1920">
+    <div id="c00-grid"></div>
+    <div id="c00-glow"></div>
+    <div class="stage" id="c00-st">
+      <div class="win" id="c00-w" data-label="هندوکش <em>غږ</em>" data-ry="-8" data-rx="4">
+        <div class="pic"><div id="c00-man"><img src="assets/img/portrait_cut.png" alt="" /></div><div class="xh" id="c00-xh"></div></div>
+      </div>
+      <div class="chip red" id="c00-tag"><s></s>پېښور · فقیر آباد</div>
+    </div>
+    <div id="c00-k">هندوکش غږ</div>
+    <div class="head" id="c00-h">له <span class="ac">آی‌ایس‌آی</span> سره د ملګرتیا <span class="ac">پایله</span></div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("c00"), tl = gsap.timeline({ paused: true });
+      HK.deco(document.querySelector('[data-composition-id="c00"]'));
+      // frame 0 already reads as the poster; everything keeps drifting
+      gsap.set("#c00-w", { rotationY: -8, rotationX: 4 });
+      tl.fromTo("#c00-w", { rotationY: -8, y: 0 }, { rotationY: -3, y: -14, duration: S.d, ease: "sine.inOut" }, 0);
+      tl.fromTo("#c00-man", { scale: 1.0, transformOrigin: "50% 100%" }, { scale: 1.05, duration: S.d, ease: "none" }, 0);
+      tl.fromTo("#c00-glow", { scale: 0.92, opacity: 0.8 }, { scale: 1.08, opacity: 1, duration: S.d, ease: "sine.inOut" }, 0);
+      tl.fromTo("#c00-xh", { rotation: 0 }, { rotation: 18, duration: S.d, ease: "none" }, 0);
+      tl.fromTo("#c00-xh .xr", { rotation: 0, svgOrigin: "0 0" }, { rotation: 120, svgOrigin: "0 0", duration: S.d, ease: "none" }, 0);
+      tl.fromTo("#c00-xh .xd", { scale: 1, svgOrigin: "0 0" }, { scale: 1.8, svgOrigin: "0 0", duration: 0.3, yoyo: true, repeat: 3, ease: "power2.out" }, 0.1);
+      tl.fromTo("#c00-h", { y: 0 }, { y: -10, duration: S.d, ease: "sine.inOut" }, 0);
+      tl.fromTo("#c00-tag", { x: 0 }, { x: 16, duration: S.d, ease: "sine.inOut" }, 0);
+      tl.fromTo("#c00-grid", { backgroundPosition: "0px 0px" }, { backgroundPosition: "-24px -16px", duration: S.d, ease: "none" }, 0);
+      window.__timelines["c00"] = tl;
+    })();
+  </script>
+</template>

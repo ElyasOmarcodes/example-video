@@ -1,0 +1,34 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #c01-fl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: linear-gradient(160deg, #F9A90C 0%, #F28A06 55%, #EE7400 100%); }
+    #c01-gr { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.16) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(255,255,255,.16) 1.5px, transparent 1.5px); background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse 60% 45% at 50% 50%, #000 20%, transparent 100%); mask-image: radial-gradient(ellipse 60% 45% at 50% 50%, #000 20%, transparent 100%); }
+    #c01-w { left: 140px; top: 760px; width: 800px; height: 400px; }
+    #c01-w .pic { background: #FFFFFF; }
+    #c01-lg { position: absolute; left: 90px; top: 64px; width: 620px; height: 204px; }
+    #c01-gl { position: absolute; left: -200px; top: 0; width: 160px; height: 100%; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,233,190,.9), rgba(255,255,255,0)); }
+  </style>
+  <div id="root" data-composition-id="c01" data-width="1080" data-height="1920">
+    <div id="c01-fl"><div id="c01-gr"></div></div>
+    <div class="stage" id="c01-st">
+      <div class="win" id="c01-w" data-label="هندوکش <em>غږ</em>">
+        <div class="pic"><img id="c01-lg" src="assets/brand/logo_full.png" alt="" style="width:620px;height:204px;object-fit:contain;position:absolute;left:90px;top:64px" /><div id="c01-gl"></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = HK.scene("c01"), tl = gsap.timeline({ paused: true });
+      HK.deco(document.querySelector('[data-composition-id="c01"]'));
+      // orange flood opens as an iris from the centre over the cover
+      tl.fromTo("#c01-fl", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(75% at 50% 50%)", duration: 0.55, ease: "power3.inOut" }, 0);
+      HK.cue("whoosh", 0, { soft: false });
+      HK.win(tl, "#c01-w", 0.3, S.n - 0.1, { dur: 0.7, depth: 1200, spin: 30 });
+      tl.fromTo("#c01-gl", { x: 0 }, { x: 1100, duration: 0.6, ease: "power2.inOut" }, 0.85);
+      // the flood lifts like a curtain to reveal the film
+      tl.to("#c01-fl", { yPercent: -100, duration: 0.55, ease: "power3.inOut" }, S.n - 0.05);
+      window.__timelines["c01"] = tl;
+    })();
+  </script>
+</template>

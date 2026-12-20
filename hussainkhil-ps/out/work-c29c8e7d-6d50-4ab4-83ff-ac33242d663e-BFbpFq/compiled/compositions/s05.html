@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s05-w1 { left: 80px; top: 540px; width: 920px; height: 560px; }
+    #s05-w2 { left: 40px; top: 1030px; width: 500px; height: 400px; }
+    #s05-w3 { left: 570px; top: 1080px; width: 450px; height: 360px; }
+    #s05-w3 .pic { background: #FBFAF7; }
+    #s05-c1 { right: 90px; top: 480px; }
+    .s05-b { position: absolute; height: 52px; border-radius: 26px; }
+    #s05-h1, #s05-h2 { font-size: 96px; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1080" data-height="1920">
+    <div class="stage" id="s05-st">
+      <div class="win" id="s05-w2" data-label="<em>استخباراتي</em> لوبې" data-ry="18" data-rx="6" data-z="-160" data-blur="1"><div class="pic"><img id="s05-i2" src="assets/img/board.jpg" alt="" /></div></div>
+      <div class="win" id="s05-w1" data-label="<em>برخلیک</em>" data-ry="12" data-rx="6"><div class="pic"><div class="kb" id="s05-k1"><video id="s05-v1" class="clip" data-start="0" data-duration="9.8" src="assets/video/chess.mp4" muted playsinline data-end="9.8" data-has-audio="false"></video></div></div></div>
+      <div class="win" id="s05-w3" data-label="<em>بحثونه</em>" data-ry="-16" data-rx="5" data-z="100"><div class="pic">
+        <div class="s05-b" id="s05-b1" style="right:28px;top:34px;width:300px;background:#FDE3B4"></div>
+        <div class="s05-b" id="s05-b2" style="left:28px;top:104px;width:250px;background:#EFEBE4"></div>
+        <div class="s05-b" id="s05-b3" style="right:28px;top:174px;width:340px;background:linear-gradient(135deg,#F8A008,#F07800)"></div>
+        <div class="s05-b" id="s05-b4" style="left:28px;top:244px;width:200px;background:#EFEBE4"></div>
+      </div></div>
+      <div class="chip or" id="s05-c1"><s></s>یو ځل بیا</div>
+    </div>
+    <div class="head" id="s05-h1" data-ws="44-49" data-ac="49"></div>
+    <div class="head" id="s05-h2" data-ws="51-54" data-ac="52,53"></div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s05");
+      HK.cam(tl, "#s05-st", 0, S.d, { s1: 1.06, x1: 10 });
+      HK.win(tl, "#s05-w1", 0.0, S.n, { out: "none" });
+      HK.push(tl, "#s05-k1", 0, S.d, { s0: 1.04, s1: 1.16, x1: 20 });
+      HK.chip(tl, "#s05-c1", S.w(40), S.n);
+      HK.head(tl, "#s05-h1", S);
+      HK.headOut(tl, "#s05-h1", S.w(51) - 0.3);
+      HK.head(tl, "#s05-h2", S);
+      HK.win(tl, "#s05-w2", S.w(52) - 0.2, S.n, { out: "none", from: "left" });
+      HK.push(tl, "#s05-i2", S.w(52), S.d - S.w(52), { s0: 1.04, s1: 1.16 });
+      HK.win(tl, "#s05-w3", S.w(57) - 0.35, S.n, { out: "none", from: "right" });
+      ["#s05-b1", "#s05-b2", "#s05-b3", "#s05-b4"].forEach((b, k) =>
+        tl.fromTo(b, { scaleX: 0, opacity: 0, transformOrigin: k % 2 ? "0% 50%" : "100% 50%" }, { scaleX: 1, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, S.w(57) + 0.15 + k * 0.32));
+      HK.cue("click", S.w(57) + 0.15);
+      HK.leave(tl, "s05", S.n - 0.1);
+      window.__timelines["s05"] = tl;
+    })();
+  </script>
+</template>

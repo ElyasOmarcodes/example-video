@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s04-w1 { left: 70px; top: 500px; width: 940px; height: 677px; }
+    #s04-xh { left: 398px; top: 168px; }
+    #s04-c1 { right: 70px; top: 1255px; }
+    #s04-c2 { left: 70px; top: 1255px; }
+    #s04-c3 { left: 380px; top: 1370px; }
+    #s04-st1 { left: 300px; top: 800px; }
+    #s04-h { font-size: 86px; }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1080" data-height="1920">
+    <div class="stage" id="s04-st">
+      <div class="win" id="s04-w1" data-label="جنرال <em>عبدالمتین حسین‌خېل</em>" data-ry="-8" data-rx="6"><div class="pic"><img id="s04-i1" src="assets/img/group.jpg" alt="" /><div class="tint" id="s04-tn"></div><div class="xh" id="s04-xh"></div></div></div>
+      <svg class="ln" viewBox="0 0 1080 1920">
+        <path id="s04-p1" d="M480 1180 C 520 1220, 700 1210, 820 1255" fill="none" stroke="#F59A0A" stroke-width="4" stroke-linecap="round"/>
+        <path id="s04-p2" d="M470 1180 C 420 1220, 320 1215, 250 1255" fill="none" stroke="#F59A0A" stroke-width="4" stroke-linecap="round"/>
+        <path id="s04-p3" d="M476 1180 C 480 1260, 520 1320, 540 1370" fill="none" stroke="#F59A0A" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div class="chip" id="s04-c1"><s></s>داخلي اختلافات</div>
+      <div class="chip" id="s04-c2"><s></s>بې باوري</div>
+      <div class="chip" id="s04-c3"><s></s>نور عوامل</div>
+      <div class="stamp" id="s04-st1">وژل شوی</div>
+    </div>
+    <div class="head" id="s04-h" data-ws="23-26" data-ac="24,25,26"></div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s04");
+      HK.cam(tl, "#s04-st", 0, S.d, { s1: 1.05, y1: -12 });
+      HK.win(tl, "#s04-w1", 0.0, S.n, { out: "none" });
+      HK.push(tl, "#s04-i1", 0, S.d, { s0: 1.02, s1: 1.12, x1: 18, y1: 6 });
+      HK.head(tl, "#s04-h", S);
+      HK.lock(tl, "#s04-xh", S.w(24) - 0.1, S.n, { s: 0.7 });
+      [["#s04-p1", "#s04-c1", 28], ["#s04-p2", "#s04-c2", 30], ["#s04-p3", "#s04-c3", 33]].forEach(([p, c, i]) => {
+        HK.draw(tl, p, S.w(i) - 0.25, 0.35, { silent: true });
+        HK.chip(tl, c, S.w(i) - 0.05, S.n);
+      });
+      HK.stamp(tl, "#s04-st1", S.w(37) - 0.05, { red: true, rot: -6 });
+      HK.shake(tl, "#s04-st", S.w(37) + 0.15, 0.3, 10);
+      tl.fromTo("#s04-tn", { opacity: 0 }, { opacity: 0.2, duration: 0.3, ease: "power2.out" }, S.w(37));
+      HK.flt(tl, "#s04-st1", S.w(37) + 0.3, S.n, { y: -8 });
+      HK.leave(tl, "s04", S.n - 0.1);
+      window.__timelines["s04"] = tl;
+    })();
+  </script>
+</template>

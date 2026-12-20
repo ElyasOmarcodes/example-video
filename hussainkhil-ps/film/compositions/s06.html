@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s06-w1 { left: 80px; top: 540px; width: 920px; height: 560px; }
+    #s06-w2 { left: 560px; top: 1060px; width: 450px; height: 380px; }
+    #s06-w3 { left: 70px; top: 560px; width: 620px; height: 560px; }
+    #s06-w4 { left: 470px; top: 930px; width: 540px; height: 520px; }
+    #s06-w4 .pic { background: linear-gradient(180deg, #FFF6E6, #FDE3B4); }
+    #s06-w4 .pic img { object-fit: contain; object-position: 50% 100%; top: 20px; height: calc(100% - 20px); }
+    #s06-w5 { left: 90px; top: 560px; width: 900px; height: 820px; }
+    #s06-sa { left: 160px; top: 760px; }
+    #s06-sb { left: 520px; top: 1000px; }
+    #s06-scan { position: absolute; left: 0; right: 0; top: 0; height: 120px; background: linear-gradient(180deg, rgba(248,160,8,0), rgba(248,160,8,.45) 85%, #F59A0A 100%); }
+    #s06-c1 { right: 90px; top: 1440px; }
+    #s06-hA, #s06-hB, #s06-hC, #s06-hD { font-size: 96px; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
+    <div class="stage" id="s06-st">
+      <div class="win" id="s06-w1" data-label="<em>عوامل</em>" data-ry="12" data-rx="6"><div class="pic"><img id="s06-i1" src="assets/img/opsroom.jpg" alt="" /></div></div>
+      <div class="win" id="s06-w2" data-label="دوسیې" data-ry="-16" data-rx="5" data-z="90"><div class="pic"><img id="s06-i2" src="assets/img/files.jpg" alt="" /></div></div>
+      <div class="win" id="s06-w3" data-label="تېره <em>مخینه</em>" data-ry="14" data-rx="5" data-z="-60"><div class="pic"><img id="s06-i3" src="assets/img/uniform.jpg" alt="" /></div></div>
+      <div class="win" id="s06-w4" data-label="پرځېدلی <em>جمهوریت</em>" data-ry="-14" data-rx="4" data-z="80"><div class="pic"><img id="s06-i4" src="assets/img/chair_cut.png" alt="" /></div></div>
+      <div class="win" id="s06-w5" data-label="د فساد <em>دوسیې</em>" data-ry="-8" data-rx="7"><div class="pic"><img id="s06-i5" src="assets/img/files.jpg" alt="" /><div id="s06-scan"></div></div></div>
+      <div class="stamp" id="s06-sa">فساد</div>
+      <div class="stamp" id="s06-sb">ظلمونه</div>
+      <div class="chip or" id="s06-c1"><s></s>جدي شننه</div>
+    </div>
+    <div class="head" id="s06-hA" data-ws="65-70" data-ac="65,70" data-k="دا پېښه"></div>
+    <div class="head" id="s06-hB" data-ws="75-77" data-ac="76,77"></div>
+    <div class="head" id="s06-hC" data-ws="88-92" data-ac="88,92"></div>
+    <div class="head" id="s06-hD" data-ws="95-100" data-ac="96,97"></div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s06");
+      HK.cam(tl, "#s06-st", 0, S.d, { s1: 1.05, y1: -10 });
+      // A — many factors
+      HK.win(tl, "#s06-w1", 0.0, S.w(76) - 0.35, { out: "back" });
+      HK.push(tl, "#s06-i1", 0, S.w(76), { s0: 1.03, s1: 1.15, x1: -16 });
+      HK.head(tl, "#s06-hA", S, { t0: 0.6 });
+      HK.win(tl, "#s06-w2", S.w(61) + 0.2, S.w(76) - 0.3, { from: "right", out: "right" });
+      HK.push(tl, "#s06-i2", S.w(61), 4.5, { s0: 1.05, s1: 1.14 });
+      HK.headOut(tl, "#s06-hA", S.w(75) - 0.3);
+      // B — his past, the fallen republic
+      HK.head(tl, "#s06-hB", S);
+      HK.win(tl, "#s06-w3", S.w(76) - 0.2, S.w(88) - 0.4, { out: "left" });
+      HK.push(tl, "#s06-i3", S.w(76), 5, { s0: 1.02, s1: 1.12, y1: -10 });
+      HK.win(tl, "#s06-w4", S.w(82) - 0.3, S.w(88) - 0.35, { from: "right", out: "right" });
+      HK.push(tl, "#s06-i4", S.w(82), 3, { s0: 1.0, s1: 1.06 });
+      HK.headOut(tl, "#s06-hB", S.w(88) - 0.35);
+      // C — corruption files and abuses
+      HK.head(tl, "#s06-hC", S);
+      HK.win(tl, "#s06-w5", S.w(88) - 0.3, S.d, { out: "none", depth: 1100 });
+      HK.push(tl, "#s06-i5", S.w(88), S.d - S.w(88), { s0: 1.04, s1: 1.18, x1: 14 });
+      HK.stamp(tl, "#s06-sa", S.w(88) + 0.1, { red: true, rot: -7 });
+      HK.stamp(tl, "#s06-sb", S.w(92) - 0.02, { red: true, rot: 5 });
+      HK.flt(tl, "#s06-sa", S.w(88) + 0.4, S.d, { y: -10, x: 6 });
+      HK.flt(tl, "#s06-sb", S.w(92) + 0.3, S.d, { y: -12, x: -6 });
+      // D — deserves serious analysis: an orange scan sweeps the dossier
+      HK.headOut(tl, "#s06-hC", S.w(95) - 0.3);
+      HK.head(tl, "#s06-hD", S);
+      HK.chip(tl, "#s06-c1", S.w(96), S.d);
+      tl.fromTo("#s06-scan", { y: -140, opacity: 0 }, { y: 760, opacity: 1, duration: 1.6, ease: "sine.inOut" }, S.w(96));
+      tl.to("#s06-scan", { y: -140, duration: 1.4, ease: "sine.inOut" }, S.w(96) + 1.6);
+      HK.cue("draw", S.w(96), { dur: 1.6 });
+      window.__timelines["s06"] = tl;
+    })();
+  </script>
+</template>

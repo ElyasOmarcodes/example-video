@@ -1,0 +1,86 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s17-w1 { left: 60px; top: 520px; width: 960px; height: 620px; }
+    #s17-w2 { left: 560px; top: 1050px; width: 450px; height: 400px; }
+    #s17-w3 { left: 80px; top: 540px; width: 920px; height: 720px; }
+    #s17-pr { left: 330px; top: 1320px; }
+    #s17-pr-x { position: absolute; left: -16px; right: -16px; top: 50%; height: 9px; margin-top: -4px; border-radius: 5px; background: #E0262B; transform-origin: 100% 50%; }
+    #s17-w4 { left: 70px; top: 540px; width: 940px; height: 720px; }
+    #s17-c1 { right: 90px; top: 1320px; } #s17-c2 { left: 90px; top: 1320px; }
+    #s17-w5 { left: 60px; top: 540px; width: 960px; height: 640px; }
+    #s17-t1 { left: 640px; top: 1230px; } #s17-t2 { left: 120px; top: 1250px; } #s17-t3 { left: 250px; top: 1390px; }
+    #s17-t1.stamp, #s17-t2.stamp, #s17-t3.stamp { font-size: 64px; }
+    #s17-hA, #s17-hB, #s17-hC, #s17-hD, #s17-hE, #s17-hF { font-size: 90px; }
+    #s17-hG { font-size: 84px; }
+  </style>
+  <div id="root" data-composition-id="s17" data-width="1080" data-height="1920">
+    <div class="stage" id="s17-st">
+      <div class="win" id="s17-w1" data-label="استخباراتي <em>دستګاه</em>" data-ry="10" data-rx="6"><div class="pic"><img id="s17-i1" src="assets/img/puppet.jpg" alt="" /></div></div>
+      <div class="win" id="s17-w2" data-label="نیابتي <em>عسکر</em>" data-ry="-16" data-rx="5" data-z="90"><div class="pic"><img id="s17-i2" src="assets/img/gunmen.jpg" alt="" /></div></div>
+      <div class="win" id="s17-w3" data-label="انساني <em>اصول</em>" data-ry="-8" data-rx="6"><div class="pic"><img id="s17-i3" src="assets/img/street.jpg" alt="" /></div></div>
+      <div class="chip" id="s17-pr"><s></s>انساني اصول<i id="s17-pr-x"></i></div>
+      <div class="win" id="s17-w4" data-label="<em>فشار</em> او کنټرول" data-ry="10" data-rx="6"><div class="pic"><img id="s17-i4" src="assets/img/opsroom.jpg" alt="" /></div></div>
+      <div class="chip red" id="s17-c1"><s></s>فشار</div>
+      <div class="chip" id="s17-c2"><s></s>د اختلافاتو کنټرول</div>
+      <div class="win" id="s17-w5" data-label="بېلابېلې <em>تګلارې</em>" data-ry="-8" data-rx="6"><div class="pic"><div class="kb" id="s17-k5"><video id="s17-v5" class="clip" data-start="17.6" data-duration="8.15" src="assets/video/street.mp4" muted playsinline data-end="25.75" data-has-audio="false"></video></div><div class="tint" id="s17-tn"></div></div></div>
+      <div class="stamp" id="s17-t1">وژنې</div>
+      <div class="stamp" id="s17-t2">ربړونې</div>
+      <div class="stamp" id="s17-t3">بېلابېلې تګلارې</div>
+    </div>
+    <div class="head" id="s17-hA" data-ws="420-424" data-ac="423,424" data-k="ځکه"></div>
+    <div class="head" id="s17-hB" data-ws="427-430" data-ac="427,428"></div>
+    <div class="head" id="s17-hC" data-ws="432-434" data-ac="433,434"></div>
+    <div class="head" id="s17-hD" data-ws="438-441" data-ac="440"></div>
+    <div class="head" id="s17-hE" data-ws="442-447" data-ac="444,445"></div>
+    <div class="head" id="s17-hF" data-ws="453-459" data-ac="454,457,459"></div>
+    <div class="head" id="s17-hG" data-ws="461-468" data-ac="462,463,466"></div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s17");
+      HK.cam(tl, "#s17-st", 0, S.d, { s1: 1.06, y1: -12 });
+      const T2 = S.w(442) - 0.45, T3 = S.w(453) - 0.45, T4 = S.w(461) - 0.45;
+      // the intelligence apparatus and its proxy soldiers
+      HK.win(tl, "#s17-w1", 0.0, T2, { out: "back" });
+      HK.push(tl, "#s17-i1", 0, T2 + 0.4, { s0: 1.03, s1: 1.16, y1: 10 });
+      HK.head(tl, "#s17-hA", S, { t0: 0.05 });
+      HK.headOut(tl, "#s17-hA", S.w(427) - 0.3);
+      HK.head(tl, "#s17-hB", S);
+      HK.win(tl, "#s17-w2", S.w(427) - 0.3, T2, { out: "right", from: "right" });
+      HK.push(tl, "#s17-i2", S.w(427), T2 - S.w(427) + 0.4, { s0: 1.04, s1: 1.14 });
+      HK.headOut(tl, "#s17-hB", S.w(432) - 0.3);
+      HK.head(tl, "#s17-hC", S);
+      HK.headOut(tl, "#s17-hC", S.w(438) - 0.3);
+      HK.head(tl, "#s17-hD", S);
+      HK.headOut(tl, "#s17-hD", T2);
+      // no human principles
+      HK.head(tl, "#s17-hE", S);
+      HK.win(tl, "#s17-w3", T2 + 0.25, T3, { out: "back", depth: 1100 });
+      HK.push(tl, "#s17-i3", T2 + 0.25, T3 - T2, { s0: 1.03, s1: 1.14, x1: -12 });
+      HK.chip(tl, "#s17-pr", S.w(444) - 0.05, T3);
+      HK.fill(tl, "#s17-pr-x", S.w(447), 0.35, { ease: "power3.out" });
+      HK.cue("stamp", S.w(447), { red: true });
+      HK.out(tl, "#s17-pr", T3);
+      HK.headOut(tl, "#s17-hE", T3);
+      // pressure and control over other proxy groups
+      HK.head(tl, "#s17-hF", S);
+      HK.win(tl, "#s17-w4", T3 + 0.25, T4, { out: "back", depth: 1100 });
+      HK.push(tl, "#s17-i4", T3 + 0.25, T4 - T3, { s0: 1.03, s1: 1.14 });
+      HK.chip(tl, "#s17-c1", S.w(454) - 0.05, T4);
+      HK.chip(tl, "#s17-c2", S.w(457) - 0.05, T4);
+      HK.out(tl, ["#s17-c1", "#s17-c2"], T4);
+      HK.headOut(tl, "#s17-hF", T4);
+      // killings, torture and many tactics
+      HK.head(tl, "#s17-hG", S);
+      HK.win(tl, "#s17-w5", T4 + 0.25, S.d, { out: "none", depth: 1100 });
+      HK.push(tl, "#s17-k5", T4 + 0.25, S.d - T4, { s0: 1.04, s1: 1.18 });
+      HK.stamp(tl, "#s17-t1", S.w(462) - 0.05, { red: true, rot: -6 });
+      HK.stamp(tl, "#s17-t2", S.w(463) - 0.05, { red: true, rot: 5 });
+      HK.stamp(tl, "#s17-t3", S.w(466) - 0.05, { red: true, rot: -3 });
+      tl.fromTo("#s17-tn", { opacity: 0 }, { opacity: 0.14, duration: 0.4 }, S.w(462));
+      [["#s17-t1", 462, -8, 6], ["#s17-t2", 463, -12, -6], ["#s17-t3", 466, -10, 4]].forEach(([e, i, y, x]) => HK.flt(tl, e, S.w(i) + 0.3, S.d, { y, x }));
+      window.__timelines["s17"] = tl;
+    })();
+  </script>
+</template>

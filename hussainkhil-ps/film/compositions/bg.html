@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #bg-paper { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 55% at 50% 42%, #FFFFFF 0%, #FAF8F4 45%, #F1EDE6 100%); }
+    #bg-grid { position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(245, 154, 10, 0.10) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(245, 154, 10, 0.10) 1.5px, transparent 1.5px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse 62% 44% at 50% 44%, #000 20%, rgba(0,0,0,0.3) 60%, transparent 100%);
+      mask-image: radial-gradient(ellipse 62% 44% at 50% 44%, #000 20%, rgba(0,0,0,0.3) 60%, transparent 100%); }
+    #bg-fx { position: absolute; inset: 0; }
+    .bg-sp { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; }
+    .bg-st { position: absolute; top: 0; width: 1.5px; height: 1920px; background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,0.95) 40%, rgba(255,255,255,0)); }
+    .bg-px { position: absolute; width: 56px; height: 56px; background: #F59A0A; }
+  </style>
+  <div id="root" data-composition-id="bg" data-width="1080" data-height="1920">
+    <div id="bg-paper"></div>
+    <div id="bg-grid"></div>
+    <div id="bg-fx"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const E = HKD.end, rnd = HK.rng(42), fx = document.getElementById("bg-fx");
+      // grid drifts 6 px/s
+      tl.fromTo("#bg-grid", { backgroundPosition: "0px 0px" }, { backgroundPosition: `${(-6 * E).toFixed(1)}px ${(-4 * E).toFixed(1)}px`, duration: E, ease: "none" }, 0);
+      // sparkles (four-point stars), thin light streaks, and the references' pixel squares near the edges
+      const SP = [], ST = [], PX = [];
+      const star = '<svg viewBox="-7 -7 14 14" width="14" height="14"><path d="M0-7C1-1 1-1 7 0C1 1 1 1 0 7C-1 1-1 1-7 0C-1-1-1-1 0-7Z" fill="%"/></svg>';
+      for (let k = 0; k < 34; k++) {
+        const e = document.createElement("div"); e.className = "bg-sp";
+        const x = 40 + rnd() * 1000, y = 120 + rnd() * 1380, s = 0.5 + rnd() * 0.9;
+        e.style.left = x.toFixed(0) + "px"; e.style.top = y.toFixed(0) + "px";
+        e.innerHTML = star.replace("%", rnd() < 0.45 ? "#E9A14A" : "#C9C3BA");
+        fx.appendChild(e); SP.push({ e, x, y, s, ph: rnd() * 6.28, f: 0.35 + rnd() * 0.6, vy: -4 - rnd() * 6 });
+      }
+      for (let k = 0; k < 6; k++) {
+        const e = document.createElement("div"); e.className = "bg-st"; fx.appendChild(e);
+        ST.push({ e, x: 80 + rnd() * 920, v: (rnd() < 0.5 ? -1 : 1) * (6 + rnd() * 10), ph: rnd() * 6.28 });
+      }
+      const cells = [];
+      for (let k = 0; k < 22; k++) {
+        const side = k % 2, c = side ? 16 + ((rnd() * 3) | 0) : (rnd() * 3) | 0, r = 3 + ((rnd() * 22) | 0);
+        const e = document.createElement("div"); e.className = "bg-px";
+        e.style.left = c * 60 + "px"; e.style.top = r * 60 + "px"; fx.appendChild(e);
+        PX.push({ e, ph: rnd() * 6.28, f: 0.25 + rnd() * 0.5 });
+      }
+      const paint = (T) => {
+        SP.forEach((p) => {
+          const tw = Math.max(0, Math.sin(T * p.f * 2 + p.ph));
+          p.e.style.opacity = (tw * 0.75).toFixed(3);
+          p.e.style.transform = `translate(0px, ${((p.vy * T) % 160).toFixed(1)}px) scale(${(p.s * (0.6 + 0.4 * tw)).toFixed(3)}) rotate(${(T * 20 + p.ph * 30).toFixed(1)}deg)`;
+        });
+        ST.forEach((p) => {
+          p.e.style.left = (((p.x + p.v * T) % 1080) + 1080) % 1080 + "px";
+          p.e.style.opacity = (0.2 + 0.35 * Math.max(0, Math.sin(T * 0.4 + p.ph))).toFixed(3);
+        });
+        PX.forEach((p) => {
+          const v = Math.sin(T * p.f + p.ph);
+          p.e.style.opacity = (v > 0.6 ? (v - 0.6) * 0.32 : 0).toFixed(3);
+        });
+      };
+      const pv = { t: 0 };
+      tl.fromTo(pv, { t: 0 }, { t: E, duration: E, ease: "none", onUpdate: () => paint(pv.t) }, 0);
+      paint(0);
+      window.__timelines["bg"] = tl;
+    })();
+  </script>
+</template>

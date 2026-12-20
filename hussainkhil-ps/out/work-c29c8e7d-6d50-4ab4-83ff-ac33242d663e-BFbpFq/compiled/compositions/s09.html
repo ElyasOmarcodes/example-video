@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s09-w1 { left: 70px; top: 540px; width: 940px; height: 600px; }
+    #s09-w2 { left: 120px; top: 640px; width: 840px; height: 700px; }
+    #s09-net { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+    #s09-crk { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+    #s09-c1 { right: 80px; top: 1180px; }
+    #s09-c2 { left: 80px; top: 1180px; }
+    #s09-hA, #s09-hB { font-size: 92px; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
+    <div class="stage" id="s09-st">
+      <div class="win" id="s09-w1" data-label="<em>امنیتي</em> بنسټونه" data-ry="10" data-rx="6"><div class="pic"><img id="s09-i1" src="assets/img/base.jpg" alt="" />
+        <svg id="s09-net" viewBox="0 0 940 540" preserveAspectRatio="none">
+          <path id="s09-n1" d="M470 270 L 160 110 L 70 300" fill="none" stroke="#E0262B" stroke-width="4"/>
+          <path id="s09-n2" d="M470 270 L 760 120 L 880 330" fill="none" stroke="#E0262B" stroke-width="4"/>
+          <path id="s09-n3" d="M470 270 L 300 460 M 470 270 L 650 470" fill="none" stroke="#E0262B" stroke-width="4"/>
+          <g fill="#E0262B"><circle cx="470" cy="270" r="13"/><circle cx="160" cy="110" r="9"/><circle cx="70" cy="300" r="9"/><circle cx="760" cy="120" r="9"/><circle cx="880" cy="330" r="9"/><circle cx="300" cy="460" r="9"/><circle cx="650" cy="470" r="9"/></g>
+        </svg></div></div>
+      <div class="win" id="s09-w2" data-label="ملا <em>ماته</em>" data-ry="-6" data-rx="8" data-z="80"><div class="pic"><img id="s09-i2" src="assets/img/crack.jpg" alt="" /><div class="tint" id="s09-tn"></div>
+        <svg id="s09-crk" viewBox="0 0 840 640" preserveAspectRatio="none"><path id="s09-k1" d="M430 0 L 400 120 L 455 210 L 380 330 L 440 430 L 400 640" fill="none" stroke="#E0262B" stroke-width="7" stroke-linejoin="round"/>
+          <path id="s09-k2" d="M455 210 L 560 250 L 640 230 M 380 330 L 270 360 L 200 340" fill="none" stroke="#E0262B" stroke-width="5" stroke-linejoin="round"/></svg></div></div>
+      <div class="chip red" id="s09-c1"><s></s>سیستماتیک فساد</div>
+      <div class="chip" id="s09-c2"><s></s>پرځېدلی جمهوریت</div>
+    </div>
+    <div class="head" id="s09-hA" data-ws="164-169" data-ac="167,168" data-k="نوموړی"></div>
+    <div class="head" id="s09-hB" data-ws="176-181" data-ac="178,180"></div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s09");
+      HK.cam(tl, "#s09-st", 0, S.d, { s1: 1.06, y1: -10 });
+      HK.win(tl, "#s09-w1", 0.0, S.n, { out: "none" });
+      HK.push(tl, "#s09-i1", 0, S.d, { s0: 1.03, s1: 1.15, x1: -12 });
+      HK.head(tl, "#s09-hA", S, { t0: 0.05 });
+      gsap.set(["#s09-net g"], { opacity: 0 });
+      HK.draw(tl, "#s09-n1", S.w(167) - 0.1, 0.6);
+      HK.draw(tl, "#s09-n2", S.w(167) + 0.2, 0.6, { silent: true });
+      HK.draw(tl, "#s09-n3", S.w(168), 0.6, { silent: true });
+      tl.fromTo("#s09-net g", { opacity: 0 }, { opacity: 1, duration: 0.3 }, S.w(167));
+      HK.chip(tl, "#s09-c1", S.w(168) - 0.1, S.n);
+      HK.chip(tl, "#s09-c2", S.w(173) - 0.05, S.n);
+      HK.headOut(tl, "#s09-hA", S.w(176) - 0.3);
+      HK.head(tl, "#s09-hB", S);
+      // the break: a cracked wall slams to the front
+      HK.win(tl, "#s09-w2", S.w(178) - 0.25, S.n, { out: "none", from: "bottom", dur: 0.5, ease: "power4.out" });
+      HK.push(tl, "#s09-i2", S.w(178), S.d - S.w(178), { s0: 1.08, s1: 1.18 });
+      HK.draw(tl, "#s09-k1", S.w(180) - 0.15, 0.35, { ease: "power4.out" });
+      HK.draw(tl, "#s09-k2", S.w(180) + 0.05, 0.3, { silent: true, ease: "power4.out" });
+      HK.cue("stamp", S.w(180) - 0.1, { red: true });
+      HK.shake(tl, "#s09-st", S.w(180) - 0.05, 0.35, 12);
+      tl.fromTo("#s09-tn", { opacity: 0 }, { opacity: 0.22, duration: 0.25 }, S.w(180));
+      HK.leave(tl, "s09", S.n - 0.1);
+      window.__timelines["s09"] = tl;
+    })();
+  </script>
+</template>

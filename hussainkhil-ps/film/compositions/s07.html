@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s07-w1 { left: 140px; top: 560px; width: 800px; height: 860px; }
+    #s07-w1 .pic { background: #FFFFFF; }
+    #s07-yr { position: absolute; left: 0; right: 0; top: 190px; text-align: center; font: 950 260px/1 Quds; background: var(--orange); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #s07-mo { position: absolute; left: 0; right: 0; top: 540px; text-align: center; font: 950 92px/1.2 Quds; color: #1A1A1D; direction: rtl; }
+    #s07-rings { position: absolute; left: 0; right: 0; top: 28px; height: 40px; }
+    #s07-rings i { position: absolute; top: 0; width: 22px; height: 46px; border-radius: 11px; background: #EFEBE4; box-shadow: inset 0 -6px 0 #DAD6CF; }
+    #s07-w2 { left: 60px; top: 540px; width: 500px; height: 660px; }
+    #s07-w3 { left: 300px; top: 1110px; width: 720px; height: 360px; }
+    #s07-r1 { right: 60px; top: 620px; } #s07-r2 { right: 60px; top: 780px; } #s07-r3 { right: 60px; top: 940px; }
+    .s07-r { font-size: 44px !important; height: 92px !important; line-height: 92px !important; border-radius: 46px !important; padding: 0 34px !important; }
+    #s07-stp { left: 90px; top: 960px; }
+    #s07-hA, #s07-hB, #s07-hC { font-size: 96px; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1080" data-height="1920">
+    <div class="stage" id="s07-st">
+      <div class="win" id="s07-w1" data-label="<em>کال</em>" data-ry="-10" data-rx="7"><div class="pic">
+        <div id="s07-rings"><i style="left:200px"></i><i style="left:330px"></i><i style="left:460px"></i><i style="left:590px"></i></div>
+        <div id="s07-yr">۱۳۹۸</div><div id="s07-mo">سلواغه</div></div></div>
+      <div class="win" id="s07-w3" data-label="لوا" data-ry="-12" data-rx="5" data-z="-220" data-blur="1"><div class="pic"><img id="s07-i3" src="assets/img/base.jpg" alt="" /></div></div>
+      <div class="win" id="s07-w2" data-label="<em>قوماندان</em>" data-ry="14" data-rx="5"><div class="pic"><img id="s07-i2" src="assets/img/portrait.jpg" alt="" style="object-position:50% 20%" /><div class="tint" id="s07-tn"></div></div></div>
+      <svg class="ln" viewBox="0 0 1080 1920"><path id="s07-p" d="M800 712 V 1000" fill="none" stroke="#F59A0A" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round"/></svg>
+      <div class="chip s07-r" id="s07-r1"><s></s>۲۰۳ تندر قول اردو</div>
+      <div class="chip s07-r" id="s07-r2"><s></s>څلورمه لوا</div>
+      <div class="chip or s07-r" id="s07-r3"><s></s>قوماندان</div>
+      <div class="stamp" id="s07-stp">په فساد تورن</div>
+    </div>
+    <div class="head" id="s07-hA" data-ws="102-106" data-ac="102,105"></div>
+    <div class="head" id="s07-hB" data-ws="108-110" data-ac="108,109,110"></div>
+    <div class="head" id="s07-hC" data-ws="127-130" data-ac="128,129"></div>
+    <div class="pix" id="s07-px"></div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s07");
+      HK.pix(tl, "#s07-px", 0, { seed: 11 });
+      HK.cam(tl, "#s07-st", 0.4, S.d - 0.4, { s1: 1.05, y1: -10 });
+      HK.win(tl, "#s07-w1", 0.45, S.w(108) - 0.35, { out: "back" });
+      tl.fromTo("#s07-yr", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.7);
+      tl.fromTo("#s07-yr", { y: 0 }, { y: -8, duration: 2.4, ease: "sine.inOut" }, 1.3);
+      tl.fromTo("#s07-mo", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, S.w(105) - 0.06);
+      HK.head(tl, "#s07-hA", S, { min: 0.5 });
+      HK.headOut(tl, "#s07-hA", S.w(108) - 0.35);
+      HK.head(tl, "#s07-hB", S);
+      HK.win(tl, "#s07-w2", S.w(108) - 0.3, S.n, { out: "none", from: "left" });
+      HK.push(tl, "#s07-i2", S.w(108), S.d - S.w(108), { s0: 1.02, s1: 1.12, y1: 8 });
+      HK.win(tl, "#s07-w3", S.w(112) - 0.4, S.n, { out: "none", soft: true });
+      HK.push(tl, "#s07-i3", S.w(112), S.d - S.w(112), { s0: 1.05, s1: 1.16 });
+      HK.draw(tl, "#s07-p", S.w(112), S.w(120) - S.w(112), { silent: true, ease: "none" });
+      HK.chip(tl, "#s07-r1", S.w(112) - 0.05, S.n);
+      HK.chip(tl, "#s07-r2", S.w(117) - 0.05, S.n);
+      HK.chip(tl, "#s07-r3", S.w(120) - 0.05, S.n);
+      HK.headOut(tl, "#s07-hB", S.w(127) - 0.3);
+      HK.head(tl, "#s07-hC", S);
+      HK.stamp(tl, "#s07-stp", S.w(128) - 0.05, { red: true, rot: -6 });
+      tl.fromTo("#s07-tn", { opacity: 0 }, { opacity: 0.18, duration: 0.3 }, S.w(128));
+      HK.shake(tl, "#s07-w2", S.w(128) + 0.15, 0.28, 8);
+      HK.flt(tl, "#s07-stp", S.w(128) + 0.35, S.n, { y: -10 });
+      HK.leave(tl, "s07", S.n - 0.1);
+      window.__timelines["s07"] = tl;
+    })();
+  </script>
+</template>
