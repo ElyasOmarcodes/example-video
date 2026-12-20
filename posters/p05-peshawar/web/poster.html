@@ -22,10 +22,10 @@ body{width:1440px;height:1440px;overflow:hidden;background:#040b1c;font-family:M
 .chip{display:flex;align-items:center;gap:10px}
 svg.fx{left:0;top:0;width:1440px;height:1440px}
 .logo{right:46px;top:40px;width:250px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.7))}
-.title{left:60px;right:60px;bottom:80px;text-align:center;color:#fff;font:900 62px/1.6 M;text-shadow:0 6px 30px rgba(0,0,0,.75)}
+.title{left:60px;right:60px;bottom:125px;text-align:center;color:#fff;font:900 62px/1.6 M;text-shadow:0 6px 30px rgba(0,0,0,.75)}
 .title .ln{display:block;white-space:nowrap}.title .a{color:#FFA412}
-.bar{left:50%;bottom:52px;width:160px;height:5px;margin-left:-80px;border-radius:3px;background:linear-gradient(90deg,#3ea2ff,#FFA412)}
-.en .title{font:900 58px/1.3 "Inter Display";direction:ltr}
+.bar{left:50%;bottom:92px;width:160px;height:5px;margin-left:-80px;border-radius:3px;background:linear-gradient(90deg,#3ea2ff,#FFA412)}
+.en .title{font:900 62px/1.3 "Inter Display";direction:ltr}
 .en .nm,.en .tag,.en .no{font-family:"Inter Display";direction:ltr}
 </style></head><body>
 <div class="abs bg"></div><div class="abs tint"></div><div class="abs grid"></div><div class="abs sh"></div>
@@ -56,7 +56,7 @@ if(!show)BR.style.display='none';
 else{
   const lines=D.t.split('/'),plain=lines.map(l=>l.replace(/[{}]/g,''));
   let J=plain;
-  if(lg!=='en'){let PX=62;while(Math.max(...plain.map(l=>measure(l,PX,900)))>1240&&PX>40)PX-=2;T.style.fontSize=PX+'px';
+  if(lg!=='en'){let PX=lg==="fa"?72:62;while(Math.max(...plain.map(l=>measure(l,PX,900)))>(lg==="fa"?1330:1240)&&PX>40)PX-=2;T.style.fontSize=PX+'px';
     const W=plain.map(l=>measure(l,PX,900)),MX=Math.max(...W);J=plain.map((l,i)=>W[i]/MX>=0.6&&W[i]<MX-2?justify([l],PX,900,MX,2)[0]:l);}
   T.innerHTML=J.map((l,i)=>{let o=l;for(const m of(lines[i].match(/\{[^}]+\}/g)||[])){const w=m.slice(1,-1);o=o.replace(lg==='en'?w:new RegExp(w.split('').join('ـ*')),x=>`<span class="a">${x}</span>`);}return `<span class="ln">${o}</span>`;}).join('');
 }
