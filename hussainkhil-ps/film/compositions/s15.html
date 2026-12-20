@@ -4,7 +4,8 @@
     #s15-w1 { left: 70px; top: 540px; width: 940px; height: 620px; }
     #s15-w2 { left: 70px; top: 540px; width: 940px; height: 600px; }
     #s15-nm { right: 70px; top: 1210px; font-size: 52px !important; height: 104px !important; line-height: 104px !important; border-radius: 52px !important; padding: 0 40px !important; }
-    #s15-stp { left: 110px; top: 1215px; }
+    #s15-stp { left: 150px; top: 1060px; }
+    #s15-wq { left: 80px; top: 620px; width: 450px; height: 580px; }
     #s15-c1 { right: 80px; top: 1200px; } #s15-c2 { left: 90px; top: 1200px; } #s15-c3 { left: 380px; top: 1320px; }
     .s15-s { width: 290px; height: 400px; }
     #s15-s1 { left: 730px; top: 560px; } #s15-s2 { left: 395px; top: 560px; } #s15-s3 { left: 60px; top: 560px; }
@@ -17,6 +18,7 @@
       <div class="win" id="s15-w1" data-label="<em>نیول</em> کېدل" data-ry="10" data-rx="6"><div class="pic"><img id="s15-i1" src="assets/img/cuffs.jpg" alt="" /></div></div>
       <div class="win" id="s15-w2" data-label="<em>آی‌ایس‌آی</em>" data-ry="-10" data-rx="6"><div class="pic"><img id="s15-i2" src="assets/img/isi.jpg" alt="" /><div class="tint" id="s15-tn"></div></div></div>
       <div class="win nobar s15-s" id="s15-s1" data-ry="8" data-rx="5"><div class="pic"><svg class="sil" viewBox="0 0 280 300" preserveAspectRatio="xMidYMax slice"><rect width="280" height="300" fill="#EFEBE4"/><circle cx="140" cy="112" r="52" fill="#C9C3BA"/><path d="M40 300c0-70 45-110 100-110s100 40 100 110z" fill="#C9C3BA"/></svg><div class="xh" id="s15-x1"></div></div></div><div class="win nobar s15-s" id="s15-s2" data-ry="-8" data-rx="5"><div class="pic"><svg class="sil" viewBox="0 0 280 300" preserveAspectRatio="xMidYMax slice"><rect width="280" height="300" fill="#EFEBE4"/><circle cx="140" cy="112" r="52" fill="#C9C3BA"/><path d="M40 300c0-70 45-110 100-110s100 40 100 110z" fill="#C9C3BA"/></svg><div class="xh" id="s15-x2"></div></div></div><div class="win nobar s15-s" id="s15-s3" data-ry="8" data-rx="5"><div class="pic"><svg class="sil" viewBox="0 0 280 300" preserveAspectRatio="xMidYMax slice"><rect width="280" height="300" fill="#EFEBE4"/><circle cx="140" cy="112" r="52" fill="#C9C3BA"/><path d="M40 300c0-70 45-110 100-110s100 40 100 110z" fill="#C9C3BA"/></svg><div class="xh" id="s15-x3"></div></div></div><div class="win nobar s15-s" id="s15-s4" data-ry="-8" data-rx="5"><div class="pic"><svg class="sil" viewBox="0 0 280 300" preserveAspectRatio="xMidYMax slice"><rect width="280" height="300" fill="#EFEBE4"/><circle cx="140" cy="112" r="52" fill="#C9C3BA"/><path d="M40 300c0-70 45-110 100-110s100 40 100 110z" fill="#C9C3BA"/></svg><div class="xh" id="s15-x4"></div></div></div><div class="win nobar s15-s" id="s15-s5" data-ry="8" data-rx="5"><div class="pic"><svg class="sil" viewBox="0 0 280 300" preserveAspectRatio="xMidYMax slice"><rect width="280" height="300" fill="#EFEBE4"/><circle cx="140" cy="112" r="52" fill="#C9C3BA"/><path d="M40 300c0-70 45-110 100-110s100 40 100 110z" fill="#C9C3BA"/></svg><div class="xh" id="s15-x5"></div></div></div><div class="win nobar s15-s" id="s15-s6" data-ry="-8" data-rx="5"><div class="pic"><svg class="sil" viewBox="0 0 280 300" preserveAspectRatio="xMidYMax slice"><rect width="280" height="300" fill="#EFEBE4"/><circle cx="140" cy="112" r="52" fill="#C9C3BA"/><path d="M40 300c0-70 45-110 100-110s100 40 100 110z" fill="#C9C3BA"/></svg><div class="xh" id="s15-x6"></div></div></div>
+      <div class="win" id="s15-wq" data-label="رحمت‌الله <em>قادري</em>" data-ry="14" data-rx="5" data-z="140"><div class="pic"><img id="s15-iq" src="assets/img/qadri.jpg" alt="" style="object-position:50% 20%" /></div></div>
       <div class="chip or" id="s15-nm"><s></s>رحمت‌الله قادري</div>
       <div class="stamp" id="s15-stp">نیول</div>
       <div class="chip" id="s15-c1"><s></s>مخالفین</div>
@@ -39,6 +41,8 @@
       HK.win(tl, "#s15-w1", 0.45, S.w(358) - 0.4, { out: "back" });
       HK.push(tl, "#s15-i1", 0.45, S.w(358), { s0: 1.03, s1: 1.16, x1: 12 });
       HK.head(tl, "#s15-hA", S, { min: 0.5, t0: 0.5 });
+      HK.win(tl, "#s15-wq", S.w(345) - 0.35, S.w(358) - 0.4, { from: "left", out: "back" });
+      HK.push(tl, "#s15-iq", S.w(345) - 0.35, S.w(358) - S.w(345) + 0.4, { s0: 1.02, s1: 1.12 });
       HK.chip(tl, "#s15-nm", S.w(345) - 0.05, S.w(358) - 0.4);
       HK.stamp(tl, "#s15-stp", S.w(349) - 0.05, { red: true, rot: -6 });
       HK.flt(tl, "#s15-stp", S.w(349) + 0.3, S.w(358) - 0.4, { y: -8 });
