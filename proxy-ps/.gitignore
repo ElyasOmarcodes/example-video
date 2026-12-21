@@ -6,3 +6,4 @@ film/renders/
 out/*.mp4
 out/work-*/
 film_w/
+out/*.log
