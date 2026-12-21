@@ -8,3 +8,4 @@ out/work-*/
 film_w/
 out/*.log
 out/.*hf-transaction*/
+out/hb_chain.txt
