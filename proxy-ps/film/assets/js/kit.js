@@ -25,7 +25,7 @@
       if (el.firstChild) return;
       const rnd = HK.rng(+el.dataset.seed || 7); let h = "";
       for (let r = 0; r < 32; r++) for (let c = 0; c < 18; c++) {
-        const v = rnd(), col = v < 0.5 ? "#EAA500" : v < 0.78 ? "#F07800" : v < 0.92 ? "#1C1F27" : "#F5F1E8";
+        const v = rnd(), col = v < 0.5 ? "#F07D24" : v < 0.78 ? "#E45F14" : v < 0.92 ? "#232A32" : "#F5F1E8";
         h += '<i style="left:' + c * 60 + "px;top:" + r * 60 + "px;background:" + col + '"></i>';
       }
       el.innerHTML = h;
@@ -153,6 +153,6 @@
   HK.kb = (tl, el, t, d, o = {}) => tl.fromTo(q(el, HK.R), { scale: o.s0 ?? 1.04, x: o.x0 ?? 0, y: o.y0 ?? 0 }, { scale: o.s1 ?? 1.16, x: o.x1 ?? 0, y: o.y1 ?? 0, duration: d, ease: "none" }, t);
   HK.spin = (tl, el, t, d, deg = 120) => tl.fromTo(q(el, HK.R), { rotation: 0 }, { rotation: deg, duration: d, ease: "none" }, t);
   HK.pulse = (tl, el, t, n = 3, o = {}) => { for (let k = 0; k < n; k++) tl.fromTo(q(el, HK.R), { scale: 1 }, { scale: o.s ?? 1.08, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, t + k * (o.gap ?? 0.5)); };
-  HK.on = (tl, el, t, o = {}) => { tl.fromTo(q(el, HK.R), { color: o.c0 ?? "#8D92A0" }, { color: o.c1 ?? "#EAA500", duration: 0.2 }, t); log("click", t); };
+  HK.on = (tl, el, t, o = {}) => { tl.fromTo(q(el, HK.R), { color: o.c0 ?? "#8D92A0" }, { color: o.c1 ?? "#F07D24", duration: 0.2 }, t); log("click", t); };
   window.__timelines = window.__timelines || {};
 })();

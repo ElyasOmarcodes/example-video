@@ -103,12 +103,12 @@ for k, g in enumerate(groups):
 CAP = f'''<template>
   <style>
     #root {{ position: absolute; inset: 0; overflow: hidden; pointer-events: none; }}
-    #cap-card {{ position: absolute; left: 44px; top: 1552px; width: 992px; height: 136px; border-radius: 30px; background: linear-gradient(135deg, #F6B425 0%, #EAA500 45%, #E48A00 100%);
+    #cap-card {{ position: absolute; left: 44px; top: 1552px; width: 992px; height: 136px; border-radius: 30px; background: linear-gradient(135deg, #F6A04E 0%, #F07D24 45%, #E8681A 100%);
       box-shadow: 0 18px 40px rgba(0,0,0,0.45), 0 2px 0 rgba(255,255,255,0.35) inset; overflow: hidden; }}
-    #cap-glint {{ position: absolute; inset: 0; background-image: linear-gradient(100deg, rgba(248,160,8,0) 0px, rgba(248,160,8,0) 420px,
-      rgba(255,255,255,0.18) 520px, rgba(248,160,8,0) 620px, rgba(248,160,8,0) 1600px); background-size: 1600px 136px; background-repeat: repeat-x; }}
+    #cap-glint {{ position: absolute; inset: 0; background-image: linear-gradient(100deg, rgba(246,150,70,0) 0px, rgba(246,150,70,0) 420px,
+      rgba(255,255,255,0.18) 520px, rgba(246,150,70,0) 620px, rgba(246,150,70,0) 1600px); background-size: 1600px 136px; background-repeat: repeat-x; }}
     #cap-ic {{ position: absolute; right: 20px; top: 20px; width: 96px; height: 96px; border-radius: 30px;
-      background: #14161C; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35); }}
+      background: #1A1F25; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35); }}
     #cap-ic svg {{ position: absolute; left: 0; top: 0; width: 96px; height: 96px; overflow: visible; }}
     #cap-tx {{ position: absolute; right: 136px; left: 34px; top: 0; height: 136px; direction: rtl; }}
     .cg {{ position: absolute; right: 0; left: 0; top: 0; height: 136px; }}
@@ -116,9 +116,9 @@ CAP = f'''<template>
       white-space: nowrap; font: 700 41px/1.2 Quds; direction: rtl; }}
     .cgl {{ white-space: pre; }}
     .cw {{ position: relative; display: inline-block; white-space: pre; }}
-    .cw em {{ position: relative; font-style: normal; color: rgba(20,22,28,0.58); z-index: 1; }}
-    .cw i {{ position: absolute; left: -9px; right: -9px; top: 2px; bottom: -2px; border-radius: 14px; background: #FFF6E2; transform-origin: 100% 50%; }}
-    .cpr {{ position: absolute; right: 0; left: 0; bottom: 22px; height: 4px; border-radius: 2px; background: #14161C;
+    .cw em {{ position: relative; font-style: normal; color: rgba(26,31,37,0.58); z-index: 1; }}
+    .cw i {{ position: absolute; left: -9px; right: -9px; top: 2px; bottom: -2px; border-radius: 14px; background: #FFF3E8; transform-origin: 100% 50%; }}
+    .cpr {{ position: absolute; right: 0; left: 0; bottom: 22px; height: 4px; border-radius: 2px; background: #1A1F25;
       transform-origin: 100% 50%; opacity: 0.85; }}
   </style>
   <div id="root" data-composition-id="cap" data-width="1080" data-height="1920">
@@ -128,11 +128,11 @@ CAP = f'''<template>
 {chr(10).join(cap_html)}
       </div>
       <div id="cap-ic"><svg viewBox="0 0 96 96">
-        <rect x="38" y="22" width="20" height="34" rx="10" fill="#EAA500"/>
-        <path d="M31 46a17 17 0 0 0 34 0" fill="none" stroke="#EAA500" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M48 63v10M40 74h16" stroke="#EAA500" stroke-width="4.5" stroke-linecap="round"/>
-        <path id="cap-a1" d="M22 34a30 30 0 0 0 0 26" fill="none" stroke="#EAA500" stroke-width="4" stroke-linecap="round"/>
-        <path id="cap-a2" d="M74 34a30 30 0 0 1 0 26" fill="none" stroke="#EAA500" stroke-width="4" stroke-linecap="round"/>
+        <rect x="38" y="22" width="20" height="34" rx="10" fill="#F07D24"/>
+        <path d="M31 46a17 17 0 0 0 34 0" fill="none" stroke="#F07D24" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M48 63v10M40 74h16" stroke="#F07D24" stroke-width="4.5" stroke-linecap="round"/>
+        <path id="cap-a1" d="M22 34a30 30 0 0 0 0 26" fill="none" stroke="#F07D24" stroke-width="4" stroke-linecap="round"/>
+        <path id="cap-a2" d="M74 34a30 30 0 0 1 0 26" fill="none" stroke="#F07D24" stroke-width="4" stroke-linecap="round"/>
       </svg></div>
     </div>
   </div>
@@ -152,7 +152,7 @@ CAP = f'''<template>
         tl.fromTo(g.querySelector(".cpr"), {{ scaleX: 0 }}, {{ scaleX: 1, duration: Math.max(0.3, pb - pa), ease: "none" }}, Math.max(a, pa - 0.05));
         g.querySelectorAll(".cw").forEach((s) => {{
           const t = Math.max(a, parseFloat(s.dataset.t) - 0.05), n = Math.max(t + 0.12, parseFloat(s.dataset.n) - 0.05);
-          tl.fromTo(s.querySelector("em"), {{ color: "rgba(20,22,28,0.58)" }}, {{ color: "#14161C", duration: 0.14, ease: "power1.out" }}, t);
+          tl.fromTo(s.querySelector("em"), {{ color: "rgba(26,31,37,0.58)" }}, {{ color: "#1A1F25", duration: 0.14, ease: "power1.out" }}, t);
           const hl = s.querySelector("i");
           tl.fromTo(hl, {{ opacity: 0, scaleX: 0.3 }}, {{ opacity: 1, scaleX: 1, duration: 0.16, ease: "power3.out" }}, t);
           tl.to(hl, {{ opacity: 0, duration: 0.14, ease: "power1.in" }}, n);
@@ -218,7 +218,7 @@ INDEX = f'''<!doctype html>
     <script src="assets/js/kit.js"></script>
     <link rel="stylesheet" href="assets/css/px.css" />
     <style>
-      html, body {{ margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0F1116; }}
+      html, body {{ margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #1A1F25; }}
     </style>
   </head>
   <body>
