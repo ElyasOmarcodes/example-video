@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .s05-n { width: 400px; height: 400px; border-radius: 50%; top: 860px; }
+    #s05-a { left: 640px; } #s05-b { left: 40px; }
+    .s05-n .pic img { filter: grayscale(.2); }
+    .s05-nl { position: absolute; top: 1290px; width: 460px; text-align: center; font: 900 50px/1.3 Quds; color: #F5F1E8; }
+    #s05-la { left: 620px; } #s05-lb { left: 40px; }
+    #s05-sv { position: absolute; left: 0; top: 880px; width: 1080px; height: 360px; overflow: visible; }
+    #s05-h { top: 250px; } #s05-h b { font-size: 120px; } #s05-h b.md { font-size: 84px; }
+    #s05-red { position: absolute; inset: 0; background: radial-gradient(ellipse 50% 30% at 50% 52%, rgba(229,72,77,.35), rgba(229,72,77,0)); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1080" data-height="1920">
+    <div class="in" id="s05-in">
+      <div class="sbg"></div>
+      <div id="s05-red"></div>
+      <div class="huge" id="s05-hg" style="top:600px">اړیکې</div>
+      <svg id="s05-sv" viewBox="0 0 1080 360">
+        <path id="s05-l1" d="M650 180 C 610 100, 580 260, 540 180" fill="none" stroke="#EAA500" stroke-width="16" stroke-linecap="round"/>
+        <path id="s05-l2" d="M540 180 C 500 100, 470 260, 430 180" fill="none" stroke="#EAA500" stroke-width="16" stroke-linecap="round"/>
+      </svg>
+      <div class="card s05-n" id="s05-a"><div class="pic"><img src="assets/img/isi.jpg" alt="" /></div></div>
+      <div class="card s05-n" id="s05-b"><div class="pic"><img src="assets/img/weapons.jpg" alt="" /></div></div>
+      <div class="s05-nl" id="s05-la">پوځي رژیم</div>
+      <div class="s05-nl" id="s05-lb">نیابتي ډلې</div>
+      <div class="kin" id="s05-h"><span class="l"><b class="ac">اړیکې</b></span><span class="l"><b class="md">د پخوا په څېر</b> <b class="md rd">نه دي</b></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s05");
+      HK.reveal(tl, "#s05-in", "glitch", { t: 0 });
+      HK.cue("glitch", 0);
+      HK.drift(tl, "#s05-hg", 0, S.d, { x0: 50, x: -50, y: 0 });
+      HK.pop(tl, "#s05-a", S.w(101) - 0.1); HK.fadeIn(tl, "#s05-la", S.w(102));
+      HK.pop(tl, "#s05-b", S.w(108) - 0.1); HK.fadeIn(tl, "#s05-lb", S.w(108) + 0.1);
+      HK.drift(tl, "#s05-a", S.w(101) + 0.5, S.d, { y: -14, x: 10 }); HK.drift(tl, "#s05-b", S.w(108) + 0.5, S.d, { y: 14, x: -10 });
+      // the bond is drawn between them …
+      HK.draw(tl, "#s05-l1", S.w(111) - 0.1, 0.5); HK.draw(tl, "#s05-l2", S.w(111) + 0.25, 0.5);
+      HK.kin(tl, "#s05-h", 0, { fx: "rise", at: [S.w(111), S.w(112), S.w(116)] });
+      // … and at «نه دي پاتې» it snaps: both halves recoil, the nodes drift apart
+      const tB = S.w(116) + 0.1;
+      tl.to("#s05-l1", { x: 120, y: 30, rotation: 14, opacity: 0.2, stroke: "#E5484D", duration: 0.6, ease: "power3.out" }, tB);
+      tl.to("#s05-l2", { x: -120, y: -30, rotation: -14, opacity: 0.2, stroke: "#E5484D", duration: 0.6, ease: "power3.out" }, tB);
+      tl.to("#s05-a", { x: 60, duration: 0.6, ease: "power3.out" }, tB); tl.to("#s05-b", { x: -60, duration: 0.6, ease: "power3.out" }, tB);
+      tl.fromTo("#s05-red", { opacity: 0 }, { opacity: 1, duration: 0.15, yoyo: true, repeat: 1 }, tB);
+      HK.shake(tl, "#s05-in", tB, 0.35, 12);
+      HK.cue("crack", tB);
+      // the headline leaves before the next scene uncovers itself, so no line is ever cut
+      HK.kout(tl, "#s05-h", S.n - 0.42, "up");
+      window.__timelines["s05"] = tl;
+    })();
+  </script>
+</template>

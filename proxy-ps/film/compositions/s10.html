@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s10-id { left: 90px; top: 560px; width: 900px; height: 230px; }
+    #s10-id .t { top: 34px; font-size: 64px; } #s10-id .s { top: 132px; font-size: 38px; }
+    #s10-av { position: absolute; left: 40px; top: 30px; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #3A3F4D 0 26%, transparent 27%), radial-gradient(ellipse 46% 34% at 50% 100%, #3A3F4D 0 98%, transparent 100%), #232733; box-shadow: 0 0 0 4px #EAA500; }
+    #s10-wv { left: 90px; top: 840px; width: 900px; height: 480px; }
+    #s10-gh { left: 90px; top: 1360px; width: 420px; height: 140px; display: flex; align-items: center; justify-content: center; font: 900 50px/1 Quds; color: #8D92A0; border: 3px dashed rgba(255,255,255,.25); background: transparent; box-shadow: none; }
+    #s10-sv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #s10-sp { left: 590px; top: 1370px; }
+    .s10-b { position: absolute; }
+    #s10-h { top: 220px; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+    <div class="in" id="s10-in">
+      <div class="sbg"></div>
+      <div class="card" id="s10-id"><div id="s10-av"></div><div class="t">سمیع سادات</div><div class="s">د متحدې جبهې مشر</div></div>
+      <div class="card" id="s10-wv"><div class="pic"><video id="s10-v" class="clip" data-start="0" data-duration="16.4" src="assets/video/weapons.mp4" muted playsinline></video></div><div class="shade"></div>
+        <div class="lab" style="right:34px;bottom:30px">د وسلو پلور</div></div>
+      <svg id="s10-sv" viewBox="0 0 1080 1920"><path id="s10-ar" d="M160 800 C 30 980, 20 1220, 180 1350" fill="none" stroke="#E5484D" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 1"/></svg>
+      <div class="card" id="s10-gh">پر بل چا؟</div>
+      <div class="stamp" id="s10-sp">روایت</div>
+      <div class="chip s10-b" id="s10-b1" style="left:60px;top:1225px"><i></i>د مخالفو ډلو له منځه</div>
+      <div class="kin" id="s10-h"><span class="l"><b class="sm">د</b> <b class="ac">وسلو</b> <b>پلور</b></span><span class="l"><b class="md">او د</b> <b class="md rd">پړې اچول</b></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s10");
+      HK.reveal(tl, "#s10-in", "zoom", { t: 0, d: 0.8 });
+      HK.slide(tl, "#s10-id", S.w(226) - 0.2, { x: 900 });
+      tl.fromTo("#s10-av", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(1.8)" }, S.w(230) - 0.1);
+      HK.drift(tl, "#s10-id", S.w(226) + 0.6, S.d, { y: -10 });
+      HK.kin(tl, "#s10-h", 0, { fx: "rise", at: [S.w(234), S.w(235), S.w(237), S.w(240), S.w(244)] });
+      HK.depth(tl, "#s10-wv", S.w(235) - 0.4, { ry: -25 });
+      HK.kb(tl, "#s10-v", S.w(235) - 0.4, S.d, { s0: 1.05, s1: 1.2, x1: -30 });
+      // «بیا پر بل چا د پړې اچول»: the blame travels to someone else
+      HK.draw(tl, "#s10-ar", S.w(239), 0.8);
+      HK.pop(tl, "#s10-gh", S.w(241) - 0.1);
+      HK.shake(tl, "#s10-gh", S.w(244), 0.3, 10);
+      HK.stamp(tl, "#s10-sp", S.w(246) - 0.05, { r: -7, red: true });
+      // «له منځه راپورته شوی»: the claim rises out of the groups
+      HK.slide(tl, "#s10-b1", S.w(255) - 0.2, { x: 0, y: 260 });
+      HK.drift(tl, "#s10-b1", S.w(255) + 0.5, S.d, { y: -40 });
+      HK.out(tl, "#s10-id", S.n - 1.15, { x: -120, y: 0 });
+      tl.to("#s10-wv", { rotationY: 8, rotationX: -4, duration: 4, ease: "sine.inOut" }, S.w(246));
+      // the headline leaves before the next scene uncovers itself, so no line is ever cut
+      HK.kout(tl, "#s10-h", S.n - 0.42, "scatter");
+      window.__timelines["s10"] = tl;
+    })();
+  </script>
+</template>

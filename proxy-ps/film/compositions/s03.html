@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s03-st { position: absolute; inset: 0; perspective: 1500px; }
+    #s03-doc { left: 190px; top: 640px; width: 700px; height: 820px; }
+    #s03-fl { left: 190px; top: 640px; width: 700px; height: 820px; transform-origin: 50% 0%; background: linear-gradient(160deg, #2A2F3B, #1D2029); z-index: 3; }
+    #s03-fl .t { top: 330px; text-align: center; font-size: 70px; color: #E5484D; }
+    #s03-fl .s { top: 440px; text-align: center; }
+    .s03-pp { width: 520px; height: 300px; }
+    #s03-p1 { left: 60px; top: 700px; } #s03-p2 { left: 500px; top: 900px; } #s03-p3 { left: 120px; top: 1140px; }
+    #s03-c1 { right: 70px; top: 560px; } #s03-c2 { left: 90px; top: 660px; } #s03-c3 { right: 120px; top: 1380px; }
+    .s03-q { position: absolute; font: 950 150px/1 Quds; color: #EAA500; text-shadow: 0 0 40px rgba(234,165,0,.5); }
+    #s03-h1, #s03-h2 { top: 220px; }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1080" data-height="1920">
+    <div class="in" id="s03-in">
+      <div class="sbg"></div>
+      <div class="glow" style="left:540px;top:1050px"></div>
+      <div class="huge" id="s03-hg" style="top:1050px">رازونه</div>
+      <div id="s03-st">
+        <div class="card" id="s03-doc"><div class="pic"><img id="s03-di" src="assets/img/ledger.jpg" alt="" /></div><div class="vig"></div></div>
+        <div class="card" id="s03-fl"><div class="t">پټ</div><div class="s">د مخالفو ډلو له منځه</div></div>
+        <div class="card s03-pp" id="s03-p1"><div class="pic"><img src="assets/img/envelope.jpg" alt="" /></div></div>
+        <div class="card s03-pp" id="s03-p2"><div class="pic"><img src="assets/img/board.jpg" alt="" /></div></div>
+        <div class="card s03-pp" id="s03-p3"><div class="pic"><img src="assets/img/weapons.jpg" alt="" /></div></div>
+      </div>
+      <div class="chip" id="s03-c1"><i></i>مقاومت جبهه</div>
+      <div class="chip" id="s03-c2"><i></i>آزادۍ جبهه</div>
+      <div class="chip" id="s03-c3"><i></i>متحده جبهه</div>
+      <div class="s03-q" id="s03-q1" style="left:90px;top:1180px">؟</div>
+      <div class="s03-q" id="s03-q2" style="left:860px;top:720px">؟</div>
+      <div class="s03-q" id="s03-q3" style="left:480px;top:540px;font-size:110px">؟</div>
+      <div class="kin" id="s03-h1"><span class="l"><b class="sm">د افغان حکومت د مخالفو ډلو له منځه</b></span><span class="l"><b>افشا شوي</b> <b class="ac">رازونه</b></span></div>
+      <div class="kin" id="s03-h2"><span class="l"><b class="ac">پټې معاملې</b></span><span class="l"><b class="md">او</b> <b class="md hl">ګڼې پوښتنې</b></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s03");
+      HK.reveal(tl, "#s03-in", "band", { t: 0, d: 0.8, y: 958 });
+      HK.cam(tl, "#s03-st", 0, S.d, { s0: 1, s1: 1.06, y1: -20 });
+      HK.drift(tl, "#s03-hg", 0, S.d, { x0: 40, x: -40, y: 0 });
+      HK.kb(tl, "#s03-di", 0, S.d, { s0: 1.05, s1: 1.2 });
+      // the sealed dossier rises; at «افشا» its cover swings open
+      HK.depth(tl, "#s03-doc", 0.3, { ry: -20 }); HK.depth(tl, "#s03-fl", 0.3, { ry: -20 });
+      HK.kin(tl, "#s03-h1", 0, { fx: "rise", at: [S.w(23), S.w(37) - 0.1, S.w(36) - 0.1] });
+      tl.to("#s03-fl", { rotationX: 108, opacity: 0, duration: 0.9, ease: "power3.inOut" }, S.w(37));
+      HK.cue("page", S.w(37));
+      // three names the groups hide behind land as the narration lists them
+      HK.dropIn(tl, "#s03-c1", S.w(41) - 0.15, { h: 400, r: 8 });
+      HK.dropIn(tl, "#s03-c2", S.w(42) - 0.15, { h: 400, r: -8 });
+      HK.dropIn(tl, "#s03-c3", S.w(44) - 0.15, { h: 400, r: 6 });
+      // «تر نومونو لاندې»: the name chips flip to show what is under the names
+      ["#s03-c1", "#s03-c2", "#s03-c3"].forEach((c, k) => tl.to(c, { rotationX: 360, duration: 0.7, ease: "power3.inOut" }, S.w(47) + k * 0.12));
+      HK.cue("flip", S.w(47));
+      // «پټو معاملو»: secret papers slide out of the open dossier
+      HK.kout(tl, "#s03-h1", S.w(53) - 0.4, "scatter");
+      HK.slide(tl, "#s03-p1", S.w(55) - 0.3, { x: 300, y: 100 });
+      HK.slide(tl, "#s03-p2", S.w(55) - 0.1, { x: -300, y: 60 });
+      HK.slide(tl, "#s03-p3", S.w(56) + 0.1, { x: 300, y: -80 });
+      [["#s03-p1", -5], ["#s03-p2", 4], ["#s03-p3", -3]].forEach(([p, r]) => HK.drift(tl, p, S.w(56) + 0.8, S.d, { r0: 0, r, y: -18 }));
+      HK.kin(tl, "#s03-h2", 0, { fx: "split", at: [S.w(55) - 0.1, S.w(59) - 0.2, S.w(59) - 0.05] });
+      // «ګڼې پوښتنې»: question marks orbit in
+      ["#s03-q1", "#s03-q2", "#s03-q3"].forEach((x, k) => { HK.orbit(tl, x, S.w(60) + k * 0.18); HK.drift(tl, x, S.w(60) + 1, S.d, { y: -30, r: k % 2 ? 10 : -10 }); });
+      // the headline leaves before the next scene uncovers itself, so no line is ever cut
+      HK.kout(tl, "#s03-h2", S.n - 0.42, "scatter");
+      window.__timelines["s03"] = tl;
+    })();
+  </script>
+</template>

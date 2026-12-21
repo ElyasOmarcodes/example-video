@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s20-v { left: 90px; top: 1180px; width: 900px; height: 330px; }
+    #s20-sv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #s20-c { left: 390px; top: 560px; width: 300px; height: 130px; display: flex; align-items: center; justify-content: center; font: 900 50px/1 Quds; }
+    .s20-r { position: absolute; width: 230px; height: 96px; border-radius: 48px; background: rgba(24,27,35,.95); box-shadow: 0 0 0 2px rgba(255,255,255,.12);
+      display: flex; align-items: center; justify-content: center; font: 900 40px/1 Quds; color: #8D92A0; }
+    #s20-r1 { left: 760px; top: 900px; } #s20-r2 { left: 425px; top: 960px; } #s20-r3 { left: 90px; top: 900px; }
+    #s20-x1 { left: 600px; top: 1060px; } #s20-x2 { left: 120px; top: 1060px; }
+    #s20-h { top: 220px; }
+  </style>
+  <div id="root" data-composition-id="s20" data-width="1080" data-height="1920">
+    <div class="in" id="s20-in">
+      <div class="sbg"></div>
+      <div class="huge" id="s20-hg" style="top:1150px">روایتونه</div>
+      <div class="card" id="s20-v"><div class="pic"><video id="s20-vv" class="clip" data-start="0" data-duration="11.5" src="assets/video/argue.mp4" muted playsinline></video></div><div class="vig"></div></div>
+      <svg id="s20-sv" viewBox="0 0 1080 1920">
+        <path id="s20-b1" d="M540 690 C 540 800, 875 800, 875 900" fill="none" stroke="#EAA500" stroke-width="7" stroke-linecap="round"/>
+        <path id="s20-b2" d="M540 690 V 960" fill="none" stroke="#EAA500" stroke-width="7" stroke-linecap="round"/>
+        <path id="s20-b3" d="M540 690 C 540 800, 205 800, 205 900" fill="none" stroke="#EAA500" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+      <div class="card am" id="s20-c">قضیه</div>
+      <div class="s20-r" id="s20-r1">روایت</div><div class="s20-r" id="s20-r2">روایت</div><div class="s20-r" id="s20-r3">روایت</div>
+      <div class="chip am" id="s20-x1"><i></i>د جبهې دننه اختلافات</div>
+      <div class="chip am" id="s20-x2"><i></i>مالي معاملې</div>
+      <div class="kin" id="s20-h"><span class="l"><b class="ac">بېلابېل</b> <b>روایتونه</b></span><span class="l"><b class="sm">او مطرح شوي لاملونه</b></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s20");
+      HK.reveal(tl, "#s20-in", "flip", { t: 0, d: 0.8 });
+      HK.cue("whoosh", 0);
+      HK.drift(tl, "#s20-hg", 0, S.d, { x0: -40, x: 40, y: 0 });
+      HK.pop(tl, "#s20-c", S.w(502) - 0.1);
+      HK.kin(tl, "#s20-h", 0, { fx: "grow", at: [S.w(505), S.w(506), S.w(517)] });
+      // the case branches into several accounts
+      ["#s20-b1", "#s20-b2", "#s20-b3"].forEach((b, k) => HK.draw(tl, b, S.w(505) + k * 0.15, 0.55, { silent: k > 0 }));
+      ["#s20-r1", "#s20-r2", "#s20-r3"].forEach((r, k) => HK.pop(tl, r, S.w(506) + k * 0.15, { k: k ? "none" : "pop" }));
+      ["#s20-r1", "#s20-r2", "#s20-r3"].forEach((r, k) => HK.drift(tl, r, S.w(506) + 0.8, S.d, { y: k === 1 ? 12 : -12 }));
+      // the named causes light up under them
+      HK.slide(tl, "#s20-x1", S.w(510) - 0.2, { x: 400, y: 0 });
+      tl.to("#s20-r1", { color: "#EAA500", boxShadow: "0 0 0 3px #EAA500", duration: 0.3 }, S.w(512));
+      HK.slide(tl, "#s20-x2", S.w(514) - 0.2, { x: -400, y: 0 });
+      tl.to("#s20-r3", { color: "#EAA500", boxShadow: "0 0 0 3px #EAA500", duration: 0.3 }, S.w(514));
+      HK.unfold(tl, "#s20-v", S.w(512) - 0.8);
+      HK.kb(tl, "#s20-vv", S.w(512) - 0.8, S.d, { s0: 1.05, s1: 1.18 });
+      // the headline leaves before the next scene uncovers itself, so no line is ever cut
+      HK.kout(tl, "#s20-h", S.n - 0.42, "blur");
+      window.__timelines["s20"] = tl;
+    })();
+  </script>
+</template>

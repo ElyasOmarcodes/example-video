@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    #fr-fade { position: absolute; left: 0; top: 1460px; width: 1080px; height: 460px; background: linear-gradient(180deg, rgba(15,17,22,0) 0%, rgba(15,17,22,0.88) 40%, #0F1116 100%); }
+    #fr-logo { position: absolute; left: 400px; top: 1758px; width: 280px; height: 92.1px; }
+    #fr-top { position: absolute; left: 70px; right: 70px; top: 120px; height: 2px; background: linear-gradient(90deg, rgba(234,165,0,0), rgba(234,165,0,.55), rgba(234,165,0,0)); transform-origin: 50% 50%; }
+  </style>
+  <div id="root" data-composition-id="frame" data-width="1080" data-height="1920">
+    <div id="fr-fade"></div>
+    <div id="fr-top"></div>
+    <img id="fr-logo" src="assets/brand/logo_full_light.png" alt="" />
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#fr-fade", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.3);
+      tl.fromTo("#fr-logo", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out" }, 0.6);
+      tl.fromTo("#fr-top", { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "expo.out" }, 0.5);
+      window.__timelines["frame"] = tl;
+    })();
+  </script>
+</template>

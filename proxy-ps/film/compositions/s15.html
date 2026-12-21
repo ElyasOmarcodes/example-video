@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s15-v { left: 40px; top: 520px; width: 1000px; height: 980px; }
+    #s15-sv { position: absolute; left: 40px; top: 520px; width: 1000px; height: 980px; overflow: visible; }
+    #s15-pin { position: absolute; left: 320px; top: 1060px; width: 110px; height: 144px; }
+    #s15-pl { left: 220px; top: 1215px; font-size: 60px; font-weight: 950; text-shadow: 0 6px 20px #000; }
+    #s15-af { left: 640px; top: 640px; }
+    #s15-x { position: absolute; left: 760px; top: 750px; width: 150px; height: 150px; }
+    #s15-h { top: 210px; }
+  </style>
+  <div id="root" data-composition-id="s15" data-width="1080" data-height="1920">
+    <div class="in" id="s15-in">
+      <div class="sbg"></div>
+      <div class="card" id="s15-v"><div class="pic"><video id="s15-vv" class="clip" data-start="0" data-duration="8.1" src="assets/video/chitral.mp4" muted playsinline></video></div><div class="vig"></div></div>
+      <svg id="s15-sv" viewBox="0 0 1000 980"><path id="s15-rt" d="M780 300 C 700 420, 520 420, 380 560" fill="none" stroke="#F5F1E8" stroke-width="8" stroke-dasharray="4 22" stroke-linecap="round"/></svg>
+      <div class="chip" id="s15-af"><i></i>افغانستان</div>
+      <svg id="s15-x" viewBox="0 0 150 150"><path id="s15-x1" d="M20 20L130 130" stroke="#E5484D" stroke-width="18" stroke-linecap="round"/><path id="s15-x2" d="M130 20L20 130" stroke="#E5484D" stroke-width="18" stroke-linecap="round"/></svg>
+      <svg id="s15-pin" viewBox="0 0 64 84"><path d="M32 82C32 82 4 48 4 30a28 28 0 0 1 56 0c0 18-28 52-28 52z" fill="#EAA500"/><circle cx="32" cy="30" r="11" fill="#14161C"/></svg>
+      <div class="lab" id="s15-pl">چترال</div>
+      <div class="kin" id="s15-h"><span class="l"><b class="sm">قادري وايي</b></span><span class="l"><b class="md">د</b> <b class="ac" data-ks="چتر|ال" data-n="5">چترال</b> <b class="md">په غرونو کې</b></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s15");
+      HK.reveal(tl, "#s15-in", "diag", { t: 0, d: 0.8 });
+      HK.cue("whoosh", 0);
+      HK.kb(tl, "#s15-vv", 0, S.d, { s0: 1.02, s1: 1.22, y1: -30 });
+      HK.kin(tl, "#s15-h", 0, { fx: "rise", at: [S.w(373), S.w(383), S.w(384), S.w(385)] });
+      HK.pop(tl, "#s15-af", S.w(377) - 0.1);
+      // the route toward Afghanistan is drawn … and crossed out
+      HK.draw(tl, "#s15-rt", S.w(377) + 0.2, 0.9);
+      HK.draw(tl, "#s15-x1", S.w(379), 0.22); HK.draw(tl, "#s15-x2", S.w(379) + 0.18, 0.22, { silent: true });
+      tl.to("#s15-af", { opacity: 0.4, duration: 0.3 }, S.w(380));
+      // the pin drops on Chitral
+      HK.dropIn(tl, "#s15-pin", S.w(384) - 0.2, { h: 500, r: 0 });
+      HK.fadeIn(tl, "#s15-pl", S.w(384) + 0.2);
+      HK.pulse(tl, "#s15-pin", S.w(386), 3, { s: 1.12, gap: 0.5 });
+      // the headline leaves before the next scene uncovers itself, so no line is ever cut
+      HK.kout(tl, "#s15-h", S.n - 0.42, "fall");
+      window.__timelines["s15"] = tl;
+    })();
+  </script>
+</template>

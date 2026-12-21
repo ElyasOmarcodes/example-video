@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s13-ph { left: 300px; top: 620px; width: 480px; height: 860px; border-radius: 60px; box-shadow: 0 0 0 10px #22252E, 0 0 0 12px rgba(255,255,255,.12), 0 40px 80px rgba(0,0,0,.6); }
+    #s13-pl { position: absolute; left: 165px; top: 355px; width: 150px; height: 150px; border-radius: 50%; background: rgba(234,165,0,.92); box-shadow: 0 0 40px rgba(234,165,0,.6); }
+    #s13-pl::after { content: ""; position: absolute; left: 58px; top: 44px; border-left: 52px solid #14161C; border-top: 31px solid transparent; border-bottom: 31px solid transparent; }
+    #s13-sl { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 2px, transparent 2px 6px); }
+    #s13-k { top: 230px; }
+    .s13-f { position: absolute; width: 230px; height: 150px; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1.5px rgba(255,255,255,.1); }
+    .s13-f img { width: 100%; height: 100%; object-fit: cover; }
+  </style>
+  <div id="root" data-composition-id="s13" data-width="1080" data-height="1920">
+    <div class="px tx" id="s13-px" data-seed="13" style="z-index:70"></div>
+    <div class="in" id="s13-in">
+      <div class="sbg dk"></div>
+      <div class="huge" id="s13-hg" style="top:880px">ویډیوګانې</div>
+      <div class="s13-f" id="s13-f1" style="left:40px;top:700px"><img src="assets/img/chitral.jpg" alt="" /></div>
+      <div class="s13-f" id="s13-f2" style="left:810px;top:860px"><img src="assets/img/valleys.jpg" alt="" /></div>
+      <div class="s13-f" id="s13-f3" style="left:60px;top:1200px"><img src="assets/img/youth.jpg" alt="" /></div>
+      <div class="card" id="s13-ph"><div class="pic"><img id="s13-pi" src="assets/img/phonefeed.jpg" alt="" /></div><div id="s13-sl"></div><div id="s13-pl"></div></div>
+      <div class="kin" id="s13-k"><span class="l"><b class="sm">د مخالفینو څرګندونې</b></span><span class="l"><b class="md">د</b> <b class="ac">ریګستاني</b></span><span class="l"><b class="md">ویډیوګانې</b></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s13");
+      HK.reveal(tl, "#s13-in", "pix", { t: 0.5, px: "#s13-px", seed: 13 });
+      HK.cue("pix", 0.1);
+      HK.drift(tl, "#s13-hg", 0, S.d, { x0: 40, x: -40, y: 0 });
+      HK.depth(tl, "#s13-ph", 0.6, { ry: -30, ry1: -6 });
+      HK.kb(tl, "#s13-pi", 0.6, S.d, { s0: 1.05, s1: 1.15 });
+      HK.pop(tl, "#s13-pl", 1.4); HK.pulse(tl, "#s13-pl", 2.0, 4, { s: 1.12, gap: 0.6 });
+      ["#s13-f1", "#s13-f2", "#s13-f3"].forEach((f, k) => { HK.orbit(tl, f, 0.9 + k * 0.2); HK.drift(tl, f, 1.8 + k * 0.2, S.d, { y: k % 2 ? 30 : -30, r: k % 2 ? 6 : -6 }); });
+      HK.kin(tl, "#s13-k", 0, { fx: "flip", at: [S.w(331) - 0.4, S.w(325) + 0.4, S.w(326), S.w(328)] });
+      // the headline leaves before the next scene uncovers itself, so no line is ever cut
+      HK.kout(tl, "#s13-k", S.n - 0.42, "zoom");
+      window.__timelines["s13"] = tl;
+    })();
+  </script>
+</template>

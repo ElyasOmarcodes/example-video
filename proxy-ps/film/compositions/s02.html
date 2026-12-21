@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s02-h { top: 720px; }
+    #s02-h .l { line-height: 1.25; }
+    .s02-p { position: absolute; width: 150px; height: 190px; border-radius: 16px; background: linear-gradient(160deg, #232733, #191C24); box-shadow: 0 0 0 1.5px rgba(255,255,255,.08); }
+    .s02-p::after { content: ""; position: absolute; left: 24px; right: 24px; top: 40px; height: 6px; border-radius: 3px; background: #E5484D; opacity: .8; }
+    #s02-ln { left: 140px; width: 800px; top: 958px; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+    <div class="in" id="s02-in">
+      <div class="sbg dk"></div>
+      <div class="huge" id="s02-hg" style="top:430px">نیابتي ډلې</div>
+      <div class="s02-p" id="s02-p1" style="left:90px;top:520px"></div><div class="s02-p" id="s02-p2" style="left:820px;top:470px"></div>
+      <div class="s02-p" id="s02-p3" style="left:150px;top:1300px"></div><div class="s02-p" id="s02-p4" style="left:760px;top:1290px"></div>
+      <div class="s02-p" id="s02-p5" style="left:470px;top:380px"></div>
+      <div class="kin" id="s02-h"><span class="l"><b class="sm">د پاکستان مېشتو نیابتي ډلو</b></span><span class="l"><b class="xl">تر ټولو</b></span><span class="l"><b class="xl rd" data-ks="ب|دې" data-n="5">بدې</b> <b class="xl">ورځې</b></span></div>
+      <div class="ln" id="s02-ln"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s02");
+      HK.reveal(tl, "#s02-in", "diamond", { t: 0, d: 0.75, x: 540, y: 980 });
+      HK.drift(tl, "#s02-hg", 0, S.d, { x0: -50, x: 50, y: 0 });
+      // the days fall: blank calendar sheets tumble down behind the words
+      ["#s02-p1", "#s02-p2", "#s02-p3", "#s02-p4", "#s02-p5"].forEach((p, k) => {
+        HK.dropIn(tl, p, 0.3 + k * 0.35, { h: 500, r: k % 2 ? 18 : -18, r1: k % 2 ? 8 : -8 });
+        tl.to(p, { y: 260, rotation: k % 2 ? 22 : -22, opacity: 0.35, duration: S.d - 1.4 - k * 0.35, ease: "sine.in" }, 1.3 + k * 0.35);
+      });
+      HK.kin(tl, "#s02-h", 0, { fx: "mask", at: [S.w(14), S.w(19), S.w(21) - 0.05, S.w(22) - 0.05] });
+      HK.shake(tl, "#s02-h", S.w(21) + 0.05, 0.3, 10);
+      // the headline flattens into one amber line; the next scene opens out of it
+      HK.kout(tl, "#s02-h", S.n - 0.45, "line");
+      HK.grow(tl, "#s02-ln", S.n - 0.4, { org: "50% 50%", d: 0.35 });
+      window.__timelines["s02"] = tl;
+    })();
+  </script>
+</template>

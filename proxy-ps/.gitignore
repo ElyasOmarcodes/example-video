@@ -1,1 +1,7 @@
 dl*/
+audio/*.wav
+film/assets/audio/mix.wav
+film/.hyperframes/
+film/renders/
+out/*.mp4
+out/work-*/

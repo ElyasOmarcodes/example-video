@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s22-in { --b: 121px; }
+    #s22-k { top: 700px; }
+    #s22-k b { color: #14161C; } #s22-k b.sm { color: rgba(20,22,28,.6); }
+    #s22-ar { position: absolute; left: 140px; top: 1180px; width: 800px; height: 160px; overflow: visible; }
+    #s22-hg { color: rgba(255,255,255,.12); }
+  </style>
+  <div id="root" data-composition-id="s22" data-width="1080" data-height="1920">
+    <div class="in bl" id="s22-in">
+      <div class="sbg am"></div>
+      <div class="huge" id="s22-hg" style="top:420px">راتلونکی</div>
+      <div class="kin" id="s22-k"><span class="l"><b class="md">د</b> <b class="md">پخوانیو اړیکو</b></span><span class="l"><b class="xl" data-ks="راتلونک|ی" data-n="5">راتلونکی</b></span></div>
+      <svg id="s22-ar" viewBox="0 0 800 160"><path id="s22-p" d="M780 80 H 60" stroke="#14161C" stroke-width="14" stroke-linecap="round"/><path id="s22-hd" d="M110 30 L 50 80 L 110 130" fill="none" stroke="#14161C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s22");
+      HK.reveal(tl, "#s22-in", "blinds", { t: 0, d: 0.75 });
+      HK.cue("whoosh", 0);
+      HK.drift(tl, "#s22-hg", 0, S.d, { x0: 60, x: -60, y: 0 });
+      HK.kin(tl, "#s22-k", 0, { fx: "rise", at: [S.w(548), S.w(549), S.w(551) - 0.1] });
+      // an arrow drawn toward what comes next
+      HK.draw(tl, "#s22-p", S.w(551), 0.6);
+      tl.fromTo("#s22-hd", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, S.w(551) + 0.45);
+      tl.to("#s22-ar", { x: -40, duration: S.d - S.w(551) - 0.6, ease: "sine.inOut" }, S.w(551) + 0.6);
+      window.__timelines["s22"] = tl;
+    })();
+  </script>
+</template>

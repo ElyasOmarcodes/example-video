@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s11-qt { left: 90px; top: 540px; width: 900px; height: 170px; }
+    #s11-qt .t { top: 30px; font-size: 46px; right: 200px; } #s11-qt .s { top: 96px; right: 200px; }
+    #s11-qi { position: absolute; right: 30px; top: 20px; width: 130px; height: 130px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 4px #EAA500; }
+    #s11-qi img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+    #s11-sc { position: absolute; left: 90px; top: 760px; width: 900px; height: 760px; }
+    #s11-beam { position: absolute; left: 60px; top: 140px; width: 780px; height: 16px; border-radius: 8px; background: #EAA500; transform-origin: 50% 50%; }
+    #s11-post { position: absolute; left: 442px; top: 140px; width: 16px; height: 520px; border-radius: 8px; background: #3A3F4D; }
+    #s11-base { position: absolute; left: 300px; top: 650px; width: 300px; height: 24px; border-radius: 12px; background: #3A3F4D; }
+    .s11-pan { position: absolute; top: 148px; width: 330px; height: 330px; }
+    .s11-pan .str { position: absolute; left: 164px; top: 0; width: 2px; height: 150px; background: #8D92A0; }
+    .s11-pan .bowl { position: absolute; left: 15px; top: 150px; width: 300px; height: 24px; border-radius: 0 0 150px 150px; background: #EAA500; }
+    .s11-pan .chip { position: absolute; bottom: 186px; left: 50%; font-size: 34px; height: 66px; transform: translateX(-50%); }
+    #s11-pa { left: 520px; } #s11-pb { left: 50px; }
+    #s11-tag { left: 300px; top: 1300px; }
+    #s11-h { top: 220px; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
+    <div class="in" id="s11-in">
+      <div class="sbg"></div>
+      <div class="huge" id="s11-hg" style="top:900px">سوداګري</div>
+      <div class="card" id="s11-qt"><div id="s11-qi"><img src="assets/img/qadri.jpg" alt="" /></div><div class="t">رحمت الله قادري وايي</div><div class="s">د مشرانو په اړه</div></div>
+      <div id="s11-sc">
+        <div id="s11-post"></div><div id="s11-base"></div>
+        <div id="s11-arm" style="position:absolute;inset:0">
+          <div id="s11-beam"></div>
+          <div class="s11-pan" id="s11-pa"><div class="str"></div><div class="bowl"></div><div class="chip" id="s11-c1" style="bottom:240px"><i></i>سیاسي اړیکې</div><div class="chip" id="s11-c2"><i></i>موقف</div></div>
+          <div class="s11-pan" id="s11-pb"><div class="str"></div><div class="bowl"></div><div class="chip am" id="s11-c3"><i></i>د خلکو مجبوریتونه</div></div>
+        </div>
+      </div>
+      <div class="stamp am" id="s11-tag">ګټه اخیستنه</div>
+      <div class="kin" id="s11-h"><span class="l"><b class="sm">د خلکو د</b></span><span class="l"><b class="ac">مجبوریتونو</b> <b>سوداګري</b></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s11");
+      HK.reveal(tl, "#s11-in", "flip", { t: 0, d: 0.8 });
+      HK.cue("whoosh", 0);
+      HK.drift(tl, "#s11-hg", 0, S.d, { x0: -50, x: 50, y: 0 });
+      HK.unfold(tl, "#s11-qt", S.w(262) - 0.2);
+      HK.kin(tl, "#s11-h", 0, { fx: "type", at: [S.w(285), S.w(288) - 0.05, S.w(290) - 0.05] });
+      // a balance builds: post, beam, pans
+      HK.growY(tl, "#s11-post", S.w(276) - 0.3, { d: 0.5 }); HK.grow(tl, "#s11-base", S.w(276) - 0.3, { org: "50% 50%", d: 0.5 });
+      HK.grow(tl, "#s11-beam", S.w(276), { org: "50% 50%" });
+      HK.dropIn(tl, "#s11-pa", S.w(277), { h: 300, r: 0 }); HK.dropIn(tl, "#s11-pb", S.w(277) + 0.15, { h: 300, r: 0 });
+      HK.pop(tl, "#s11-c1", S.w(280) - 0.1); HK.pop(tl, "#s11-c2", S.w(283) - 0.1);
+      HK.pop(tl, "#s11-c3", S.w(286) - 0.1);
+      // the people's need outweighs everything: the beam tips toward it
+      const tip = S.w(288);
+      tl.fromTo("#s11-beam", { rotation: 0 }, { rotation: -14, duration: 1.0, ease: "elastic.out(1, 0.5)" }, tip);
+      tl.fromTo("#s11-pa", { y: 0 }, { y: -95, duration: 1.0, ease: "elastic.out(1, 0.5)", immediateRender: false }, tip);
+      tl.fromTo("#s11-pb", { y: 0 }, { y: 95, duration: 1.0, ease: "elastic.out(1, 0.5)", immediateRender: false }, tip);
+      HK.cue("drop", tip);
+      HK.stamp(tl, "#s11-tag", S.w(292) - 0.05, { r: -4 });
+      // the headline leaves before the next scene uncovers itself, so no line is ever cut
+      HK.kout(tl, "#s11-h", S.n - 0.42, "up");
+      window.__timelines["s11"] = tl;
+    })();
+  </script>
+</template>

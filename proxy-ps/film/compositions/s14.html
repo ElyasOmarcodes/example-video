@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s14-nm { left: 90px; top: 540px; width: 900px; height: 150px; }
+    #s14-nm .t { top: 28px; font-size: 58px; }
+    #s14-fb { position: absolute; left: 50px; top: 40px; width: 70px; height: 70px; border-radius: 18px; background: #EAA500; color: #14161C; font: 950 56px/70px Arial, sans-serif; text-align: center; direction: ltr; }
+    .s14-c { width: 460px; height: 600px; top: 760px; }
+    .s14-c .t { top: 390px; font-size: 44px; text-align: center; } .s14-c .s { top: 470px; text-align: center; }
+    #s14-a { left: 570px; } #s14-b { left: 50px; }
+    #s14-sp { position: absolute; left: 440px; top: 940px; width: 200px; height: 200px; }
+    #s14-ch { left: 260px; top: 1400px; }
+    #s14-h { top: 220px; }
+    #s14-fl { position: absolute; inset: 0; background: radial-gradient(circle at 540px 1040px, rgba(255,236,190,.9), rgba(234,165,0,0) 40%); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s14" data-width="1080" data-height="1920">
+    <div class="in" id="s14-in">
+      <div class="sbg"></div>
+      <div class="huge" id="s14-hg" style="top:1080px">ټکر</div>
+      <div class="card" id="s14-nm"><div id="s14-fb">f</div><div class="t">صالح محمد ریګستاني</div></div>
+      <div class="card s14-c" id="s14-a"><div class="pic" style="bottom:240px"><img src="assets/img/qadri.jpg" alt="" style="object-position:50% 25%" /></div><div class="t">د قادري څرګندونې</div><div class="s">افغانستان ته نه دی تللی</div></div>
+      <div class="card s14-c" id="s14-b"><div class="pic" style="bottom:240px"><img id="s14-bi" src="assets/img/phonefeed.jpg" alt="" /></div><div class="t">د مقاومت جبهې روایت</div><div class="s">په افغانستان کې شتون</div></div>
+      <div id="s14-fl"></div>
+      <svg id="s14-sp" viewBox="-100 -100 200 200"><g id="s14-spg" stroke="#EAA500" stroke-width="8" stroke-linecap="round"><path d="M0-30V-90"/><path d="M0 30V90"/><path d="M-30 0H-90"/><path d="M30 0H90"/><path d="M22-22L64-64"/><path d="M-22 22L-64 64"/><path d="M22 22L64 64"/><path d="M-22-22L-64-64"/></g></svg>
+      <div class="chip" id="s14-ch"><i></i>فسبوکي فعالیتونه</div>
+      <div class="kin" id="s14-h"><span class="l"><b class="md">په</b> <b class="rd">ټکر</b> <b class="md">کې</b></span><span class="l"><b class="ac">روایتونه</b></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s14");
+      // the phone of the last scene opens into this one
+      HK.reveal(tl, "#s14-in", "grow", { t: 0, d: 0.85, box: [300, 620, 480, 860, 60] });
+      HK.drift(tl, "#s14-hg", 0, S.d, { x0: 40, x: -40, y: 0 });
+      HK.slide(tl, "#s14-nm", S.w(335) - 0.2, { x: -900 });
+      tl.fromTo("#s14-fb", { scale: 0, rotation: 180 }, { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2)" }, S.w(339) - 0.1);
+      HK.slide(tl, "#s14-ch", S.w(339), { x: 0, y: 200 });
+      HK.out(tl, "#s14-ch", S.w(346) - 0.3, { y: 60 });
+      // two accounts come from opposite sides and collide
+      tl.fromTo("#s14-a", { x: 700, rotationY: -40, opacity: 0 }, { x: 0, rotationY: -6, opacity: 1, duration: 0.8, ease: "expo.out" }, S.w(346) - 0.2);
+      HK.cue("whoosh", S.w(346) - 0.2);
+      tl.fromTo("#s14-b", { x: -700, rotationY: 40, opacity: 0 }, { x: 0, rotationY: 6, opacity: 1, duration: 0.8, ease: "expo.out" }, S.w(350) - 0.2);
+      HK.cue("whoosh", S.w(350) - 0.2);
+      HK.kin(tl, "#s14-h", 0, { fx: "slam", at: [S.w(352), S.w(353) - 0.05, S.w(354), S.w(350) - 0.1] });
+      const tC = S.w(353);
+      tl.to("#s14-a", { x: -40, duration: 0.18, ease: "power2.in", yoyo: true, repeat: 1 }, tC - 0.1);
+      tl.to("#s14-b", { x: 40, duration: 0.18, ease: "power2.in", yoyo: true, repeat: 1 }, tC - 0.1);
+      tl.fromTo("#s14-fl", { opacity: 0 }, { opacity: 1, duration: 0.1, yoyo: true, repeat: 1 }, tC + 0.06);
+      tl.fromTo("#s14-sp", { scale: 0.2, opacity: 0, rotation: 0 }, { scale: 1.2, opacity: 1, rotation: 20, duration: 0.35, ease: "power3.out" }, tC + 0.06);
+      tl.to("#s14-sp", { opacity: 0, scale: 1.6, duration: 0.4 }, tC + 0.45);
+      HK.shake(tl, "#s14-in", tC + 0.06, 0.35, 14);
+      HK.cue("impact", tC + 0.06);
+      HK.drift(tl, "#s14-a", S.w(355), S.d, { y: -14, r: 1.5 }); HK.drift(tl, "#s14-b", S.w(355), S.d, { y: 14, r: -1.5 });
+      HK.kb(tl, "#s14-bi", S.w(350), S.d - S.w(350), { s0: 1.04, s1: 1.16 });
+      // the headline leaves before the next scene uncovers itself, so no line is ever cut
+      HK.kout(tl, "#s14-h", S.n - 0.42, "up");
+      window.__timelines["s14"] = tl;
+    })();
+  </script>
+</template>

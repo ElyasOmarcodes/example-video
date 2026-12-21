@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s16-st { position: absolute; inset: 0; perspective: 1300px; }
+    #s16-strip { position: absolute; left: -400px; top: 720px; width: 2400px; height: 420px; display: flex; gap: 30px; transform: rotateY(-18deg) rotateX(8deg); }
+    .s16-fr { position: relative; flex: none; width: 360px; height: 420px; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 1.5px rgba(255,255,255,.1), 0 20px 40px rgba(0,0,0,.5); }
+    .s16-fr img { width: 100%; height: 100%; object-fit: cover; }
+    .s16-fr b { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; background: rgba(234,165,0,.92);
+      font: 950 84px/120px Quds; color: #14161C; text-align: center; }
+    #s16-hk { left: 330px; top: 1250px; }
+    #s16-h { top: 220px; }
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1080" data-height="1920">
+    <div class="in" id="s16-in">
+      <div class="sbg"></div>
+      <div class="glow" style="left:540px;top:930px"></div>
+      <div id="s16-st"><div id="s16-strip">
+        <div class="s16-fr"><img src="assets/img/chitral.jpg" alt="" /><b id="s16-q1">؟</b></div>
+        <div class="s16-fr"><img src="assets/img/phonefeed.jpg" alt="" /><b id="s16-q2">؟</b></div>
+        <div class="s16-fr"><img src="assets/img/valleys.jpg" alt="" /><b id="s16-q3">؟</b></div>
+        <div class="s16-fr"><img src="assets/img/youth.jpg" alt="" /><b id="s16-q4">؟</b></div>
+        <div class="s16-fr"><img src="assets/img/voicemsg.jpg" alt="" /><b id="s16-q5">؟</b></div>
+        <div class="s16-fr"><img src="assets/img/chitral.jpg" alt="" /><b id="s16-q6">؟</b></div>
+      </div></div>
+      <div class="chip am" id="s16-hk"><i></i>هندوکش‌غږ</div>
+      <div class="kin" id="s16-h"><span class="l"><b class="sm">تر دې وړاندې هم</b></span><span class="l"><b class="md">د</b> <b class="ac">ویډیوګانو</b> <b class="md">په اړه</b></span><span class="l"><b class="hl">پوښتنې</b></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s16");
+      HK.reveal(tl, "#s16-in", "circle", { t: 0, d: 0.8, x: 375, y: 1130 });
+      HK.cue("whoosh", 0);
+      // a film strip of the published videos rolls past in 3D
+      tl.fromTo("#s16-strip", { x: -500 }, { x: 260, duration: S.d, ease: "none" }, 0);
+      HK.slide(tl, "#s16-hk", S.w(389) - 0.1, { x: 0, y: 200 });
+      HK.kin(tl, "#s16-h", 0, { fx: "blur", at: [S.w(390), S.w(396), S.w(399), S.w(400), S.w(402)] });
+      ["#s16-q1", "#s16-q2", "#s16-q3", "#s16-q4", "#s16-q5", "#s16-q6"].forEach((x, k) => HK.pop(tl, x, S.w(402) + k * 0.1, { k: k ? "none" : "pop" }));
+      // the headline leaves before the next scene uncovers itself, so no line is ever cut
+      HK.kout(tl, "#s16-h", S.n - 0.42, "blur");
+      window.__timelines["s16"] = tl;
+    })();
+  </script>
+</template>

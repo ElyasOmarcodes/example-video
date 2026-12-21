@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s01-st { position: absolute; inset: 0; perspective: 1600px; }
+    .s01-c { width: 420px; height: 560px; top: 700px; }
+    #s01-c1 { left: 600px; z-index: 1; } #s01-c2 { z-index: 3; } #s01-c3 { z-index: 2; } #s01-c2 { left: 330px; top: 660px; } #s01-c3 { left: 60px; }
+    .s01-c .lab { right: 0; left: 0; bottom: 26px; text-align: center; font-size: 46px; font-weight: 900; z-index: 2; }
+    #s01-h1 { top: 200px; }
+    #s01-h2 { top: 1280px; } #s01-h2 .l + .l { margin-top: 26px; } #s01-h2 b.xl { font-size: 118px; }
+    #s01-q { left: 380px; top: 640px; width: 320px; height: 320px; }
+    #s01-r1 { left: 290px; top: 660px; width: 500px; height: 500px; }
+    #s01-r2 { left: 200px; top: 570px; width: 680px; height: 680px; }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1080" data-height="1920">
+    <div class="in" id="s01-in">
+      <div class="sbg"></div>
+      <div class="glow" style="left:540px;top:980px"></div>
+      <div class="huge" id="s01-hg" style="top:820px">معاملې</div>
+      <div class="ring d" id="s01-r2"></div><div class="ring" id="s01-r1"></div>
+      <div id="s01-st">
+        <div class="card s01-c" id="s01-c1"><div class="pic"><video id="s01-mv1" class="clip" data-start="0" data-duration="10.6" src="assets/video/visas.mp4" muted playsinline></video></div><div class="shade"></div><div class="lab">ویزې</div></div>
+        <div class="card s01-c" id="s01-c2"><div class="pic"><video id="s01-mv2" class="clip" data-start="0" data-duration="10.6" src="assets/video/envelope.mp4" muted playsinline></video></div><div class="shade"></div><div class="lab">پیسې</div></div>
+        <div class="card s01-c" id="s01-c3"><div class="pic"><video id="s01-mv3" class="clip" data-start="0" data-duration="10.6" src="assets/video/board.mp4" muted playsinline></video></div><div class="shade"></div><div class="lab">سیاسي معاملې</div></div>
+      </div>
+      <div class="kin" id="s01-h1"><span class="l"><b class="ac">ویزې،</b> <b class="ac">پیسې</b></span><span class="l"><b class="sm">او</b> <b class="md">سیاسي معاملې</b></span></div>
+      <div class="kin" id="s01-h2"><span class="l"><b class="sm">د پاکستان مېشتو نیابتي ډلو ترمنځ</b></span><span class="l"><b class="xl">څه روان دي</b><b class="xl ac">؟</b></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s01");
+      HK.cam(tl, "#s01-st", 0, S.d, { s0: 1, s1: 1.07, ry0: -4, ry1: 4 });
+      HK.drift(tl, "#s01-hg", 0, S.d, { x0: 60, x: -60, y: 0 });
+      HK.spin(tl, "#s01-r2", 0, S.d, -60); HK.spin(tl, "#s01-r1", 0, S.d, 40);
+      gsap.set(["#s01-r1", "#s01-r2"], { opacity: 0.0 });
+      // three cards fly out of depth, one per spoken word
+      HK.depth(tl, "#s01-c1", 0.0, { ry: -40, ry1: -14 });
+      HK.depth(tl, "#s01-c2", S.w(1) - 0.2, { ry: 30, ry1: 0 });
+      HK.depth(tl, "#s01-c3", S.w(3) - 0.2, { ry: 40, ry1: 14 });
+      HK.kin(tl, "#s01-h1", 0, { fx: "slam", at: [0.05, S.w(1) - 0.05, S.w(2) - 0.05, S.w(3) - 0.05] });
+      // «… ترمنځ»: the three cards fold into one stack, the question orbits in
+      const tF = S.w(5) - 0.1;
+      tl.to("#s01-c1", { x: -270, y: -40, rotationY: 0, rotation: 6, scale: 0.92, duration: 0.8, ease: "power3.inOut" }, tF);
+      tl.to("#s01-c3", { x: 270, y: -20, rotationY: 0, rotation: -6, scale: 0.92, duration: 0.8, ease: "power3.inOut" }, tF);
+      tl.to("#s01-c2", { y: 40, scale: 1.04, duration: 0.8, ease: "power3.inOut" }, tF);
+      HK.cue("whoosh", tF);
+      tl.to(["#s01-c1 .lab", "#s01-c3 .lab"], { opacity: 0, duration: 0.3 }, tF);
+      HK.kout(tl, "#s01-h1", S.w(5) - 0.3, "up");
+      tl.to(["#s01-r1", "#s01-r2"], { opacity: 1, duration: 0.6 }, S.w(9));
+      HK.orbit(tl, "#s01-r2", S.w(9));
+      HK.kin(tl, "#s01-h2", 0, { fx: "rise", at: [S.w(5), S.w(11), S.w(13)] });
+      HK.pulse(tl, "#s01-c2", S.w(12), 2, { s: 1.04, gap: 0.45 });
+      // the headline leaves before the next scene uncovers itself, so no line is ever cut
+      HK.kout(tl, "#s01-h2", S.n - 0.42, "up");
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>

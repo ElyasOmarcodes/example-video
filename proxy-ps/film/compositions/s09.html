@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .s09-m { position: absolute; left: 0; width: 1080px; height: 420px; overflow: hidden; isolation: isolate; mix-blend-mode: screen; }
+    .s09-m video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .s09-m .k { position: absolute; inset: 0; background: #000000; mix-blend-mode: multiply; display: flex; align-items: center; justify-content: center;
+      font: 950 330px/1 Quds; color: #FFFFFF; }
+    #s09-m1 { top: 560px; } #s09-m2 { top: 1000px; }
+    #s09-o { position: absolute; left: 0; right: 0; top: 920px; text-align: center; font: 900 64px/1.3 Quds; color: #EAA500; }
+    #s09-k { top: 330px; }
+    #s09-fl { position: absolute; inset: 0; background: #FFF4D6; opacity: 0; z-index: 60; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
+    <div class="in" id="s09-in">
+      <div class="sbg dk"></div>
+      <div class="s09-m" id="s09-m1"><video id="s09-mv1" class="clip" data-start="0" data-duration="4.6" src="assets/video/weapons.mp4" muted playsinline></video><div class="k">وسلې</div></div>
+      <div class="s09-m" id="s09-m2"><video id="s09-mv2" class="clip" data-start="0" data-duration="4.6" src="assets/video/visas.mp4" muted playsinline></video><div class="k">ویزې</div></div>
+      <div id="s09-o">او</div>
+      <div class="kin" id="s09-k"><span class="l"><b class="md">د</b> <b class="md ac" data-ks="سوداګر|ي" data-n="6">سوداګري</b></span></div>
+    </div>
+    <div id="s09-fl"></div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s09");
+      HK.reveal(tl, "#s09-in", "flash", { t: 0.2, fl: "#s09-fl" });
+      HK.cue("flash", 0.05);
+      // the two words are windows: the footage plays only inside their letters
+      tl.fromTo("#s09-m1 .k", { scale: 1.6, letterSpacing: "40px" }, { scale: 1, letterSpacing: "0px", duration: 0.9, ease: "expo.out" }, S.w(221) - 0.25);
+      tl.fromTo("#s09-m1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, S.w(221) - 0.25);
+      tl.fromTo("#s09-m2 .k", { scale: 1.6, letterSpacing: "40px" }, { scale: 1, letterSpacing: "0px", duration: 0.9, ease: "expo.out" }, S.w(223) - 0.25);
+      tl.fromTo("#s09-m2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, S.w(223) - 0.25);
+      HK.cue("whoosh", S.w(221) - 0.25); HK.cue("whoosh", S.w(223) - 0.25);
+      HK.pop(tl, "#s09-o", S.w(222) - 0.05);
+      HK.drift(tl, "#s09-m1", S.w(221) + 0.7, S.d, { x0: 0, x: 30, y: 0 }); HK.drift(tl, "#s09-m2", S.w(223) + 0.7, S.d, { x0: 0, x: -30, y: 0 });
+      HK.kin(tl, "#s09-k", 0, { fx: "grow", at: [S.w(224) - 0.2, S.w(224) - 0.1] });
+      // exit: everything rushes toward the camera
+      tl.to("#s09-in", { scale: 1.6, opacity: 0, filter: "blur(14px)", duration: 0.5, ease: "power3.in" }, S.n - 0.4);
+      window.__timelines["s09"] = tl;
+    })();
+  </script>
+</template>

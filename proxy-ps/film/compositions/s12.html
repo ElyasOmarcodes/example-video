@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s12-in { --b: 121px; }
+    #s12-v { left: 90px; top: 560px; width: 900px; height: 520px; }
+    .s12-pp { position: absolute; left: 430px; top: 1130px; width: 220px; height: 300px; border-radius: 22px; background: linear-gradient(160deg, #2C3140, #1E222C); box-shadow: 0 0 0 2px rgba(234,165,0,.6), 0 20px 40px rgba(0,0,0,.5); transform-origin: 50% 120%; }
+    .s12-pp::before { content: ""; position: absolute; left: 60px; top: 70px; width: 100px; height: 100px; border-radius: 50%; border: 5px solid #EAA500; }
+    .s12-pp::after { content: "ویزه"; position: absolute; left: 0; right: 0; top: 200px; text-align: center; font: 900 40px/1.2 Quds; color: #EAA500; }
+    #s12-dk { position: absolute; left: 0; top: 0; width: 540px; height: 1920px; background: linear-gradient(90deg, #050608 0%, #0A0B0E 80%, rgba(10,11,14,0) 100%); transform-origin: 0% 50%; }
+    #s12-bm { position: absolute; left: 40px; top: 600px; width: 480px; text-align: center; font: 950 92px/1.2 Quds; color: #F5F1E8; }
+    #s12-sp { left: 560px; top: 900px; }
+    #s12-h1, #s12-h2 { top: 220px; }
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
+    <div class="in bl" id="s12-in">
+      <div class="sbg"></div>
+      <div class="card" id="s12-v"><div class="pic"><video id="s12-vv" class="clip" data-start="0" data-duration="13.4" src="assets/video/visas.mp4" muted playsinline></video></div><div class="vig"></div></div>
+      <div id="s12-dk"></div>
+      <div class="s12-pp" id="s12-p1"></div><div class="s12-pp" id="s12-p2"></div><div class="s12-pp" id="s12-p3"></div>
+      <div class="s12-pp" id="s12-p4"></div><div class="s12-pp" id="s12-p5"></div><div class="s12-pp" id="s12-p6"></div><div class="s12-pp" id="s12-p7"></div>
+      <div class="stamp" id="s12-sp">پلورل شوې</div>
+      <div class="kin" id="s12-h1"><span class="l"><b class="sm">د پوځي رژیم له خوا</b></span><span class="l"><b class="ac">سلګونه</b> <b>ویزې</b></span></div>
+      <div class="kin" id="s12-h2"><span class="l"><b class="sm">د ویزو یوه برخه</b></span><span class="l"><b class="md">په</b> <b class="rd">تور بازار</b> <b class="md">کې</b></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s12");
+      HK.reveal(tl, "#s12-in", "blinds", { t: 0, d: 0.8 });
+      HK.cue("whoosh", 0);
+      HK.depth(tl, "#s12-v", 0.2, { ry: 20 });
+      HK.kb(tl, "#s12-vv", 0, S.d, { s0: 1.04, s1: 1.2 });
+      HK.kin(tl, "#s12-h1", 0, { fx: "rise", at: [S.w(298), S.w(308) - 0.1, S.w(309) - 0.1] });
+      // «سلګونه ویزې»: a whole hand of visas fans out
+      const P = ["#s12-p1", "#s12-p2", "#s12-p3", "#s12-p4", "#s12-p5", "#s12-p6", "#s12-p7"];
+      P.forEach((p, k) => tl.fromTo(p, { opacity: 0, y: 300, rotation: 0 }, { opacity: 1, y: 0, rotation: (k - 3) * 12, x: (k - 3) * 70, duration: 0.7, ease: "back.out(1.4)" }, S.w(308) + k * 0.06));
+      HK.cue("page", S.w(308));
+      // «خو …»: darkness takes the left half: the black market
+      const tD = S.w(313) - 0.2;
+      HK.kout(tl, "#s12-h1", tD, "up");
+      HK.grow(tl, "#s12-dk", tD, { org: "0% 50%", d: 0.7, k: "whoosh" });
+      HK.kin(tl, "#s12-h2", 0, { fx: "mask", at: [S.w(315), S.w(318), S.w(319), S.w(321)] });
+      // part of the visas slide into the dark
+      ["#s12-p1", "#s12-p2", "#s12-p3"].forEach((p, k) => tl.to(p, { x: -260 - k * 80, y: 40 + k * 30, scale: 0.8, rotation: -30 + k * 10, duration: 0.8, ease: "power3.inOut" }, S.w(316) + k * 0.1));
+      HK.stamp(tl, "#s12-sp", S.w(322) - 0.05, { r: -8, red: true });
+      // the headline leaves before the next scene uncovers itself, so no line is ever cut
+      HK.kout(tl, "#s12-h2", S.n - 0.42, "blur");
+      window.__timelines["s12"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s23-v { left: 0; top: 0; width: 1080px; height: 1920px; border-radius: 0; box-shadow: none; opacity: .3; }
+    #s23-mk { left: 90px; top: 540px; width: 900px; height: 150px; }
+    #s23-mk .t { top: 32px; font-size: 48px; text-align: center; }
+    .s23-c { width: 860px; height: 180px; left: 110px; display: flex; align-items: center; padding: 0 40px; gap: 30px; font: 900 56px/1.2 Quds; }
+    .s23-c i { flex: none; width: 92px; height: 92px; border-radius: 26px; background: rgba(234,165,0,.15); box-shadow: inset 0 0 0 3px #EAA500; }
+    #s23-c1 { top: 760px; } #s23-c2 { top: 980px; } #s23-c3 { top: 1200px; }
+    #s23-cr { position: absolute; left: 0; top: 700px; width: 1080px; height: 760px; overflow: visible; }
+    #s23-h { top: 210px; }
+  </style>
+  <div id="root" data-composition-id="s23" data-width="1080" data-height="1920">
+    <div class="in" id="s23-in">
+      <div class="sbg"></div>
+      <div class="card" id="s23-v"><div class="pic"><img id="s23-vi" src="assets/img/argue.jpg" alt="" /></div></div>
+      <div class="vig"></div>
+      <div class="card" id="s23-mk"><div class="t">د غړو او مشرانو وروستۍ څرګندونې</div></div>
+      <div class="card s23-c" id="s23-c1"><i></i>خپلمنځي اختلافات</div>
+      <div class="card s23-c" id="s23-c2"><i></i>د پیسو پر سر ناندرۍ</div>
+      <div class="card s23-c" id="s23-c3"><i></i>د سیاسي اړیکو خرابېدل</div>
+      <svg id="s23-cr" viewBox="0 0 1080 760"><path id="s23-k1" d="M700 0 L 640 120 L 700 190 L 600 330 L 660 420 L 560 560 L 620 650 L 540 760" fill="none" stroke="#E5484D" stroke-width="6" stroke-linejoin="round"/></svg>
+      <div class="kin" id="s23-h"><span class="l"><b>څه</b> <b class="hl">رابرسېره</b> <b>شول؟</b></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s23");
+      HK.reveal(tl, "#s23-in", "glitch", { t: 0 });
+      HK.cue("glitch", 0);
+      HK.kb(tl, "#s23-vi", 0, S.d, { s0: 1.1, s1: 1.25 });
+      HK.kin(tl, "#s23-h", 0, { fx: "slam", at: [0.5, 0.65, 0.8] });
+      HK.type(tl, "#s23-mk .t", S.w(553) - 0.1, { d: 1.6 });
+      HK.fadeIn(tl, "#s23-mk", S.w(553) - 0.3);
+      // the three things come out one by one, each a different way
+      HK.flipIn(tl, "#s23-c1", S.w(565) - 0.2, { ry: 0, rx: -90 });
+      HK.slide(tl, "#s23-c2", S.w(568) - 0.2, { x: -1000 });
+      HK.dropIn(tl, "#s23-c3", S.w(575) - 0.2, { h: 800, r: 4, r1: 0 });
+      ["#s23-c1", "#s23-c2", "#s23-c3"].forEach((c, k) => tl.to(c + " i", { background: "rgba(234,165,0,.9)", duration: 0.3 }, S.w([566, 572, 578][k])));
+      // «رابرسېره کوي»: a crack runs through them
+      HK.draw(tl, "#s23-k1", S.w(580) - 0.1, 0.5);
+      tl.to("#s23-c1", { x: 14, rotation: 1.2, duration: 0.4, ease: "power3.out" }, S.w(580) + 0.3);
+      tl.to("#s23-c3", { x: -14, rotation: -1.2, duration: 0.4, ease: "power3.out" }, S.w(580) + 0.3);
+      HK.shake(tl, "#s23-in", S.w(580) + 0.3, 0.3, 10);
+      // the headline leaves before the next scene uncovers itself, so no line is ever cut
+      HK.kout(tl, "#s23-h", S.n - 0.42, "scatter");
+      window.__timelines["s23"] = tl;
+    })();
+  </script>
+</template>

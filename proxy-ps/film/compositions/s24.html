@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s24-ring { position: absolute; left: 190px; top: 640px; width: 700px; height: 700px; }
+    .s24-p { position: absolute; width: 190px; height: 190px; border-radius: 50%; background: radial-gradient(circle at 50% 36%, #4A5060 0 24%, transparent 25%), radial-gradient(ellipse 44% 32% at 50% 100%, #4A5060 0 98%, transparent 100%), #232733; box-shadow: 0 0 0 4px #EAA500, 0 20px 40px rgba(0,0,0,.5); }
+    #s24-p1 { left: 445px; top: 640px; } #s24-p2 { left: 700px; top: 1080px; } #s24-p3 { left: 190px; top: 1080px; }
+    #s24-sv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #s24-isi { left: 90px; top: 560px; width: 900px; height: 420px; }
+    #s24-cp { position: absolute; left: 340px; top: 1010px; width: 400px; height: 400px; }
+    #s24-sup { left: 170px; top: 1430px; width: 740px; height: 22px; border-radius: 11px; background: linear-gradient(270deg, #EAA500, #F07800); transform-origin: 50% 50%; }
+    #s24-h1, #s24-h2 { top: 210px; } #s24-h1 .l + .l { margin-top: 22px; }
+  </style>
+  <div id="root" data-composition-id="s24" data-width="1080" data-height="1920">
+    <div class="in" id="s24-in">
+      <div class="sbg"></div>
+      <div class="huge" id="s24-hg" style="top:1000px">ملامتي</div>
+      <svg id="s24-ring" viewBox="-350 -350 700 700"><circle id="s24-rc" r="300" fill="none" stroke="rgba(234,165,0,.45)" stroke-width="4" stroke-dasharray="14 14"/></svg>
+      <svg id="s24-sv" viewBox="0 0 1080 1920">
+        <g stroke="#E5484D" stroke-width="8" stroke-linecap="round" fill="none">
+          <path id="s24-a1" d="M500 850 L 330 1060"/><path id="s24-a2" d="M680 1175 H 400"/><path id="s24-a3" d="M370 1060 L 560 850"/>
+        </g>
+      </svg>
+      <div class="s24-p" id="s24-p1"></div><div class="s24-p" id="s24-p2"></div><div class="s24-p" id="s24-p3"></div>
+      <div class="card" id="s24-isi"><div class="pic"><img id="s24-ii" src="assets/img/islamabad.jpg" alt="" /></div><div class="shade"></div>
+        <div class="lab" style="right:34px;bottom:24px">پاکستاني استخباراتي کړۍ</div></div>
+      <svg id="s24-cp" viewBox="-200 -200 400 400"><circle r="180" fill="#181B23" stroke="#EAA500" stroke-width="6"/><circle r="150" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3" stroke-dasharray="4 18"/>
+        <g id="s24-nd"><path d="M0 -140 L 22 0 L 0 18 L -22 0 Z" fill="#EAA500"/><path d="M0 140 L 22 0 L 0 -18 L -22 0 Z" fill="#8D92A0"/></g><circle r="12" fill="#F5F1E8"/></svg>
+      <div class="card" id="s24-sup"></div>
+      <div class="kin" id="s24-h1"><span class="l"><b class="sm">مشران یو پر بل</b></span><span class="l"><b class="md">د</b> <b class="rd">ملامتۍ</b> <b class="md">ګوته</b></span></div>
+      <div class="kin" id="s24-h2"><span class="l"><b class="md">اړیکې به</b> <b class="ac">کوم لوري</b> <b class="md">ته ځي؟</b></span><span class="l"><b class="sm">او ملاتړ به تر کومه دوام کوي؟</b></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s24");
+      HK.reveal(tl, "#s24-in", "circle", { t: 0, d: 0.8, x: 540, y: 1000 });
+      HK.cue("whoosh", 0);
+      HK.drift(tl, "#s24-hg", 0, S.d, { x0: 40, x: -40, y: 0 });
+      HK.orbit(tl, "#s24-ring", 0.3); HK.spin(tl, "#s24-rc", 0.3, 8, 90);
+      ["#s24-p1", "#s24-p2", "#s24-p3"].forEach((p, k) => HK.pop(tl, p, S.w(587) - 0.2 + k * 0.15, { k: k ? "none" : "pop" }));
+      HK.kin(tl, "#s24-h1", 0, { fx: "drop", at: [S.w(587), S.w(591), S.w(592), S.w(593)] });
+      // each points at the next: a circle of blame
+      ["#s24-a1", "#s24-a2", "#s24-a3"].forEach((a, k) => HK.draw(tl, a, S.w(593) + k * 0.25, 0.35, { silent: k > 0 }));
+      ["#s24-p1", "#s24-p2", "#s24-p3"].forEach((p, k) => HK.pulse(tl, p, S.w(593) + 0.25 * k + 0.3, 1, { s: 1.12 }));
+      // the circle clears; the agencies, then a compass that cannot settle
+      const tX = S.w(601) - 0.6;
+      tl.to(["#s24-p1", "#s24-p2", "#s24-p3", "#s24-sv", "#s24-ring"], { opacity: 0, scale: 0.6, filter: "blur(10px)", duration: 0.5, ease: "power3.in" }, tX);
+      HK.kout(tl, "#s24-h1", tX, "up");
+      HK.unfold(tl, "#s24-isi", S.w(602) - 0.2);
+      HK.kb(tl, "#s24-ii", S.w(602), S.d - S.w(602), { s0: 1.05, s1: 1.18 });
+      HK.kin(tl, "#s24-h2", 0, { fx: "rise", at: [S.w(606), S.w(609), S.w(612), S.w(614)] });
+      HK.pop(tl, "#s24-cp", S.w(608) - 0.3);
+      const sw = [[0, 70], [70, -55], [-55, 40], [40, -25], [-25, 15]];
+      sw.forEach(([a, b], k) => tl.fromTo("#s24-nd", { rotation: a, svgOrigin: "0 0" }, { rotation: b, svgOrigin: "0 0", duration: 0.55, ease: "sine.inOut", immediateRender: k === 0 }, S.w(609) + k * 0.55));
+      // «ملاتړ … دوام»: the support beam wobbles
+      HK.grow(tl, "#s24-sup", S.w(619) - 0.3, { org: "50% 50%" });
+      [4, -3, 2, -1, 0].forEach((r, k) => tl.to("#s24-sup", { rotation: r, duration: 0.3, ease: "sine.inOut" }, S.w(620) + k * 0.3));
+      window.__timelines["s24"] = tl;
+    })();
+  </script>
+</template>

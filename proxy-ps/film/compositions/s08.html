@@ -1,0 +1,66 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s08-st { position: absolute; inset: 0; perspective: 1400px; }
+    #s08-isi { left: 120px; top: 560px; width: 840px; height: 470px; }
+    .s08-n { width: 300px; height: 150px; top: 1090px; display: flex; align-items: center; justify-content: center; text-align: center; font: 900 44px/1.25 Quds; padding: 0 16px; }
+    #s08-n1 { left: 720px; } #s08-n2 { left: 390px; } #s08-n3 { left: 60px; }
+    #s08-tr { left: 120px; top: 1300px; width: 840px; height: 150px; }
+    #s08-tr .t { top: 18px; font-size: 40px; }
+    #s08-tb { position: absolute; right: 34px; left: 34px; top: 92px; height: 26px; border-radius: 13px; background: rgba(255,255,255,.08); overflow: hidden; }
+    #s08-tf { position: absolute; inset: 0; border-radius: 13px; background: linear-gradient(270deg, #EAA500, #F07800); transform-origin: 100% 50%; }
+    #s08-ib { left: 60px; top: 560px; width: 960px; height: 900px; }
+    #s08-sp { left: 180px; top: 1080px; }
+    #s08-h1, #s08-h2 { top: 220px; }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1080" data-height="1920">
+    <div class="in" id="s08-in">
+      <div class="sbg"></div>
+      <div id="s08-st">
+        <div class="card" id="s08-isi"><div class="pic"><img id="s08-ii" src="assets/img/isi.jpg" alt="" /></div><div class="shade"></div>
+          <div class="lab" style="right:34px;bottom:26px">د پاکستان استخباراتي کړۍ</div></div>
+        <div class="card s08-n" id="s08-n1">سمیع سادات</div>
+        <div class="card s08-n" id="s08-n2">یاسین ضیاء</div>
+        <div class="card s08-n" id="s08-n3">احمد مسعود</div>
+        <div class="card" id="s08-tr"><div class="t">پخوانی باور</div><div id="s08-tb"><div id="s08-tf"></div></div></div>
+        <div class="card" id="s08-ib"><div class="pic"><video id="s08-iv" class="clip" data-start="0" data-duration="20.2" src="assets/video/islamabad.mp4" muted playsinline></video></div><div class="shade"></div></div>
+      </div>
+      <div class="stamp" id="s08-sp">د فعالیتونو پای؟</div>
+      <div class="kin" id="s08-h1"><span class="l"><b class="sm">استخباراتي کړیو</b></span><span class="l"><b>له لاسه</b> <b class="ac">باور</b></span></div>
+      <div class="kin" id="s08-h2"><span class="l"><b class="sm">په</b> <b class="ac">اسلام‌آباد</b> <b class="sm">کې</b></span><span class="l"><b class="md">د فعالیتونو پای ته رسېدو خبره</b></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s08");
+      // the scene opens from Qadri's face, where the last one ended
+      HK.reveal(tl, "#s08-in", "circle", { t: 0, d: 0.85, x: 540, y: 980 });
+      HK.cam(tl, "#s08-st", 0, S.d, { s0: 1.0, s1: 1.04 });
+      HK.depth(tl, "#s08-isi", 0.35, { ry: 25, ry1: -6 });
+      HK.kb(tl, "#s08-ii", 0.35, 10, { s0: 1.05, s1: 1.18 });
+      HK.kin(tl, "#s08-h1", 0, { fx: "grow", at: [S.w(186), S.w(199) - 0.1, S.w(199)] });
+      // the three names swing in on a carousel …
+      [["#s08-n1", 189, -70], ["#s08-n2", 191, 0], ["#s08-n3", 194, 70]].forEach(([n, w, r], k) => {
+        HK.flipIn(tl, n, S.w(w) - 0.2, { ry: -120, ry1: r / 10 });
+        HK.drift(tl, n, S.w(w) + 0.6, S.w(205), { y: k === 1 ? 12 : -12 });
+      });
+      // … the old trust is full, then drains away
+      HK.unfold(tl, "#s08-tr", S.w(198) - 0.3);
+      HK.grow(tl, "#s08-tf", S.w(198), { d: 0.5, k: "draw" });
+      tl.to("#s08-tf", { scaleX: 0.08, background: "linear-gradient(270deg,#E5484D,#B5302E)", duration: 1.0, ease: "power2.in" }, S.w(200));
+      HK.cue("sweep", S.w(200));
+      tl.to(["#s08-n1", "#s08-n2", "#s08-n3"], { rotationX: 30, y: 30, opacity: 0.4, duration: 0.8, ease: "power2.inOut", stagger: 0.08 }, S.w(201));
+      // «اسلام‌آباد»: the city slides over everything
+      const tI = S.w(205) - 0.5;
+      HK.kout(tl, "#s08-h1", tI - 0.1, "blur");
+      tl.to(["#s08-isi", "#s08-n1", "#s08-n2", "#s08-n3", "#s08-tr"], { z: -500, opacity: 0, filter: "blur(10px)", duration: 0.6, ease: "power3.in" }, tI);
+      HK.slide(tl, "#s08-ib", tI, { x: -1100 });
+      HK.kb(tl, "#s08-iv", tI, S.d - tI, { s0: 1.0, s1: 1.15 });
+      HK.kin(tl, "#s08-h2", 0, { fx: "rise", at: [S.w(204), S.w(205), S.w(206), S.w(210)] });
+      HK.stamp(tl, "#s08-sp", S.w(215) - 0.05, { r: -5, red: true });
+      // the headline leaves before the next scene uncovers itself, so no line is ever cut
+      HK.kout(tl, "#s08-h2", S.n - 0.42, "up");
+      window.__timelines["s08"] = tl;
+    })();
+  </script>
+</template>

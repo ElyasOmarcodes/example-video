@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s25-dp { top: 820px; font-size: 270px; }
+    #s25-yo { left: 40px; top: 900px; width: 1000px; height: 811px; }
+    .s25-s { position: absolute; height: 96px; padding: 0 36px; border-radius: 14px; display: flex; align-items: center; font: 950 52px/1 Quds; color: #14161C; background: #F5F1E8; box-shadow: 0 16px 30px rgba(0,0,0,.45); }
+    #s25-s1 { left: 660px; top: 500px; } #s25-s2 { left: 390px; top: 580px; } #s25-s3 { left: 100px; top: 500px; }
+    #s25-qc { left: 90px; top: 560px; width: 900px; height: 420px; }
+    #s25-qc .t { top: 60px; font-size: 58px; line-height: 1.45; } #s25-qc .s { top: 300px; }
+    #s25-c1 { right: 90px; top: 1040px; } #s25-c2 { left: 90px; top: 1040px; }
+    #s25-h1, #s25-h2, #s25-h3 { top: 210px; }
+    #s25-fl { position: absolute; inset: 0; background: #FFF4D6; opacity: 0; z-index: 60; }
+  </style>
+  <div id="root" data-composition-id="s25" data-width="1080" data-height="1920">
+    <div class="in" id="s25-in">
+      <div class="sbg dk"></div>
+      <div class="glow" style="left:540px;top:1200px"></div>
+      <div class="dpt" id="s25-dp">ځوانان</div>
+      <div class="cut" id="s25-yo"><img src="assets/img/youth_cut.png" alt="" /></div>
+      <div class="s25-s" id="s25-s1">مقاومت</div><div class="s25-s" id="s25-s2">آزادي</div><div class="s25-s" id="s25-s3">مبارزه</div>
+      <div class="card" id="s25-qc"><div class="t">مشران یې د دوی د راتلونکي په اړه څه پرېکړې کوي؟</div><div class="s">د ځوانانو حق دی چې پوه شي</div></div>
+      <div class="chip am" id="s25-c1"><i></i>پیسې</div><div class="chip am" id="s25-c2"><i></i>امکانات</div>
+      <div class="kin" id="s25-h1"><span class="l"><b class="sm">د مقاومت، آزادۍ او مبارزې</b></span><span class="l"><b class="md">تر</b> <b class="ac">شعارونو</b> <b class="md">لاندې</b></span></div>
+      <div class="kin" id="s25-h2"><span class="l"><b class="md">د پوهېدو</b> <b class="hl">حق</b></span></div>
+      <div class="kin" id="s25-h3"><span class="l"><b class="sm">د دوی په نوم</b></span><span class="l"><b class="md">څنګه</b> <b class="ac">ګټه</b> <b class="md">اخیستل کېږي؟</b></span></div>
+    </div>
+    <div id="s25-fl"></div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s25");
+      HK.reveal(tl, "#s25-in", "flash", { t: 0.2, fl: "#s25-fl" });
+      HK.cue("flash", 0.05);
+      // the word stands behind the young men
+      tl.fromTo("#s25-dp", { opacity: 0, scale: 1.4 }, { opacity: 0.95, scale: 1, duration: 1.0, ease: "expo.out" }, S.w(623) - 0.2);
+      HK.drift(tl, "#s25-dp", S.w(623) + 0.8, S.d, { x0: -30, x: 30, y: 0 });
+      tl.fromTo("#s25-yo", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 1.0, ease: "expo.out" }, 0.5);
+      tl.fromTo("#s25-yo", { scale: 1 }, { scale: 1.05, duration: S.d - 1.5, ease: "none", transformOrigin: "50% 100%" }, 1.5);
+      HK.kin(tl, "#s25-h1", 0, { fx: "rise", at: [S.w(625), S.w(630), S.w(631), S.w(632)] });
+      // the slogans are hung up like banners …
+      HK.dropIn(tl, "#s25-s1", S.w(626) - 0.2, { h: 400, r: -8, r1: -3 });
+      HK.dropIn(tl, "#s25-s2", S.w(627) - 0.2, { h: 400, r: 8, r1: 2 });
+      HK.dropIn(tl, "#s25-s3", S.w(629) - 0.2, { h: 400, r: -6, r1: -2 });
+      // … and fall away when the question comes
+      HK.kout(tl, "#s25-h1", S.w(639) - 0.3, "up");
+      HK.kin(tl, "#s25-h2", 0, { fx: "slam", at: [S.w(641), S.w(639)] });
+      HK.shatter(tl, "#s25-s1, #s25-s2, #s25-s3", S.w(644) - 0.4, { seed: 25 });
+      tl.to("#s25-dp", { opacity: 0, scale: 0.9, filter: "blur(8px)", duration: 0.4 }, S.w(644) - 0.5);
+      HK.unfold(tl, "#s25-qc", S.w(644) - 0.2);
+      HK.type(tl, "#s25-qc .t", S.w(644), { d: 2.2 });
+      HK.fadeIn(tl, "#s25-qc .s", S.w(654));
+      // money and means: what is taken in their name
+      HK.kout(tl, "#s25-h2", S.w(657) - 0.3, "zoom");
+      HK.kin(tl, "#s25-h3", 0, { fx: "mask", at: [S.w(657), S.w(667), S.w(668), S.w(669)] });
+      HK.pop(tl, "#s25-c1", S.w(663) - 0.1); HK.pop(tl, "#s25-c2", S.w(665) - 0.1);
+      tl.to("#s25-qc", { y: -30, scale: 0.94, opacity: 0.5, duration: 0.6, ease: "power2.inOut" }, S.w(663));
+      HK.pulse(tl, "#s25-c1", S.w(668), 2, { s: 1.1, gap: 0.5 }); HK.pulse(tl, "#s25-c2", S.w(668) + 0.25, 2, { s: 1.1, gap: 0.5 });
+      window.__timelines["s25"] = tl;
+    })();
+  </script>
+</template>

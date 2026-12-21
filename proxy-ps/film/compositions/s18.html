@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s18-dp { top: 780px; font-size: 230px; }
+    #s18-man { left: 140px; top: 700px; width: 800px; height: 860px; }
+    #s18-c1 { right: 60px; top: 560px; } #s18-c2 { left: 60px; top: 1380px; }
+    #s18-wv { position: absolute; left: 640px; top: 1290px; width: 380px; height: 110px; display: flex; align-items: center; justify-content: space-between; }
+    #s18-wv i { width: 10px; height: 100%; border-radius: 5px; background: #EAA500; }
+    #s18-blk { left: 190px; top: 760px; width: 700px; height: 480px; display: flex; align-items: center; justify-content: center; font: 950 96px/1.2 Quds; }
+    .s18-t { position: absolute; left: 470px; top: 930px; width: 140px; height: 140px; border-radius: 22px; background: linear-gradient(150deg, #262A35, #1B1E27); box-shadow: 0 0 0 1.5px rgba(234,165,0,.45);
+      display: flex; align-items: center; justify-content: center; font: 900 32px/1 Quds; color: #EAA500; }
+    #s18-h1, #s18-h2, #s18-h3 { top: 220px; }
+  </style>
+  <div id="root" data-composition-id="s18" data-width="1080" data-height="1920">
+    <div class="in" id="s18-in">
+      <div class="sbg dk"></div>
+      <div class="glow" style="left:540px;top:1100px"></div>
+      <div class="dpt" id="s18-dp">حسین خېل</div>
+      <div class="cut" id="s18-man"><img src="assets/img/portrait_cut.png" alt="" /></div>
+      <div class="chip am" id="s18-c1"><i></i>هندوکش‌غږ: غږیز کلیپ</div>
+      <div class="chip rd" id="s18-c2"><i></i>تر وژنې وړاندې</div>
+      <div id="s18-wv"></div>
+      <div class="card am" id="s18-blk">نیابتي ډلې</div>
+      <div class="s18-t" id="s18-t1">ډله</div><div class="s18-t" id="s18-t2">تنظیم</div><div class="s18-t" id="s18-t3">ډله</div><div class="s18-t" id="s18-t4">تنظیم</div>
+      <div class="s18-t" id="s18-t5">ډله</div><div class="s18-t" id="s18-t6">تنظیم</div><div class="s18-t" id="s18-t7">ډله</div><div class="s18-t" id="s18-t8">تنظیم</div>
+      <div class="kin" id="s18-h1"><span class="l"><b class="sm">عبدالمتین</b></span><span class="l"><b class="ac">حسین خېل</b> <b class="md">څه وویل؟</b></span></div>
+      <div class="kin" id="s18-h2"><span class="l"><b class="md">پاکستان د</b> <b class="ac">خپلو موخو</b></span><span class="l"><b class="md">لپاره کار اخلي</b></span></div>
+      <div class="kin" id="s18-h3"><span class="l"><b class="md">په ډلو او تنظیمونو</b></span><span class="l"><b class="xl rd" data-ks="وې|شل" data-n="6">وېشل</b></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s18");
+      HK.reveal(tl, "#s18-in", "band", { t: 0, d: 0.8, y: 1000 });
+      HK.cue("whoosh", 0);
+      // his name stands behind him
+      tl.fromTo("#s18-dp", { opacity: 0, y: 80 }, { opacity: 0.95, y: 0, duration: 1.0, ease: "expo.out" }, S.w(419) - 0.2);
+      HK.drift(tl, "#s18-dp", S.w(419) + 0.8, S.w(439), { x0: 30, x: -30, y: 0 });
+      tl.fromTo("#s18-man", { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.9, ease: "expo.out" }, 0.4);
+      tl.fromTo("#s18-man", { scale: 1 }, { scale: 1.06, duration: 12, ease: "none", transformOrigin: "50% 100%" }, 1.3);
+      HK.kin(tl, "#s18-h1", 0, { fx: "rise", at: [S.w(419), S.w(420), S.w(429)] });
+      HK.slide(tl, "#s18-c1", S.w(425) - 0.2, { x: 500 });
+      const W = HK.q("#s18-wv", HK.R), rr = HK.rng(18); let h = ""; for (let k = 0; k < 24; k++) h += "<i></i>"; W.innerHTML = h;
+      HK.qa("#s18-wv i", HK.R).forEach((b, k) => { for (let j = 0; j < 10; j++) tl.fromTo(b, { scaleY: j ? 0.2 + rr() * 0.6 : 0 }, { scaleY: 0.2 + rr() * 0.8, duration: 0.22, ease: "sine.inOut", immediateRender: j === 0 }, S.w(426) + j * 0.22 + (k % 6) * 0.02); });
+      HK.slide(tl, "#s18-c2", S.w(430) - 0.2, { x: -500 });
+      // «پاکستان … کار اخلي»
+      HK.kout(tl, "#s18-h1", S.w(439) - 0.3, "up");
+      HK.kin(tl, "#s18-h2", 0, { fx: "split", at: [S.w(439), S.w(444), S.w(446)] });
+      // the man and his name leave; the groups appear as one block …
+      const tB = S.w(449);
+      tl.to(["#s18-man", "#s18-dp", "#s18-c1", "#s18-c2", "#s18-wv"], { opacity: 0, scale: 0.9, filter: "blur(12px)", duration: 0.5, ease: "power3.in" }, tB - 0.5);
+      HK.flipIn(tl, "#s18-blk", tB, { rx: 0 });
+      // … that is cut into many pieces: «ووېشي»
+      HK.kout(tl, "#s18-h2", S.w(455) - 0.3, "blur");
+      HK.kin(tl, "#s18-h3", 0, { fx: "mask", at: [S.w(456), S.w(460) - 0.1] });
+      const tS = S.w(459) - 0.2;
+      tl.to("#s18-blk", { scale: 0.2, opacity: 0, rotation: 30, duration: 0.45, ease: "power3.in" }, tS);
+      HK.cue("crack", tS);
+      const P = [[-370, -230], [-120, -260], [130, -240], [370, -210], [-360, 210], [-110, 250], [140, 230], [380, 200]];
+      P.forEach(([x, y], k) => {
+        tl.fromTo("#s18-t" + (k + 1), { x: 0, y: 0, scale: 0.2, opacity: 0, rotation: 0 }, { x, y, scale: 1, opacity: 1, rotation: (k % 2 ? 8 : -8), duration: 0.7, ease: "expo.out" }, tS + 0.2 + k * 0.03);
+        HK.drift(tl, "#s18-t" + (k + 1), tS + 0.95, S.d, { x0: x, x: x * 1.1, y0: y, y: y * 1.12, r0: k % 2 ? 8 : -8, r: k % 2 ? 14 : -14 });
+      });
+      // the headline leaves before the next scene uncovers itself, so no line is ever cut
+      HK.kout(tl, "#s18-h3", S.n - 0.42, "scatter");
+      window.__timelines["s18"] = tl;
+    })();
+  </script>
+</template>

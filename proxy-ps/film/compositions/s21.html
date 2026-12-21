@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s21-v { left: 40px; top: 540px; width: 1000px; height: 960px; }
+    #s21-lens { position: absolute; left: 330px; top: 780px; width: 360px; height: 360px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 12px #EAA500, 0 0 0 16px rgba(0,0,0,.4), 0 30px 60px rgba(0,0,0,.6); }
+    #s21-lens img { position: absolute; left: -70px; top: -70px; width: 500px; height: 500px; object-fit: cover; }
+    #s21-hd { position: absolute; left: 470px; top: 1110px; width: 200px; height: 40px; border-radius: 20px; background: #EAA500; }
+    .s21-q { position: absolute; font: 950 120px/1 Quds; color: #F5F1E8; text-shadow: 0 6px 30px rgba(0,0,0,.8); }
+    #s21-sp { left: 250px; top: 1300px; }
+    #s21-h { top: 210px; }
+  </style>
+  <div id="root" data-composition-id="s21" data-width="1080" data-height="1920">
+    <div class="in" id="s21-in">
+      <div class="sbg"></div>
+      <div class="card" id="s21-v"><div class="pic"><video id="s21-vv" class="clip" data-start="0" data-duration="11.2" src="assets/video/board.mp4" muted playsinline></video></div><div class="vig"></div></div>
+      <div class="s21-q" id="s21-q1" style="left:120px;top:640px">؟</div><div class="s21-q" id="s21-q2" style="left:860px;top:760px">؟</div><div class="s21-q" id="s21-q3" style="left:200px;top:1150px">؟</div>
+      <div id="s21-lg"><div id="s21-hd"></div><div id="s21-lens"><img src="assets/img/board.jpg" alt="" /></div></div>
+      <div class="stamp am" id="s21-sp">کره شواهد؟</div>
+      <div class="kin" id="s21-h"><span class="l"><b class="sm">د ځواب لپاره</b></span><span class="l"><b class="ac">کره شواهدو</b> <b class="md">ته اړتیا ده</b></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s21");
+      HK.reveal(tl, "#s21-in", "zoom", { t: 0, d: 0.8 });
+      HK.cue("whoosh", 0);
+      HK.kb(tl, "#s21-vv", 0, S.d, { s0: 1.02, s1: 1.15, x1: -20 });
+      ["#s21-q1", "#s21-q2", "#s21-q3"].forEach((x, k) => { HK.pop(tl, x, S.w(536) + k * 0.15, { k: k ? "none" : "pop" }); HK.drift(tl, x, S.w(536) + 0.7, S.d, { y: -26, r: k % 2 ? 12 : -12 }); });
+      // a magnifier searches the board for proof
+      HK.slide(tl, "#s21-lg", 0.9, { x: 500, y: 300 });
+      tl.fromTo("#s21-lg", { x: 0, y: 0 }, { x: -220, y: 120, duration: 2.6, ease: "sine.inOut", immediateRender: false }, 1.7);
+      tl.to("#s21-lg", { x: 160, y: -60, duration: 2.6, ease: "sine.inOut" }, 4.3);
+      tl.to("#s21-lg", { x: 0, y: 40, duration: 2.6, ease: "sine.inOut" }, 6.9);
+      tl.fromTo("#s21-lens img", { x: 0, y: 0 }, { x: 50, y: -30, duration: 2.6, ease: "sine.inOut" }, 1.7);
+      tl.to("#s21-lens img", { x: -50, y: 25, duration: 2.6, ease: "sine.inOut" }, 4.3);
+      tl.to("#s21-lens img", { x: 0, y: -15, duration: 2.6, ease: "sine.inOut" }, 6.9);
+      HK.kin(tl, "#s21-h", 0, { fx: "mask", at: [S.w(540), S.w(543), S.w(545)] });
+      HK.stamp(tl, "#s21-sp", S.w(546), { r: -5 });
+      // the headline leaves before the next scene uncovers itself, so no line is ever cut
+      HK.kout(tl, "#s21-h", S.n - 0.42, "up");
+      window.__timelines["s21"] = tl;
+    })();
+  </script>
+</template>

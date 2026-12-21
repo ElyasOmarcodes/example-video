@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s19-bg { left: 0; top: 0; width: 1080px; height: 1920px; border-radius: 0; opacity: .35; box-shadow: none; }
+    #s19-id { left: 90px; top: 540px; width: 900px; height: 160px; }
+    #s19-id .t { top: 32px; font-size: 60px; }
+    #s19-dead { left: 110px; top: 580px; }
+    .s19-n { width: 400px; height: 130px; display: flex; align-items: center; justify-content: center; font: 900 48px/1.2 Quds; text-align: center; }
+    #s19-n1 { left: 600px; top: 800px; } #s19-n2 { left: 80px; top: 800px; } #s19-n3 { left: 600px; top: 1110px; } #s19-n4 { left: 80px; top: 1110px; }
+    #s19-sv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #s19-mm { left: 70px; top: 1270px; }
+    #s19-sp { left: 300px; top: 1380px; }
+    #s19-h { top: 220px; }
+  </style>
+  <div id="root" data-composition-id="s19" data-width="1080" data-height="1920">
+    <div class="in" id="s19-in">
+      <div class="sbg"></div>
+      <div class="card" id="s19-bg"><div class="pic"><video id="s19-v" class="clip" data-start="0" data-duration="15.9" src="assets/video/envelope.mp4" muted playsinline></video></div></div>
+      <div class="vig"></div>
+      <div class="card" id="s19-id"><div class="t">حسیب قوای مرکز</div></div>
+      <div class="chip rd" id="s19-dead"><i></i>وژل شوی</div>
+      <svg id="s19-sv" viewBox="0 0 1080 1920">
+        <path id="s19-a1" d="M600 865 H 480" stroke="#EAA500" stroke-width="8" stroke-linecap="round"/>
+        <path id="s19-a2" d="M280 930 C 280 1010, 800 1000, 800 1110" fill="none" stroke="#EAA500" stroke-width="8" stroke-linecap="round"/>
+        <path id="s19-a3" d="M600 1175 H 480" stroke="#E5484D" stroke-width="8" stroke-linecap="round"/>
+      </svg>
+      <div class="card s19-n" id="s19-n1">پاکستان</div>
+      <div class="card am s19-n" id="s19-n2">پیسې</div>
+      <div class="card s19-n" id="s19-n3">طارق محمدي</div>
+      <div class="card s19-n" id="s19-n4" style="color:#E5484D">پلورل شوی</div>
+      <div class="chip" id="s19-mm"><i></i>د احمد مسعود ماما</div>
+      <div class="stamp" id="s19-sp">یو روایت</div>
+      <div class="kin" id="s19-h"><span class="l"><b class="sm">د وژنې په اړه</b></span><span class="l"><b class="md">یو مطرح شوی</b> <b class="ac">روایت</b></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s19");
+      // one of the scattered pieces of the last scene grows into this one
+      HK.reveal(tl, "#s19-in", "grow", { t: 0, d: 0.85, box: [840, 720, 140, 140, 22] });
+      HK.kb(tl, "#s19-v", 0, S.d, { s0: 1.05, s1: 1.2 });
+      HK.unfold(tl, "#s19-id", S.w(462) - 0.3);
+      HK.stamp(tl, "#s19-dead", S.w(466), { r: -3, red: true });
+      HK.kin(tl, "#s19-h", 0, { fx: "flip", at: [S.w(466), S.w(472) - 0.3, S.w(472)] });
+      // the chain of the story: Pakistan → money → Tariq Mohammadi → sold
+      HK.pop(tl, "#s19-n1", S.w(481) - 0.1);
+      HK.draw(tl, "#s19-a1", S.w(483) - 0.3, 0.3); HK.pop(tl, "#s19-n2", S.w(483) - 0.05);
+      HK.draw(tl, "#s19-a2", S.w(487) - 0.2, 0.6);
+      HK.flipIn(tl, "#s19-n3", S.w(493) - 0.2);
+      HK.slide(tl, "#s19-mm", S.w(489) - 0.1, { x: -500 });
+      HK.draw(tl, "#s19-a3", S.w(497) - 0.3, 0.3); HK.dropIn(tl, "#s19-n4", S.w(497) - 0.05, { h: 300, r: 6, r1: -2 });
+      HK.shake(tl, "#s19-n4", S.w(497) + 0.7, 0.3, 10);
+      ["#s19-n1", "#s19-n2", "#s19-n3"].forEach((n, k) => HK.drift(tl, n, S.w(497), S.d, { y: k % 2 ? 10 : -10 }));
+      HK.stamp(tl, "#s19-sp", S.d - 1.4, { r: -6 });
+      // the headline leaves before the next scene uncovers itself, so no line is ever cut
+      HK.kout(tl, "#s19-h", S.n - 0.42, "up");
+      window.__timelines["s19"] = tl;
+    })();
+  </script>
+</template>

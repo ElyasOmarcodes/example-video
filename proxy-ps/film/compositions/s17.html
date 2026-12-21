@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s17-k { top: 640px; }
+    #s17-k b.xl { font-size: 140px; }
+    .s17-m { position: absolute; width: 200px; height: 110px; border-radius: 14px; background: linear-gradient(150deg, #2B3A2C, #1C261D); box-shadow: 0 0 0 2px rgba(160,200,150,.25); }
+    .s17-m::after { content: ""; position: absolute; left: 70px; top: 25px; width: 60px; height: 60px; border-radius: 50%; border: 4px solid rgba(160,200,150,.4); }
+    #s17-xh { position: absolute; left: 340px; top: 1180px; width: 400px; height: 400px; }
+    #s17-red { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 50% at 50% 60%, rgba(229,72,77,.28), rgba(229,72,77,0)); }
+  </style>
+  <div id="root" data-composition-id="s17" data-width="1080" data-height="1920">
+    <div class="in" id="s17-in">
+      <div class="sbg dk"></div>
+      <div id="s17-red"></div>
+      <div class="s17-m" id="s17-m1" style="left:80px;top:420px"></div><div class="s17-m" id="s17-m2" style="left:780px;top:480px"></div>
+      <div class="s17-m" id="s17-m3" style="left:420px;top:380px"></div><div class="s17-m" id="s17-m4" style="left:140px;top:1250px"></div>
+      <div class="s17-m" id="s17-m5" style="left:760px;top:1220px"></div>
+      <svg id="s17-xh" viewBox="-200 -200 400 400"><g id="s17-xr"><circle r="150" fill="none" stroke="#E5484D" stroke-width="6"/><circle r="110" fill="none" stroke="#E5484D" stroke-width="4" stroke-dasharray="20 14"/></g><path d="M0-190V-120M0 190V120M-190 0H-120M190 0H120" stroke="#E5484D" stroke-width="8" stroke-linecap="round"/><circle r="12" fill="#E5484D"/></svg>
+      <div class="kin" id="s17-k"><span class="l"><b class="md">د</b> <b class="xl ac">پیسو</b> <b class="md">پر سر</b></span><span class="l"><b class="md">اختلافات</b> <b class="sm">او</b></span><span class="l"><b class="xl rd">مرموزې وژنې</b></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { S, tl } = HK.begin("s17");
+      HK.reveal(tl, "#s17-in", "drop", { t: 0, d: 0.8 });
+      // bank-note cards tumble down the dark
+      ["#s17-m1", "#s17-m2", "#s17-m3", "#s17-m4", "#s17-m5"].forEach((m, k) => {
+        tl.fromTo(m, { y: -400 - k * 80, rotation: k * 40 - 60, opacity: 0 }, { y: 900, rotation: k * 40 + 60, opacity: 0.9, duration: S.d, ease: "none" }, 0);
+      });
+      HK.kin(tl, "#s17-k", 0, { fx: "drop", at: [S.w(406), S.w(407), S.w(408), S.w(410), S.w(411), S.w(412)] });
+      // «وژنې»: the red sight locks on and pulses like a heartbeat
+      tl.fromTo("#s17-xh", { opacity: 0, scale: 2.4, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.7, ease: "expo.out" }, S.w(412));
+      HK.spin(tl, "#s17-xr", S.w(412), S.d - S.w(412), 120);
+      HK.pulse(tl, "#s17-red", S.w(412) + 0.3, 3, { s: 1.15, gap: 0.6 });
+      HK.cue("lock", S.w(412)); HK.cue("heart", S.w(412) + 0.3);
+      // the headline leaves before the next scene uncovers itself, so no line is ever cut
+      HK.kout(tl, "#s17-k", S.n - 0.42, "zoom");
+      window.__timelines["s17"] = tl;
+    })();
+  </script>
+</template>
