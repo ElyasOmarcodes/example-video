@@ -1,5 +1,7 @@
 # Standing rules for videos in this repo (from the owner)
 
+**Hindukush videos: read `HINDUKUSH.md` first — it holds every rule for building them (variety of motion, object-morph transitions, headline summaries, kinetic type, end card, HyperFrames render, HandBrake question).**
+
 - Reply to the owner in Pashto.
 - Never put figures, counts or details on screen that are not in the provided script/content.
 - Render every film in ONE continuous pass (no stitched parts); deliver a HandBrake copy compressed without visible quality loss.
