@@ -9,3 +9,5 @@ film_w/
 out/*.log
 out/.*hf-transaction*/
 out/hb_chain.txt
+out/*_h264.mp4.log
+out/*.killed.log
