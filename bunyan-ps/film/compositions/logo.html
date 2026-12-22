@@ -26,7 +26,7 @@
     (function () {
       const S = BK.begin("logo"), { q } = S, E = BK.E;
       S.f("#lo-fl", { opacity: 1 }, { opacity: 0 }, 12.5, .5, "power2.out");
-      S.cam({ s: 1.5, y: 470 }, [[12.5, .9, { s: 1.12 }, E.out, 0], [14.95, .8, { s: 1.03, y: 540 }, E.quint, 0], [17.62, .55, { x: 4400 }, E.io, "whip"]]);
+      S.cam({ s: 1.5, y: 470 }, [[12.5, .9, { s: 1.12 }, E.out, 0], [14.95, .8, { s: 1.03, y: 540 }, E.quint, 0], [17.76, .5, { x: 4400 }, E.io, "whip"]]);
       // each facet is a block that locks into place on the beat
       const F = [[".fg", 13.0, { x: 260, y: -900, z: 900, rotationX: 70, rotationZ: 22 }], [".fn", 13.5, { x: -1200, y: 60, z: 700, rotationY: -80, rotationZ: -14 }], [".fm", 14.0, { x: 120, y: 950, z: 900, rotationX: -75, rotationZ: -18 }]];
       F.forEach(([e, t, o], i) => { S.f("#lo-m " + e, { ...o, opacity: 0, filter: "blur(16px)" }, { x: 0, y: 0, z: 0, rotationX: 0, rotationY: 0, rotationZ: 0, opacity: 1, filter: "blur(0px)" }, t - .42, .42, "power3.in"); S.cue("block", t, { i }); S.f("#lo-r" + (i + 1), { scale: .5, opacity: .9 }, { scale: 2.1 + i * .3, opacity: 0 }, t, .75, "power3.out"); S.f("#lo-m", { scale: 1.075 }, { scale: 1 }, t, .3, "power3.out"); S.set("#lo-r" + (i + 1), { visibility: "hidden" }, 12.5); S.set("#lo-r" + (i + 1), { visibility: "visible" }, t); });

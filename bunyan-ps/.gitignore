@@ -2,3 +2,4 @@ out/*.log
 audio/mix_raw.wav
 out/work-*/
 out/.*.hf-transaction-*/
+out/bunyancode-master.mp4

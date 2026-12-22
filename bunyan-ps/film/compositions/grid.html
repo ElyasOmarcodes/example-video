@@ -19,11 +19,11 @@
       const C = [["سافټویر جوړونه", "Software Development", "software"], ["وېب‌سایټ جوړونه", "Web Development", "web"], ["موبایل اپلېکېشن جوړونه", "Mobile App Development", "mobile"], ["د شبکو حللارې", "Network Solutions", "network"], ["سایبري امنیت", "Cybersecurity", "security"], ["مصنوعي ځیرکتیا", "Artificial Intelligence", "ai"], ["کلاوډ او تخنیکي زیربنا", "Cloud & Infrastructure", "cloud"], ["تخنیکي ملاتړ", "IT Support", "support"]];
       const X = (i) => 1920 / 2 + 1.5 * 512 - 240 - (i % 4) * 512, Y = (i) => 330 + (i < 4 ? 0 : 382);
       C.forEach((c, i) => { const d = document.createElement("div"); d.className = "gr-c"; d.style.left = X(i) + "px"; d.style.top = Y(i) + "px"; d.innerHTML = `<div><img src="assets/img/h_${c[2]}.jpg" alt=""/><div class="t">${c[0]}</div><div class="e">${c[1]}</div><div class="n">0${i + 1}</div></div>`; cam.appendChild(d);
-        const t = 18.06 + i * .2; S.f(d, { opacity: 0, z: 700, y: 260, rotationX: -70, rotationY: i % 2 ? 26 : -26 }, { opacity: 1, z: 0, y: 0, rotationX: 0, rotationY: 0 }, t, .6, "power4.out"); S.cue("card", t + .2, { i }); });
+        const t = 18.0 + i * .17; S.f(d, { opacity: 0, z: 700, y: 260, rotationX: -70, rotationY: i % 2 ? 26 : -26 }, { opacity: 1, z: 0, y: 0, rotationX: 0, rotationY: 0 }, t, .6, "power4.out"); S.cue("card", t + .2, { i }); });
       const hl = document.createElement("div"); hl.id = "gr-hl"; hl.style.left = X(0) + "px"; hl.style.top = Y(0) + "px"; cam.appendChild(hl); S.f(hl, { opacity: 0 }, { opacity: 1 }, 20.95, .18, "power2.out");
-      S.cam({ x: -1100, y: 620, s: 1.2, rx: 46, ry: -20, r: 7 }, [[18, 1.7, { x: 1000, y: 610, s: .98, rx: 30, ry: -8, r: 3 }, E.out, 0], [19.7, 1.0, { x: 960, y: 520, s: .9, rx: 12, ry: 0, r: 0 }, E.quint, 0], [21.35, .7, { x: X(0) + 240, y: Y(0) + 62, s: 5.2, rx: 0 }, E.in4, "push"]]);
-      S.f("#gr-h .k", { opacity: 0, x: 60 }, { opacity: 1, x: 0 }, 18.35, .5); S.words("#gr-h .h", [18.45, 18.6], "side", .6);
-      S.f("#gr-s > div", { opacity: 0, x: -70, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)" }, 19.0, .55, "expo.out", .3); S.f("#gr-h, #gr-s", { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -60 }, 21.25, .25, "power2.in");
+      S.cam({ x: 860, y: 600, s: 1.12, rx: 46, ry: -20, r: 7 }, [[18, 1.7, { x: 1000, y: 610, s: .98, rx: 30, ry: -8, r: 3 }, E.out, 0], [19.7, 1.0, { x: 960, y: 520, s: .9, rx: 12, ry: 0, r: 0 }, E.quint, 0], [21.35, .7, { x: X(0) + 240, y: Y(0) + 62, s: 5.2, rx: 0 }, E.in4, "push"]]);
+      S.f("#gr-h .k", { opacity: 0, x: 60 }, { opacity: 1, x: 0 }, 18.05, .45); S.words("#gr-h .h", [18.1, 18.25], "side", .6);
+      S.f("#gr-s > div", { opacity: 0, x: -70, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)" }, 18.7, .55, "expo.out", .3); S.f("#gr-h, #gr-s", { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -60 }, 21.25, .25, "power2.in");
       S.pointer({ x: 300, y: 1000, in: 19.4 }, [[20.3, .85, 700, 640], [20.95, .6, X(0) + 250, Y(0) + 62], [21.25, .01, X(0) + 250, Y(0) + 62, { click: 2 }]]);
       S.done();
     })();
