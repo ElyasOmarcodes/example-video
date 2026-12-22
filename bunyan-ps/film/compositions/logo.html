@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #lo-m { left: 960px; top: 470px; width: 0; height: 0; } #lo-m .f { position: absolute; left: -213px; top: -276px; width: 426px; height: 552px; }
+    #lo-m .f polygon { display: none; } #lo-m .fw .lg-w, #lo-m .fn .lg-n, #lo-m .fg .lg-g, #lo-m .fm .lg-m, #lo-m .fa .lg-a, #lo-m .fs .lg-s, #lo-m .fb .lg-b { display: inline; }
+    #lo-m .fg, #lo-m .fm, #lo-m .fn { filter: drop-shadow(0 18px 40px rgba(0,0,0,.45)); }
+    #lo-gl { left: -22px; top: -128px; width: 1080px; height: 1350px; } #lo-gl img { width: 100%; height: 100%; } #lo-gl { -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 60%, transparent 100%); }
+    #lo-w { left: 1010px; top: 262px; width: 800px; height: 151px; } #lo-w img { width: 800px; }
+    #lo-t { left: 1010px; top: 432px; width: 800px; display: flex; align-items: center; gap: 26px; font: 500 27px Mono; letter-spacing: 12px; color: var(--mint); } #lo-t i { flex: 1; height: 2px; background: var(--mint); } #lo-t span { margin-right: -12px; }
+    #lo-s { right: 110px; top: 510px; font: 900 106px/1.6 Quds; direction: rtl; white-space: nowrap; } #lo-u { left: 1080px; top: 706px; width: 372px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #0fe8b3, #9df5dc); transform-origin: 100% 50%; box-shadow: 0 0 22px rgba(15,232,179,.7); }
+    #lo-e { right: 112px; top: 770px; font: 700 46px Man; color: #d5efeb; white-space: nowrap; } #lo-e b { font-weight: 700; margin-left: .24em; }
+    #lo-c { left: 0; top: 0; } #lo-fl { inset: 0; background: #d9fff4; }
+    .lo-r { left: 660px; top: 170px; width: 600px; height: 600px; border-radius: 50%; border: 3px solid rgba(125,255,223,.8); }
+  </style>
+  <div id="root" class="bk" data-composition-id="logo" data-width="1920" data-height="1080">
+    <div class="world"><div class="cam">
+      <canvas id="lo-c" width="1920" height="1080"></canvas><div class="lo-r" id="lo-r1"></div><div class="lo-r" id="lo-r2"></div><div class="lo-r" id="lo-r3"></div>
+      <div id="lo-gl"><img src="assets/img/h_glass.jpg" alt="" /></div>
+      <div id="lo-m"><div class="f fw" data-mark></div><div class="f fn" data-mark></div><div class="f fg" data-mark></div><div class="f fm" data-mark></div><div class="f fa" data-mark></div><div class="f fs" data-mark></div><div class="f fb" data-mark></div></div>
+      <div id="lo-w"><img src="assets/img/word.png" alt="BunyanCode" /></div><div id="lo-t"><i></i><span>TECHNOLOGIES</span><i></i></div>
+      <div id="lo-s"><b>کلک</b> <b>بنسټ،</b> <b class="mint">هوښیار</b> <b class="mint">کوډ</b></div><div id="lo-u"></div><div id="lo-e"><b>Engineering</b><b>solid</b><b class="mint">software.</b></div>
+    </div></div>
+    <div class="fix"><div id="lo-fl"></div></div>
+  </div>
+  <script>
+    (function () {
+      const S = BK.begin("logo"), { q } = S, E = BK.E;
+      S.f("#lo-fl", { opacity: 1 }, { opacity: 0 }, 12.5, .5, "power2.out");
+      S.cam({ s: 1.5, y: 470 }, [[12.5, .9, { s: 1.12 }, E.out, 0], [14.95, .8, { s: 1.03, y: 540 }, E.quint, 0], [17.62, .55, { x: 4400 }, E.io, "whip"]]);
+      // each facet is a block that locks into place on the beat
+      const F = [[".fg", 13.0, { x: 260, y: -900, z: 900, rotationX: 70, rotationZ: 22 }], [".fn", 13.5, { x: -1200, y: 60, z: 700, rotationY: -80, rotationZ: -14 }], [".fm", 14.0, { x: 120, y: 950, z: 900, rotationX: -75, rotationZ: -18 }]];
+      F.forEach(([e, t, o], i) => { S.f("#lo-m " + e, { ...o, opacity: 0, filter: "blur(16px)" }, { x: 0, y: 0, z: 0, rotationX: 0, rotationY: 0, rotationZ: 0, opacity: 1, filter: "blur(0px)" }, t - .42, .42, "power3.in"); S.cue("block", t, { i }); S.f("#lo-r" + (i + 1), { scale: .5, opacity: .9 }, { scale: 2.1 + i * .3, opacity: 0 }, t, .75, "power3.out"); S.f("#lo-m", { scale: 1.075 }, { scale: 1 }, t, .3, "power3.out"); S.set("#lo-r" + (i + 1), { visibility: "hidden" }, 12.5); S.set("#lo-r" + (i + 1), { visibility: "visible" }, t); });
+      S.f("#lo-m .fw", { opacity: 0, scale: .72, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1 }, 14.25, .32, "back.out(1.8)"); S.cue("snap", 14.3);
+      S.f("#lo-m .fa", { opacity: 0, x: -90 }, { opacity: 1, x: 0 }, 14.5, .28); S.f("#lo-m .fs", { opacity: 0, y: -90 }, { opacity: 1, y: 0 }, 14.6, .28); S.f("#lo-m .fb", { opacity: 0, x: 90 }, { opacity: 1, x: 0 }, 14.7, .28); S.cue("type", 14.5, { n: 3 });
+      // the flat mark travels to its place and turns into glass
+      S.f("#lo-m", { x: 0, y: 0, scaleX: 1, scaleY: 1 }, { x: -396, y: 58, scaleX: 1.42, scaleY: 1.42 }, 14.95, .6, "power3.in"); S.f("#lo-m .f", { filter: "blur(0px)" }, { filter: "blur(9px)" }, 15.3, .22, "power2.in"); S.f("#lo-m", { opacity: 1 }, { opacity: 0 }, 15.45, .16, "power1.in");
+      S.f("#lo-gl", { opacity: 0, filter: "brightness(3.2) blur(12px)" }, { opacity: 1, filter: "brightness(1) blur(0px)" }, 15.4, .75, "power3.out"); S.f("#lo-gl", { scale: .97, rotation: -2.5 }, { scale: 1.06, rotation: 1 }, 15.4, 2.6, "power1.out"); S.cue("glass", 15.5);
+      S.f("#lo-w", { clipPath: "inset(-10% 100% -10% 0%)", x: -90 }, { clipPath: "inset(-10% -2% -10% 0%)", x: 0 }, 15.5, .65, "power4.out"); S.cue("reveal", 15.5);
+      S.f("#lo-t i", { scaleX: 0 }, { scaleX: 1 }, 15.7, .5); S.f("#lo-t span", { opacity: 0, letterSpacing: "30px" }, { opacity: 1, letterSpacing: "12px" }, 15.7, .5, "power3.out");
+      S.words("#lo-s", [15.8, 15.9, 16.1, 16.2], "rise", .5); S.f("#lo-u", { scaleX: 0 }, { scaleX: 1 }, 16.3, .36, "power3.inOut"); S.cue("draw", 16.3); S.words("#lo-e", [16.4, 16.5, 16.6], "blur", .32);
+      S.pointer({ x: 1980, y: 1010, in: 15.6, scr: 1, notag: 1 }, [[16.28, .6, 1450, 712], [16.66, .36, 1082, 712, { arc: 0 }], [17.05, .4, 900, 880]]);
+      const rnd = BK.rng(21), P = Array.from({ length: 120 }, () => [rnd() * 6.283, .3 + rnd(), rnd(), rnd()]);
+      S.canvas("#lo-c", (g, t) => { const f = BK.p(t, 12.5, 1.6, E.out); for (const [a, r, k, m] of P) { const R0 = 160 + (r * 900 + (t - 12.5) * 60) % 1000, L = 10 + 130 * (1 - f) * k, x = 960 + Math.cos(a) * R0, y = 470 + Math.sin(a) * R0 * .7; g.strokeStyle = `rgba(${m > .5 ? "15,232,179" : "160,255,236"},${.42 * k * (1 - f * .55)})`; g.lineWidth = 1 + 2 * k; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L * .7); g.stroke(); }
+        for (const T of [13, 13.5, 14]) { const e = t - T; if (e > 0 && e < .7) for (let i = 0; i < 26; i++) { const [a, r, k] = P[(i + T * 20) % 120 | 0], d = 190 + 460 * E.out(e / .7) * r; g.fillStyle = `rgba(150,255,230,${(1 - e / .7) * k})`; g.fillRect(960 + Math.cos(a) * d, 470 + Math.sin(a) * d + 160 * e * e, 4 + 6 * k, 3 + 3 * k); } } });
+      S.done();
+    })();
+  </script>
+</template>

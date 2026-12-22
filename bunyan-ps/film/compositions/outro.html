@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; } #ou-g { left: 0; top: -120px; width: 1088px; height: 1360px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 13%, #000 70%, transparent 98%), linear-gradient(180deg, #000 88%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; } #ou-g img { width: 100%; height: 100%; }
+    #ou-w { left: 990px; top: 212px; width: 820px; } #ou-w img { width: 820px; } #ou-t { left: 990px; top: 386px; width: 820px; display: flex; align-items: center; gap: 26px; font: 500 27px Mono; letter-spacing: 12px; color: var(--mint); } #ou-t i { flex: 1; height: 2px; background: var(--mint); } #ou-t span { margin-right: -12px; }
+    #ou-s { right: 110px; top: 452px; font: 900 100px/1.6 Quds; direction: rtl; white-space: nowrap; } #ou-p { right: 112px; top: 618px; font: 700 47px/1.6 Quds; direction: rtl; color: #d7efec; white-space: nowrap; }
+    #ou-u { left: 990px; top: 752px; width: 820px; height: 112px; border-radius: 56px; border: 2px solid rgba(15,232,179,.6); background: linear-gradient(180deg, rgba(12,60,68,.92), rgba(5,32,39,.95)); box-shadow: 0 0 60px rgba(15,232,179,.22); overflow: hidden; } #ou-u .g { position: absolute; left: 34px; top: 30px; font-size: 52px; color: var(--mint); } #ou-u .x { position: absolute; left: 112px; top: 26px; font: 700 48px/60px Mono; color: #fff; white-space: pre; } #ou-u .b { position: absolute; right: 13px; top: 12px; width: 150px; height: 84px; border-radius: 42px; background: linear-gradient(100deg, #c9fff0, #0fe8b3); color: #02312b; display: flex; align-items: center; justify-content: center; font-size: 50px; } #ou-cr { display: inline-block; width: 4px; height: 50px; background: #0fe8b3; vertical-align: -10px; margin-left: 4px; }
+    #ou-c { left: 0; top: 0; } #ou-lt { left: 200px; top: -200px; width: 760px; height: 1300px; background: linear-gradient(200deg, rgba(120,255,222,.30), rgba(15,232,179,.05) 60%, transparent 80%); filter: blur(26px); clip-path: polygon(62% 0, 80% 0, 74% 100%, 10% 100%); }
+  </style>
+  <div id="root" class="bk" data-composition-id="outro" data-width="1920" data-height="1080"><div class="world"><div class="cam"><div id="ou-g"><img src="assets/img/h_glass2.jpg" alt="" /></div><div id="ou-lt"></div><canvas id="ou-c" width="1920" height="1080"></canvas>
+      <div id="ou-w"><img src="assets/img/word.png" alt="BunyanCode" /></div><div id="ou-t"><i></i><span>TECHNOLOGIES</span><i></i></div><div id="ou-s"><b>کلک</b> <b>بنسټ،</b> <b class="mint">هوښیار</b> <b class="mint">کوډ</b></div><div id="ou-p">ستاسو د ډیجیټل راتلونکي لپاره</div>
+      <div id="ou-u"><span class="g" data-ic="globe"></span><div class="x"><span id="ou-x"></span><span id="ou-cr"></span></div><div class="b" data-ic="arrow-right"></div></div></div></div>
+    <div class="fix"><div class="flash" id="ou-fl"></div></div></div>
+  <script>
+    (function () {
+      const S = BK.begin("outro"), { q } = S, E = BK.E, T = 92, url = "bunyan.codes";
+      S.f("#ou-fl", { opacity: 1 }, { opacity: 0 }, T, .7, "power2.out"); S.cue("logo", T);
+      S.f("#ou-g", { scale: 1.45, x: 330, filter: "brightness(2.2) blur(8px)" }, { scale: 1.08, x: 330, filter: "brightness(1.12) blur(0px)" }, T, 1.1, "power4.out"); S.f("#ou-g", { x: 330 }, { x: 0 }, T + 1.0, .8, "power4.inOut"); S.f("#ou-g", { scale: 1.08 }, { scale: 1 }, T + 1.1, 8.9, "none");
+      S.f("#ou-w", { clipPath: "inset(-10% 100% -10% 0%)", x: -110 }, { clipPath: "inset(-10% -2% -10% 0%)", x: 0 }, T + 1.45, .7, "power4.out"); S.cue("reveal", T + 1.5);
+      S.f("#ou-t i", { scaleX: 0 }, { scaleX: 1 }, T + 1.75, .6); S.f("#ou-t span", { opacity: 0, letterSpacing: "32px" }, { opacity: 1, letterSpacing: "12px" }, T + 1.75, .6, "power3.out");
+      S.words("#ou-s", [2.0, 2.15, 2.5, 2.65].map((x) => T + x), "rise", .6); S.f("#ou-p", { opacity: 0, x: 70, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)" }, T + 3.0, .6, "power3.out"); S.cue("point", T + 3.0);
+      S.f("#ou-u", { opacity: 0, clipPath: "inset(0 50% 0 50% round 56px)", y: 40 }, { opacity: 1, clipPath: "inset(0 0% 0 0% round 56px)", y: 0 }, T + 3.5, .6, "power4.out"); S.cue("open", T + 3.55);
+      S.frame((t) => { const n = Math.floor(BK.cl((t - T - 4.1) / .95) * url.length); q("#ou-x").textContent = url.slice(0, n); q("#ou-cr").style.opacity = t < T + 5.1 || Math.floor(t * 2) % 2 ? 1 : 0; }); S.cue("type", T + 4.1, { n: 12, d: .95 });
+      S.f("#ou-u .b", { scale: 1 }, { scale: .86 }, T + 5.94, .06, "power2.in"); S.f("#ou-u .b", { scale: .86 }, { scale: 1 }, T + 6.0, .4, "back.out(2.4)"); S.f("#ou-u", { boxShadow: "0 0 60px rgba(15,232,179,.22)", borderColor: "rgba(15,232,179,.6)" }, { boxShadow: "0 0 130px rgba(15,232,179,.65)", borderColor: "rgba(170,255,232,1)" }, T + 6.0, .35, "power2.out"); S.f("#ou-u", { boxShadow: "0 0 130px rgba(15,232,179,.65)" }, { boxShadow: "0 0 70px rgba(15,232,179,.32)" }, T + 6.4, 1.2, "power2.out"); S.cue("final", T + 6.0);
+      const rnd = BK.rng(66), P = Array.from({ length: 130 }, () => [rnd(), rnd(), rnd(), rnd()]), l = q("#ou-lt"); S.frame((t) => { l.style.opacity = .7 + .3 * Math.sin(t * .9); l.style.transform = `skewX(${2.5 * Math.sin(t * .5)}deg)`; });
+      S.canvas("#ou-c", (g, t) => { for (const [a, b, c, d] of P) { const y = 1080 - ((b * 1150 + (t - T) * (18 + 40 * c)) % 1150), x = a * 1920 + 26 * Math.sin(t * .7 + d * 6), k = x < 1000 ? 1 : .4; g.fillStyle = `rgba(170,255,232,${.55 * c * k * (.5 + .5 * Math.sin(t * 2 + d * 9))})`; g.beginPath(); g.arc(x, y, .8 + 2.2 * c, 0, 7); g.fill(); }
+        for (const [T0, X0, Y0] of [[T, 960, 500], [T + 6, 1720, 808]]) { const e = BK.p(t, T0, 1.2, E.out); if (e > 0 && e < 1) { g.strokeStyle = `rgba(170,255,232,${(1 - e) * .8})`; g.lineWidth = 9 * (1 - e) + 1; g.beginPath(); g.arc(X0, Y0, 80 + 1100 * e, 0, 7); g.stroke(); } } });
+      S.cam({ s: 1.12 }, [[T, 1.4, { s: 1.02 }, E.out, 0], [T + 3.6, 2.2, { x: 975, y: 550, s: 1.05 }, E.quint, 0], [T + 6.3, 3.6, { x: 960, y: 540, s: 1.01 }, E.quint, 0]], { drift: .6 });
+      S.pointer({ x: 1960, y: 1100, in: T + 3.2 }, [[T + 4.0, .7, 1180, 822], [T + 5.9, .7, 1726, 812], [T + 6.0, .01, 1726, 812, { click: 2 }], [T + 7.4, .9, 1640, 900]]);
+      S.done();
+    })();
+  </script>
+</template>

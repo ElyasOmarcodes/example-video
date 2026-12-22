@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #hu-l { left: 72px; top: 50px; display: flex; align-items: center; gap: 20px; } #hu-l .m { width: 45px; height: 58px; } #hu-l img { height: 44px; }
+    #hu-r { right: 76px; top: 54px; text-align: right; } #hu-n { font: 700 27px Mono; letter-spacing: 3px; color: #d3f3ec; } #hu-n b { color: var(--mint); display: inline-block; width: 1.22em; text-align: center; }
+    #hu-b { display: flex; gap: 8px; margin-top: 12px; justify-content: flex-end; } #hu-b div { position: relative; width: 38px; height: 17px; background: #17434d; } #hu-b i { position: absolute; inset: 0; background: linear-gradient(90deg, #00a865, #0fe8b3); transform-origin: 0 50%; }
+    .hu-c { left: 0; width: 1920px; top: 47px; display: flex; justify-content: center; gap: 12px; } .hu-c div { height: 44px; padding: 0 19px; border-radius: 22px; border: 1.5px solid rgba(15,232,179,.42); background: rgba(3,28,35,.82); font: 500 22px/40px Mono; color: #cffbef; white-space: nowrap; }
+    #hu-t { left: 0; right: 0; top: 0; height: 190px; background: linear-gradient(180deg, rgba(2,17,23,.86), rgba(2,17,23,0)); }
+  </style>
+  <div id="root" class="bk" data-composition-id="hud" data-width="1920" data-height="1080"><div class="fix"><div id="hu-t"></div>
+    <div id="hu-l"><div class="m" data-mark></div><img src="assets/img/word.png" alt="" /></div>
+    <div id="hu-r"><div id="hu-n">SERVICE <b>01</b> / 08</div><div id="hu-b"></div></div></div></div>
+  <script>
+    (function () {
+      const S = BK.begin("hud"), { q } = S, b = q("#hu-b"), n = q("#hu-n b");
+      for (let i = 0; i < 8; i++) { const d = document.createElement("div"); d.className = "brick"; d.innerHTML = "<i></i>"; b.appendChild(d); S.f(d.firstChild, { scaleX: 0 }, { scaleX: 1 }, 22 + i * 8 + .15, 7.7, "none"); }
+      [["Python", ".NET", "Java", "Node.js", "PostgreSQL"], ["React", "Next.js", "Laravel", "WordPress", "Tailwind"], ["Kotlin", "Swift", "Flutter", "React Native", "Firebase"], ["Cisco", "MikroTik", "Ubiquiti", "Fortinet"], ["OWASP", "ISO 27001", "SIEM", "Zero Trust"], ["Python", "LLMs", "Machine Learning", "Computer Vision"], ["AWS", "Azure", "Docker", "Kubernetes", "Linux"], ["Helpdesk", "Remote", "On-site", "SLA"]].forEach((L, i) => { const c = document.createElement("div"); c.className = "hu-c"; c.innerHTML = L.map((x) => `<div>${x}</div>`).join(""); q(".fix").appendChild(c); const t = 22 + i * 8; S.f(c.children, { opacity: 0, y: -46, scale: .7 }, { opacity: 1, y: 0, scale: 1 }, t + 1.0, .45, "back.out(1.7)", .09); S.f(c, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -50 }, t + 7.55, .25, "power2.in"); });
+      S.f("#root", { opacity: 0 }, { opacity: 1 }, 22.2, .5, "power2.out"); S.f("#root", { opacity: 1, y: 0 }, { opacity: 0, y: -40 }, 85.9, .4, "power2.in");
+      S.frame((t) => { const k = Math.min(7, Math.floor((t - 22) / 8)), e = (t - 22) % 8, u = k && e < .4 ? BK.E.out(e / .4) : 1; n.textContent = "0" + (k + 1); n.style.transform = `translateY(${(1 - u) * 22}px)`; n.style.opacity = u; });
+      S.done();
+    })();
+  </script>
+</template>

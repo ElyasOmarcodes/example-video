@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #do-pl { left: 0; top: 0; width: 1920px; height: 1080px; } #do-pl > * { position: absolute; } #do-pl > img:first-child { left: 0; top: 0; width: 1920px; height: 1080px; }
+    #do-dk { left: 1250px; top: 277px; width: 331px; height: 519px; background: linear-gradient(180deg, #03151b, #010c11); } #do-fd { left: 700px; top: 792px; width: 1220px; height: 288px; background: linear-gradient(180deg, rgba(2,12,17,.97), rgba(2,12,17,.90) 60%, rgba(2,12,17,.72)); -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); } #do-ce { left: 1210px; top: 226px; width: 411px; height: 54px; background: rgba(2,12,17,.78); }
+    .do-l { top: 280px; width: 165px; height: 514px; padding: 13px; background: linear-gradient(90deg, #56686b, #2c3d41 40%, #1a282c); border: 1px solid #0b1518; }
+    .do-l .gl { position: absolute; inset: 13px; background: linear-gradient(115deg, #0b2a31 0%, #07181e 38%, #0d333a 39%, #06151b 62%, #041015); border: 1.5px solid #0a1a1f; box-shadow: inset 0 0 50px rgba(15,232,179,.10); }
+    .do-l .hd { position: absolute; top: 215px; width: 7px; height: 112px; border-radius: 4px; background: linear-gradient(90deg, #a9bcbd, #4c6063); box-shadow: 0 0 8px rgba(0,0,0,.6); }
+    #do-l1 { left: 1250px; transform-origin: 0 50%; } #do-l1 .hd { right: 4px; } #do-l2 { left: 1415px; transform-origin: 100% 50%; background: linear-gradient(270deg, #56686b, #2c3d41 40%, #1a282c); } #do-l2 .hd { left: 4px; }
+    #do-se { left: 1403px; top: 272px; width: 24px; height: 530px; background: radial-gradient(ellipse 50% 50%, #fff, rgba(110,255,220,.9) 14%, rgba(15,232,179,.28) 40%, transparent 72%); }
+    #do-bl { left: 965px; top: 90px; width: 900px; height: 900px; background: radial-gradient(circle, rgba(225,255,247,.95), rgba(80,255,214,.55) 20%, rgba(15,232,179,.20) 44%, transparent 70%); }
+    #do-ray { left: 0; top: 0; }
+    #do-tx { right: 1050px; top: 262px; text-align: right; white-space: nowrap; }
+    #do-go { font: 700 30px Mono; letter-spacing: 9px; margin-right: -9px; color: var(--mint); display: flex; align-items: center; gap: 22px; justify-content: flex-end; } #do-go i { width: 46px; height: 22px; background: var(--mint); }
+    #do-h { font: 900 124px/1.42 Quds; color: #fff; direction: rtl; margin-top: 8px; } #do-h div:last-child { color: var(--mint); margin-top: 6px; }
+    #do-en { font: 700 45px Man; color: #d5efeb; margin-top: 34px; }
+    #do-fl { inset: 0; background: #d9fff4; }
+  </style>
+  <div id="root" class="bk" data-composition-id="door" data-width="1920" data-height="1080">
+    <div class="world"><div class="cam">
+      <div id="do-pl"><img src="assets/img/door.jpg" alt="" /><div id="do-dk"></div><div id="do-fd"></div><div id="do-ce"></div></div>
+      <div id="do-bl"></div>
+      <div class="do-l" id="do-l1"><div class="gl"></div><div class="hd"></div></div><div class="do-l" id="do-l2"><div class="gl"></div><div class="hd"></div></div>
+      <div id="do-se"></div><canvas id="do-ray" width="1920" height="1080"></canvas>
+    </div></div>
+    <div class="fix">
+      <div id="do-tx"><div id="do-go"><span>GRAND OPENING</span><i class="brick"></i></div><div id="do-h"><div><b>د</b> <b>بنیان</b> <b>کوډ</b> <b>دروازې</b></div><div><b>پرانیستل</b> <b>شوې!</b></div></div><div id="do-en">BunyanCode is officially open.</div></div>
+      <div id="do-fl"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = BK.begin("door"), { q, qa } = S, E = BK.E, pl = q("#do-pl");
+      const LIT = [[899.1, 458.7, 183.1, 146.2], [102.2, 416.0, 157.3, 143.1], [185.3, 659.6, 173.8, 142.7], [925.8, 296.4, 190.2, 158.7], [1018.2, 588.4, 187.6, 152.9], [1013.3, 42.2, 190.7, 166.2], [1559.1, 46.7, 193.3, 167.1], [1648.9, 298.7, 193.3, 156.0], [1651.6, 655.1, 186.2, 152.4], [1744.4, 413.8, 175.6, 150.2]], N = [2, 0, 1, 3, 5, 4, 6, 7, 8, 9], AT = [4, 4.75, 5, 5.25, 5.5, 5.75, 6, 6.25, 6.5, 6.75];
+      LIT.forEach((r, i) => { const im = document.createElement("img"); im.src = `assets/img/lit${N[i]}.png`; im.style.cssText = `left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px`; pl.appendChild(im); S.f(im, { opacity: 0, filter: "brightness(2.6)" }, { opacity: 1, filter: "brightness(1.15)" }, AT[i], .42, "power3.out"); if (i) S.cue("lamp", AT[i], { i }); });
+      S.f("#root", { opacity: 0 }, { opacity: 1 }, 2.5, .5, "power2.out");
+      S.cam({ x: 1120, y: 470, s: 3.0 }, [[2.5, 1.7, { x: 1010, y: 520, s: 3.7 }, E.quint, 0], [4.25, 1.4, { x: 960, y: 540, s: 1.03 }, E.io, "sweep"], [6.2, 1.8, { x: 1330, y: 552, s: 1.62 }, E.quint, 0], [8.15, 1.15, { x: 960, y: 540, s: 1.03 }, E.quint, 0], [11.8, .7, { x: 1415, y: 556, s: 12 }, E.in4, "push"]]);
+      S.pointer({ x: 1190, y: 620, in: 2.8, lit: 4.0, scale: 1.3, out: 11.7 }, [[3.8, .85, 996, 536], [4.0, .01, 996, 536, { click: 1 }], [5.7, 1.1, 1180, 700], [7.55, .8, 1424, 560], [8.0, .01, 1424, 560, { click: 2 }], [9.1, .8, 1255, 905, { scr: 1 }], [11.6, .7, 1440, 640, { scr: 1 }]]);
+      // the light gathers behind the doors, then they swing open on the drop
+      S.f("#do-se", { opacity: 0, scaleX: .2 }, { opacity: 1, scaleX: 1 }, 5.8, 2.2, "power2.in"); S.f("#do-se", { opacity: 1 }, { opacity: 0 }, 8.1, .4, "power2.out");
+      S.f("#do-l1", { rotationY: 0 }, { rotationY: 54 }, 8.0, 1.15, "power3.out"); S.f("#do-l2", { rotationY: 0 }, { rotationY: -54 }, 8.0, 1.15, "power3.out"); S.f(".do-l", { opacity: 1 }, { opacity: 0 }, 8.35, .55, "power1.inOut");
+      S.f("#do-dk, #do-fd, #do-ce", { opacity: 1 }, { opacity: 0 }, 8.0, .55, "power2.out");
+      S.f("#do-bl", { opacity: 0, scale: .25 }, { opacity: 1, scale: 1.25 }, 8.0, .35, "power3.out"); S.f("#do-bl", { opacity: 1, scale: 1.25 }, { opacity: .16, scale: 1 }, 8.4, 1.3, "power2.out"); S.f("#do-bl", { opacity: .16 }, { opacity: 1 }, 11.8, .6, "power2.in"); S.cue("door", 8.0);
+      S.f("#do-go", { opacity: 0, x: 60 }, { opacity: 1, x: 0 }, 9.0, .55); S.words("#do-h", [9.12, 9.24, 9.36, 9.5, 10.0, 10.25], "rise", .65); S.f("#do-en", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)" }, 10.55, .5, "power2.out");
+      S.f("#do-tx", { opacity: 1, x: 0 }, { opacity: 0, x: -160 }, 11.8, .28, "power2.in"); S.f("#do-fl", { opacity: 0 }, { opacity: 1 }, 12.12, .36, "power2.in");
+      const rnd = BK.rng(8), D = Array.from({ length: 90 }, () => [rnd(), rnd(), rnd(), rnd()]), A = Array.from({ length: 11 }, (_, i) => [(i - 5) * .115 + (rnd() - .5) * .06, .02 + rnd() * .045, .4 + rnd() * .6, rnd() * 6]);
+      S.canvas("#do-ray", (g, t) => { const o = BK.p(t, 8, .7, E.out), x0 = 1415, y0 = 282; if (o > 0) { for (const [a, w, k, f] of A) { const al = o * k * (.10 + .06 * Math.sin(t * 1.3 + f)), gr = g.createLinearGradient(x0, y0, x0, 900); gr.addColorStop(0, `rgba(190,255,236,${al * 1.7})`); gr.addColorStop(.5, `rgba(40,240,190,${al * .7})`); gr.addColorStop(1, "rgba(15,232,179,0)"); g.fillStyle = gr; const s = Math.sin(t * .35 + f) * .03, L = 620; g.beginPath(); g.moveTo(x0 + a * 190 - 4, y0); g.lineTo(x0 + a * 190 + 4, y0); g.lineTo(x0 + (a + s + w) * L * o, y0 + L); g.lineTo(x0 + (a + s - w) * L * o, y0 + L); g.fill(); } }
+        const pre = BK.p(t, 4.2, 2); for (const [a, b, k, f] of D) { const y = 1060 - ((b * 900 + t * (16 + 26 * k)) % 900), x = 1415 + (a - .5) * (300 + 1500 * o) + 24 * Math.sin(t + f * 6), al = (.10 * pre + .6 * o) * k * (.6 + .4 * Math.sin(t * 3 + f * 9)); g.fillStyle = `rgba(190,255,236,${al})`; g.beginPath(); g.arc(x, y, .8 + 1.7 * k, 0, 7); g.fill(); } });
+      S.done();
+    })();
+  </script>
+</template>

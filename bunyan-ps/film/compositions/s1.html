@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .s1-c { left: 34px; right: 34px; top: 92px; font: 500 27px/47px Mono; color: #cfeee9; white-space: pre; } .s1-c > div { position: relative; height: 47px; } .s1-c em { font-style: normal; color: #0fe8b3; } .s1-c u { text-decoration: none; color: #78e5ff; } .s1-c s { text-decoration: none; color: #5d9298; } .s1-c .no { display: inline-block; width: 58px; color: #356570; }
+    .s1-db { display: block; padding: 0; overflow: hidden; } .s1-db .hd { height: 66px; display: flex; align-items: center; gap: 14px; padding: 0 22px; font: 700 25px Mono; background: rgba(15,232,179,.12); border-bottom: 1.5px solid #1f6a6c; color: #d8fff5; } .s1-db .hd .ico { font-size: 34px; color: var(--mint); } .s1-db .rw { display: flex; gap: 16px; padding: 0 22px; margin-top: 21px; } .s1-db .rw .ln { flex: 1; } .s1-db .rw .ln:first-child { flex: 0 0 34px; }
+    .s1-side { left: 0; top: 64px; bottom: 0; width: 96px; border-right: 1.5px solid #17434d; background: rgba(0,0,0,.18); display: flex; flex-direction: column; align-items: center; gap: 34px; padding-top: 32px; font-size: 38px; color: #4c8b90; } .s1-side div:first-child { color: var(--mint); }
+    .s1-bar { bottom: 34px; width: 50px; border-radius: 9px 9px 3px 3px; background: linear-gradient(180deg, #0fe8b3, #00734b); transform-origin: 50% 100%; }
+    .s1-ck { display: flex; align-items: center; gap: 18px; padding: 0 22px; } .s1-ck .ico { font-size: 42px; color: var(--mint); }
+  </style>
+  <div id="root" class="bk" data-composition-id="s1" data-width="1920" data-height="1080"><div class="world"><div class="cam"></div></div><div class="fix"></div></div>
+  <script>
+    (function () {
+      const S = BK.begin("s1"), E = BK.E, T = 22;
+      const hero = S.hero("software", 330, -110, 1260);
+      S.f(hero, { filter: "brightness(1.9) blur(14px)" }, { filter: "brightness(1.12) blur(0px)" }, T, .5, "power2.out"); S.f(hero, { opacity: 1 }, { opacity: .42 }, T + 1.1, .5, "power2.inOut");
+      // editor grows out of the glass cube
+      const ed = S.box("win", 170, 118, 1040, 640, `<div class="bar"><div class="dots"><i></i><i></i><i></i></div></div><div class="btn abs" id="s1-run" style="right:22px;top:9px;height:46px;font-size:23px"><span data-ic="play" style="font-size:24px"></span>Run</div><div class="s1-c abs"></div>`);
+      const L = ['<em>class</em> <u>ERP</u>(System):', '    finance, stock, staff = modules()', '<em>class</em> <u>CRM</u>(System):', '    customers = Database(<u>"PostgreSQL"</u>)', '', '<s># API</s>', 'api.<u>connect</u>(ERP, CRM)', 'app = <u>Desktop</u>(ERP, CRM)', 'app.<u>test</u>()', 'app.<u>deliver</u>()'];
+      const C = ed.querySelector(".s1-c"); C.innerHTML = L.map((l, i) => `<div><span class="no">${i + 1}</span><span class="tx">${l}</span></div>`).join("");
+      S.f(ed, { opacity: 0, scale: .12, x: 80, y: -20, rotationY: -46, rotationX: 24, transformPerspective: 1600 }, { opacity: 1, scale: 1, x: 0, y: 0, rotationY: 7, rotationX: 2 }, T + 1.02, .62, "power4.out"); S.cue("open", T + 1.05);
+      const N = L.map((l) => l.replace(/<[^>]+>/g, "").length); let at = T + 1.35; const sp = 1 / 125, st = N.map((n) => { const a = at; at += n * sp + .03; return a; });
+      const tx = Array.from(C.querySelectorAll(".tx")); S.frame((t) => tx.forEach((e, i) => { const p = BK.cl((t - st[i]) / Math.max(.01, N[i] * sp)); e.style.clipPath = `inset(-10% ${100 - Math.round(p * N[i]) / Math.max(1, N[i]) * 100}% -10% 0)`; })); S.cue("type", T + 1.35, { n: 26, d: at - T - 1.35 });
+      // Run: the code becomes a database
+      S.f(ed, { x: 0, y: 0, scale: 1, rotationY: 7 }, { x: -190, y: -14, scale: .76, rotationY: 30 }, T + 2.62, .6, "power4.out");
+      const db = (x, y, n, k) => S.box("tile s1-db", x, y, 340, 284, `<div class="hd"><span class="ico" data-ic="database"></span>${n}</div>` + [0, 1, 2, 3, 4].map((r) => `<div class="rw"><div class="ln ${r === k ? "m" : ""}"></div><div class="ln" style="opacity:${.9 - r * .1}"></div><div class="ln ${r === k ? "m" : ""}" style="flex:${.5 + ((r * 7 + k * 3) % 5) / 5}"></div></div>`).join(""));
+      const A = db(980, 122, "ERP", 1), B = db(1450, 122, "CRM", 3), P = S.box("tile on", 1240, 480, 300, 170, `<div class="ico" data-ic="braces"></div><div class="lb">API</div>`);
+      S.fly([A], { x: -520, y: 160, z: 420, rotationY: 80, scale: .4, filter: "blur(10px)" }, T + 2.66, .6); S.fly([B], { x: -960, y: 160, z: 620, rotationY: 95, scale: .4, filter: "blur(10px)" }, T + 2.78, .7); S.cue("db", T + 2.7); S.cue("db", T + 2.9);
+      S.f(S.qa(".s1-db .rw"), { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1 }, T + 3.05, .35, "power3.out", .035);
+      S.pop(P, T + 3.7, { cue: "pop" }); S.wire("M1390 480 C1390 430 1150 460 1150 406", T + 4.02, .42); S.wire("M1390 480 C1390 430 1620 460 1620 406", T + 4.5, .42); S.cue("link", T + 4.4); S.cue("link", T + 4.9);
+      // everything folds into one desktop application
+      const g = S.qa(".cam > svg"); S.gone(ed, T + 5.0, { x: 200, scale: .2 }, .35); S.gone([A], T + 5.05, { x: -180, y: 180, scale: .2 }, .32); S.gone([B], T + 5.05, { x: -640, y: 180, scale: .2 }, .32); S.gone(P, T + 5.05, { x: -430, y: -120, scale: .2 }, .32); S.f(g, { opacity: 1 }, { opacity: 0 }, T + 5, .15);
+      const W = S.box("win", 330, 104, 1180, 650, `<div class="bar"><div class="dots"><i></i><i></i><i></i></div></div><div class="s1-side abs">${/*ic*/["layout-dashboard", "users", "package", "file-text", "settings"].map((n) => `<div data-ic="${n}"></div>`).join("")}</div>
+        <div class="abs" style="left:126px;top:94px;width:560px;height:320px;border-radius:16px;background:#0b303a;border:1.5px solid #1b5360" id="s1-ch"></div>
+        <div class="abs" style="left:126px;top:438px;width:270px;height:180px;border-radius:16px;background:#0b303a;border:1.5px solid #1b5360;padding:28px"><div class="ln m" style="width:45%"></div><div class="ln" style="width:85%;margin-top:22px"></div><div class="ln" style="width:70%;margin-top:18px"></div><div class="ln" style="width:55%;margin-top:18px"></div></div>
+        <div class="abs" style="left:416px;top:438px;width:270px;height:180px;border-radius:16px;background:#0b303a;border:1.5px solid #1b5360"><svg width="270" height="180"><circle cx="90" cy="90" r="52" fill="none" stroke="#17434d" stroke-width="20"/><circle id="s1-do" cx="90" cy="90" r="52" fill="none" stroke="#0fe8b3" stroke-width="20" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 90 90)" stroke-linecap="round"/></svg><div class="ln w abs" style="left:170px;top:60px;width:70px"></div><div class="ln abs" style="left:170px;top:92px;width:54px"></div></div>`);
+      const ch = W.querySelector("#s1-ch"); [.42, .6, .5, .78, .66, .9, .74, 1].forEach((v, i) => S.f(S.mk("s1-bar abs", "", `left:${34 + i * 64}px;height:${v * 240}px`, ch), { scaleY: 0 }, { scaleY: 1 }, T + 5.45 + i * .04, .5, "back.out(1.6)"));
+      S.fly([W], { scale: .3, y: 160, rotationX: 38, filter: "blur(12px)", transformPerspective: 1600 }, T + 5.18, .55); S.cue("window", T + 5.25); S.f("#s1-do", { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": .28 } }, T + 5.6, .7, "power3.out");
+      ["Test", "API", "Database", "Desktop"].forEach((n, i) => { const c = S.box("tile s1-ck", 1050, 200 + i * 104, 390, 86, `<div class="ico" data-ic="circle-check-big"></div><div class="lb">${n}</div>`); c.style.flexDirection = "row"; c.style.justifyContent = "flex-start"; S.fly([c], { x: 260, scale: .8, filter: "blur(8px)" }, T + 6.4 + i * .15, .4); S.cue("check", T + 6.5 + i * .15, { i }); });
+      S.cam({ x: 780, y: 420, s: 2.5 }, [[T, .95, { x: 900, y: 500, s: 1.1 }, E.out, 0], [T + 1.05, .6, { x: 720, y: 470, s: 1.2 }, E.quint, 0], [T + 2.55, .62, { x: 985, y: 470, s: 1.02, ry: -5 }, E.quint, "whoosh"], [T + 3.95, .5, { x: 1290, y: 440, s: 1.28 }, E.quint, "whoosh"], [T + 5.05, .55, { x: 960, y: 505, s: 1.02, ry: 0, rx: 3 }, E.quint, "whoosh"], [T + 7.62, .4, { x: 960, y: 3000 }, E.in3, "whip"]]);
+      S.pointer({ x: 740, y: 470 }, [[T + .95, .7, 720, 410], [T + 1.0, .01, 720, 410, { click: 1 }], [T + 2.45, .6, 1112, 152], [T + 2.55, .01, 1112, 152, { click: 1 }], [T + 3.95, .7, 1390, 484], [T + 4.42, .42, 1150, 410], [T + 4.48, .08, 1390, 484], [T + 4.9, .4, 1620, 410], [T + 6.3, .7, 1400, 240], [T + 7.1, .7, 1410, 560, { arc: .04 }]]);
+      S.caption({ en: "Software Development", ps: "سافټویر جوړونه", t: T + .45, out: T + 7.7, at: [1.3, 2.7, 3.95, 5.2, 6.45].map((x) => T + x), pts: ["دودیز سافټویر او د کاروبار سیستمونه (ERP، CRM)", "د ډیټابیس ډیزاین او مدیریت", "د API جوړونه او د سیستمونو نښلول", "ډېسکټاپ او د ادارو اپلېکېشنونه", "ازموینه، تحویلي او دوامداره ملاتړ"] });
+      S.done();
+    })();
+  </script>
+</template>

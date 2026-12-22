@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #02131a; }
+    #bg-wall { position: absolute; left: -300px; top: -260px; width: 2540px; height: 1620px; -webkit-mask-image: radial-gradient(ellipse 50% 52% at 50% 50%, #000 0%, rgba(0,0,0,.55) 45%, transparent 100%); }
+    .bg-g { position: absolute; width: 1900px; height: 1500px; margin: -750px 0 0 -950px; left: 0; top: 0; }
+    #bg-n { position: absolute; inset: -128px; opacity: .05; background-size: 256px 256px; mix-blend-mode: screen; }
+  </style>
+  <div id="root" class="bk" data-composition-id="bg" data-width="1920" data-height="1080">
+    <div class="bg-g" id="bg-a"></div><div class="bg-g" id="bg-b"></div>
+    <svg id="bg-wall" viewBox="0 0 2540 1620"><defs><pattern id="bg-p" width="268" height="236" patternUnits="userSpaceOnUse"><g fill="#0b3a45" fill-opacity=".20" stroke="#2f7f86" stroke-opacity=".20" stroke-width="1.5"><path id="bg-b0" d="M36 9H232L259 36V82L232 109H36L9 82V36Z"/><path d="M170 127H366L393 154V200L366 227H170L143 200V154ZM-98 127H98L125 154V200L98 227H-98L-125 200V154Z"/></g></pattern></defs><rect width="2540" height="1620" fill="url(#bg-p)"/><g id="bg-lit"></g></svg>
+    <canvas id="bg-n"></canvas>
+  </div>
+  <script>
+    (function () {
+      const S = BK.begin("bg"), { q, qa } = S, rnd = BK.rng(11);
+      // a few bricks of the wall breathe with light, one after another
+      const L = []; let h = ""; for (let i = 0; i < 26; i++) { const r = Math.floor(rnd() * 13), c = Math.floor(rnd() * 9), x = c * 268 + (r % 2 ? 134 : 0) , y = r * 118; h += `<path d="M${x + 36} ${y + 9}h196l27 27v46l-27 27h-196l-27 -27v-46Z" fill="${rnd() < .5 ? "#0fe8b3" : "#00a865"}" opacity="0"/>`; L.push([rnd() * 9, 5 + rnd() * 6]); }
+      q("#bg-lit").innerHTML = h; const P = qa("#bg-lit path");
+      const n = q("#bg-n"); n.width = n.height = 256; const g = n.getContext("2d"), im = g.createImageData(256, 256); for (let i = 0; i < im.data.length; i += 4) { const v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0);
+      const url = n.toDataURL(); const nd = document.createElement("div"); nd.id = "bg-n"; nd.style.backgroundImage = `url(${url})`; n.replaceWith(nd);
+      // light: position and tint keyed to the story
+      const K = [[0, 960, 500, "12,120,110", .30, 700, 900, "6,60,90", .30], [12.5, 960, 480, "15,170,135", .42, 1500, 900, "8,70,110", .40], [18, 1400, 300, "12,130,115", .34, 300, 900, "8,80,120", .40], [30, 500, 300, "10,110,130", .38, 1500, 900, "0,130,90", .30],
+        [38, 960, 520, "14,150,125", .40, 300, 200, "10,80,130", .36], [46, 500, 500, "0,120,90", .30, 1500, 500, "10,80,130", .40], [53.6, 960, 540, "150,20,50", .40, 1500, 900, "90,10,40", .34], [55.8, 960, 540, "150,20,50", .44, 1500, 900, "90,10,40", .34], [56.15, 700, 480, "15,190,145", .50, 1500, 900, "8,80,110", .36],
+        [62, 960, 420, "20,140,140", .40, 400, 900, "20,70,140", .40], [70, 960, 260, "20,160,140", .42, 1500, 1000, "8,80,110", .36], [78, 420, 480, "30,110,150", .40, 1500, 620, "14,170,130", .40], [86, 960, 540, "14,160,125", .42, 400, 900, "8,70,110", .36], [96, 960, 480, "15,190,145", .46, 1500, 1000, "8,80,120", .40]];
+      const a = q("#bg-a"), b = q("#bg-b"), w = q("#bg-wall"), mx = (u, v, p) => u.split(",").map((x, i) => BK.mix(+x, +v.split(",")[i], p).toFixed(0)).join(",");
+      S.frame((t) => {
+        let i = 0; while (i < K.length - 1 && K[i + 1][0] <= t) i++; const A = K[Math.max(0, i - 1)], B = K[i], p = i ? BK.p(t, B[0], i > 6 && i < 9 ? .35 : 1.2) : 1, m = (k) => BK.mix(A[k], B[k], p), th = t * .22;
+        a.style.transform = `translate(${m(1) + 60 * Math.sin(th * 2)}px,${m(2) + 40 * Math.cos(th * 1.7)}px)`; b.style.transform = `translate(${m(5) + 70 * Math.cos(th * 1.3)}px,${m(6) + 40 * Math.sin(th * 2.1)}px)`;
+        a.style.background = `radial-gradient(ellipse 50% 50%, rgba(${mx(A[3], B[3], p)},${m(4)}), rgba(${mx(A[3], B[3], p)},${m(4) * .32}) 45%, transparent)`; b.style.background = `radial-gradient(ellipse 50% 50%, rgba(${mx(A[7], B[7], p)},${m(8)}), rgba(${mx(A[7], B[7], p)},${m(8) * .3}) 45%, transparent)`;
+        w.style.transform = `translate(${(-t * 5) % 268}px,${18 * Math.sin(t * .13)}px)`; P.forEach((e, k) => e.setAttribute("opacity", (.16 * Math.pow(Math.max(0, Math.sin((t + L[k][0]) / L[k][1] * 6.283)), 6)).toFixed(3)));
+        nd.style.transform = `translate(${(Math.floor(t * 24) * 73) % 128}px,${(Math.floor(t * 24) * 41) % 128}px)`;
+      });
+      S.done();
+    })();
+  </script>
+</template>

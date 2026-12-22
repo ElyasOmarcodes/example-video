@@ -1,0 +1,24 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #bi-w { left: 410px; top: 330px; width: 1100px; height: 342px; filter: drop-shadow(0 0 26px rgba(15,232,179,.35)); }
+    #bi-w img { width: 100%; height: 100%; }
+    #bi-e { left: 0; top: 170px; width: 300px; height: 700px; margin-left: -150px; background: radial-gradient(ellipse 50% 50%, rgba(190,255,238,.55), rgba(15,232,179,.22) 35%, transparent 70%); mix-blend-mode: screen; }
+    #bi-c { left: 0; top: 0; }
+    #bi-l { left: 560px; top: 742px; width: 800px; height: 2px; background: linear-gradient(90deg, transparent, #0fe8b3, transparent); }
+  </style>
+  <div id="root" class="bk" data-composition-id="bism" data-width="1920" data-height="1080">
+    <div class="world"><div class="cam"><canvas id="bi-c" width="1920" height="1080"></canvas><div id="bi-w"><img src="assets/img/bism.png" alt="" /></div><div id="bi-e"></div><div id="bi-l"></div></div></div>
+  </div>
+  <script>
+    (function () {
+      const S = BK.begin("bism"), { q } = S, rnd = BK.rng(5), P = Array.from({ length: 70 }, () => [rnd() * 1920, rnd() * 1080, rnd(), rnd() * 6]);
+      S.cam({ s: 1.0 }, [[0, 2.75, { s: 1.07 }, BK.E.lin, 0]], { drift: 0 });
+      S.f("#bi-l", { scaleX: 0 }, { scaleX: 1 }, .7, 1.1); S.f("#root", { opacity: 1 }, { opacity: 0 }, 2.35, .4, "power2.in");
+      const w = q("#bi-w img"), e = q("#bi-e"); S.cue("holy", .1);
+      S.frame((t) => { const p = BK.p(t, -.45, 1.75, BK.E.quint), x = 1540 - p * 1160, r = (x - 410) / 11; w.style.webkitMaskImage = `linear-gradient(90deg, transparent ${r - 7}%, #000 ${r + 7}%)`; e.style.transform = `translateX(${x}px)`; e.style.opacity = Math.sin(Math.PI * BK.cl(p)) ; });
+      S.canvas("#bi-c", (g, t) => { for (const [x, y, k, f] of P) { const a = .5 * k * (.5 + .5 * Math.sin(t * 2 + f)); g.fillStyle = `rgba(157,245,220,${a})`; g.beginPath(); g.arc(x + 20 * Math.sin(t * .6 + f), y - t * 26 * k, 1 + 1.8 * k, 0, 7); g.fill(); } });
+      S.done();
+    })();
+  </script>
+</template>
