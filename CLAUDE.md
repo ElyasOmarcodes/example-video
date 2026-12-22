@@ -7,6 +7,7 @@
 - Render every film in ONE continuous pass (no stitched parts); deliver a HandBrake copy compressed without visible quality loss.
 - Send live screenshots while working and the final file at the end.
 - Higgsfield: don't waste credits; stay within the budget the owner gives.
+- Brand colours: Hindukush yellow/orange #F07D24 (gradient #F6A04E→#E8681A); dark #1A1F25 family. Deliver H.264 8-bit (never 10-bit HEVC — players fail). Text behind a subject: stretch the hidden part with kashida so no letters hide behind it (HINDUKUSH.md).
 - Type: Al-Quds only (heavy weights for titles; thinned Bold elsewhere). Justify with kashida where needed.
 - Every scene must always have moving subjects — never a still screen. Fill the frame; avoid big empty areas.
 - Hindukush films END with the Hindukush end card: three discs (#EAA500, white, #051449) grow in turn and cover
