@@ -1,0 +1,70 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(modam_black.ttf);font-weight:900}
+@font-face{font-family:M;src:url(modam_bold.ttf);font-weight:700}
+*{margin:0;box-sizing:border-box}
+body{width:1440px;height:1440px;overflow:hidden;background:#040b1c;font-family:M;position:relative}
+.abs{position:absolute}
+.bg{inset:0;background:url(bg.jpg) center/cover;filter:saturate(.95) brightness(.88) contrast(1.08)}
+.tint{inset:0;background:linear-gradient(180deg,rgba(5,20,73,.5),rgba(5,20,73,.12) 24%,rgba(4,11,28,.5) 52%,rgba(4,11,28,.9) 74%,#040b1c 84%)}
+.grid{inset:0;background-image:linear-gradient(rgba(90,150,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(90,150,255,.10) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(56% 34% at 50% 60%,#000 20%,transparent 90%)}
+svg.fx{left:0;top:0;width:1440px;height:1440px;overflow:visible}
+.stage{left:0;top:0;width:1440px;height:1000px;perspective:1900px;perspective-origin:50% 46%}
+.card{position:absolute;border-radius:20px;background:#fff;box-shadow:0 50px 90px rgba(1,5,18,.75),0 0 0 1px rgba(255,255,255,.7),0 0 70px rgba(62,162,255,.28);transform-style:preserve-3d}
+.card .im{position:absolute;inset:0;border-radius:20px;overflow:hidden}
+.card img{display:block;width:100%}
+.card .edge{position:absolute;inset:-9px;border-radius:28px;border:2px solid rgba(150,195,255,.55);background:rgba(120,175,255,.13);z-index:-1}
+.card .sheen{position:absolute;inset:0;border-radius:20px;background:linear-gradient(115deg,rgba(255,255,255,.0) 40%,rgba(120,170,255,.16) 100%)}
+.hl{position:absolute;background:#FFB53A;mix-blend-mode:multiply;border-radius:7px;transform:skewX(-8deg)}
+.pin{padding:10px 24px 10px 20px;border-radius:14px;background:#FFA412;color:#1a0f00;font:900 34px/1.45 M;display:flex;align-items:center;gap:12px;box-shadow:0 12px 34px rgba(255,150,20,.5),0 0 0 6px rgba(255,164,18,.2);white-space:nowrap;transform:translate(-50%,-50%)}
+.kb{font:700 26px/1.4 M;color:#cfe2ff;transform:translate(-50%,-50%);text-shadow:0 2px 10px #020816;white-space:nowrap}
+.logo{right:46px;top:38px;width:250px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.75))}
+.title{left:50px;right:50px;top:1096px;text-align:center;color:#fff;font:900 78px/1.55 M;text-shadow:0 6px 30px rgba(0,0,0,.8)}
+.title .ln{display:block;white-space:nowrap}.title .a{color:#FFA412}
+.bar{left:50%;top:1398px;width:180px;height:6px;margin-left:-90px;border-radius:3px;background:linear-gradient(90deg,#3ea2ff,#FFA412)}
+.grain{inset:0;opacity:.10;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.en .title{font:900 65px/1.35 "Inter Display";direction:ltr;letter-spacing:-1px;top:1150px}
+.en .pin{font-size:28px;padding:9px 18px 9px 15px}.en .pin,.en .kb{font-family:"Inter Display";direction:ltr}
+</style></head><body>
+<div class="abs bg"></div><div class="abs tint"></div><div class="abs grid"></div>
+<svg class="abs fx" id="MAP"></svg>
+<div class="abs stage">
+ <div class="card" style="left:62px;top:138px;width:574px;height:520px;transform:rotateY(9deg) rotateZ(-.8deg)"><div class="edge"></div><div class="im"><img src="s2.jpg"><i class="hl" style="left:28.6%;top:92.6%;width:70%;height:6.4%"></i></div></div>
+ <div class="card" style="left:690px;top:150px;width:680px;height:286px;transform:rotateY(-8deg) rotateZ(.5deg)"><div class="edge"></div><div class="im"><img src="s1.jpg"></div></div>
+ <div class="card" style="left:690px;top:468px;width:680px;height:417px;transform:rotateY(-8deg) rotateZ(.5deg)"><div class="edge"></div><div class="im"><img src="s3.jpg"><i class="hl" style="left:11%;top:76.6%;width:26.6%;height:10.4%"></i><i class="hl" style="left:41.5%;top:87%;width:56.5%;height:10.4%"></i></div></div>
+</div>
+<svg class="abs fx" id="BEAM"></svg>
+<div class="abs pin" id="PIN"><svg width="26" height="34" viewBox="0 0 24 30"><path d="M12 1a10 10 0 0 0-10 10c0 7.5 10 18 10 18s10-10.5 10-18A10 10 0 0 0 12 1z" fill="#051449"/><circle cx="12" cy="11" r="4" fill="#FFA412"/></svg><span id="LOC"></span></div>
+<div class="abs kb" id="KB"></div>
+<img class="abs logo" src="logo.png">
+<div class="abs title" id="T"></div><div class="abs bar"></div><div class="abs grain"></div>
+<script src="map.js"></script>
+<script type="module">
+import {justify, measure} from './kashida.js';
+const $=(i)=>document.getElementById(i),L={
+ps:{loc:'قره‌باغ',kb:'کابل',t:'د کابل په قره‌باغ کې د چاودنې راپورونه؛/د مرګ‌ژوبلې کره شمېر {لا نه دی معلوم}'},
+fa:{loc:'قره‌باغ',kb:'کابل',t:'گزارش‌ها از انفجار در قره‌باغ کابل؛/آمار دقیق تلفات {هنوز روشن نیست}'},
+en:{loc:'Qarabagh',kb:'Kabul',t:'Explosion Reported in Kabul’s Qarabagh;/{Exact Toll Still Unknown}'}};
+const lg=new URLSearchParams(location.search).get('lang')||'ps',D=L[lg];
+if(lg==='en')document.body.classList.add('en');
+// the province as an extruded relief: real district borders, tilted onto the ground of the scene
+const S=900,CX=440,CY=868,K=.52,pj=([x,y],h=0)=>[CX+x*S*(1-.16*y),CY-y*S*K-h],P=(r,h)=>'M'+r.map(p=>pj(p,h).map(v=>v.toFixed(1)).join(' ')).join('L')+'Z';
+let o=`<defs><linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a63c4"/><stop offset="1" stop-color="#0d2a78"/></linearGradient><linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc04a"/><stop offset="1" stop-color="#f58a0c"/></linearGradient><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter></defs>`;
+const all=MAP.slice().sort((a,b)=>Math.max(...b.p.map(p=>p[1]))-Math.max(...a.p.map(p=>p[1])));
+o+=`<g filter="url(#gl)" opacity=".75">${all.map(d=>`<path d="${P(d.p,-26)}" fill="#1a6cff"/>`).join('')}</g>`;
+for(let h=-24;h<0;h+=.75)o+=all.map(d=>`<path d="${P(d.p,h)}" fill="${h>-3?'#4f8dff':'#071a52'}" stroke="${h>-3?'#4f8dff':'#0a2166'}" stroke-width="1"/>`).join('');
+o+=all.map(d=>`<path d="${P(d.p,0)}" fill="url(#top)" stroke="#8fbcff" stroke-width="1.6" stroke-linejoin="round"/>`).join('');
+const Q=MAP.find(d=>d.n==='Qarabagh').p,KB=MAP.find(d=>d.n==='Kabul').p,c=(r)=>r.reduce((a,p)=>[a[0]+p[0]/r.length,a[1]+p[1]/r.length],[0,0]);
+for(let h=0;h<30;h+=.75)o+=`<path d="${P(Q,h)}" fill="#a85400" stroke="#8a4300" stroke-width="1"/>`;
+o+=`<path d="${P(Q,30)}" fill="url(#hot)" stroke="#fff0cf" stroke-width="2.2" stroke-linejoin="round"/>`;
+$('MAP').innerHTML=o;
+const q=pj(c(Q),30),k=pj(c(KB),0);
+$('BEAM').innerHTML=`<defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFA412" stop-opacity="0"/><stop offset="1" stop-color="#ffd48a"/></linearGradient></defs><ellipse cx="${q[0]}" cy="${q[1]}" rx="34" ry="17" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="${q[0]}" cy="${q[1]}" rx="60" ry="30" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><circle cx="${q[0]}" cy="${q[1]}" r="8" fill="#fff"/><circle cx="${k[0]}" cy="${k[1]}" r="6" fill="#fff"/>`;
+$('PIN').style.left=(q[0]+(lg==='en'?205:200))+'px';$('PIN').style.top=(q[1]+18)+'px';$('KB').style.left=(k[0]+52)+'px';$('KB').style.top=(k[1]-9)+'px';
+$('LOC').textContent=D.loc;$('KB').textContent=D.kb;
+await document.fonts.ready;
+const lines=D.t.split('/'),plain=lines.map(l=>l.replace(/[{}]/g,''));let J=plain;
+if(lg!=='en'){let PX=84;while(Math.max(...plain.map(l=>measure(l,PX,900)))>1290)PX-=1;$('T').style.fontSize=PX+'px';const W=plain.map(l=>measure(l,PX,900)),MX=Math.max(...W);J=plain.map((l,i)=>W[i]<MX-2?justify([l],PX,900,MX,2)[0]:l);}
+$('T').innerHTML=J.map((l,i)=>{let s=l;for(const m of(lines[i].match(/\{[^}]+\}/g)||[])){const w=m.slice(1,-1);s=s.replace(lg==='en'?w:new RegExp(w.split('').join('ـ*')),x=>`<span class="a">${x}</span>`);}return `<span class="ln">${s}</span>`;}).join('');
+if(new URLSearchParams(location.search).get('title')==='0'){$('T').remove();document.querySelector('.bar').remove();}
+window.READY=1;
+</script></body></html>
